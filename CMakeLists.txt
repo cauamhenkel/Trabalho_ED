@@ -1,41 +1,58 @@
 cmake_minimum_required(VERSION 3.15)
 
-set(CMAKE_CXX_COMPILER "C:/mingw64/bin/g++.exe")
-
 project(TrabalhoFinalED VERSION 1.0 LANGUAGES CXX)
 
-# 1. Define o padrão do C++ (C++20 é uma ótima escolha para jogos)
+# 1. Define o padrão do C++
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
-# 2. Coleta automaticamente todos os arquivos fontes .cpp da pasta src/
+# 2. Coleta automaticamente todos os arquivos .cpp da pasta src/
 file(GLOB SOURCES "src/*.cpp")
 
-# 3. Define o executável com os arquivos fontes da pasta src
-add_executable(${PROJECT_NAME} src/main.cpp src/game.cpp)
+# 3. Define o executável usando todos os fontes encontrados automaticamente
+# Em vez de usar file(GLOB), liste os arquivos diretamente aqui:
+add_executable(${PROJECT_NAME} 
+    src/main.cpp
+    src/game.cpp
+    # Adicione os novos arquivos .cpp aqui conforme for criando-os
+)
 
-# 4. Inclui a pasta de headers (onde ficam seus arquivos .h ou .hpp)
+# 4. Inclui a pasta de headers local do projeto
 target_include_directories(${PROJECT_NAME} PRIVATE include)
 
 # ==============================================================================
-# 5. GERENCIAMENTO MANUAL DA RAYLIB
+# 5. GERENCIAMENTO DA RAYLIB (Compatível com múltiplos PCs)
 # ==============================================================================
 
-# 1. Diz ao CMake onde encontrar o "raylib.h"
-target_include_directories(${PROJECT_NAME} PRIVATE "C:/raylib-1/include")
+# Procura a raylib no sistema (permite que cada um instale no seu caminho padrão ou use variáveis de ambiente)
+find_package(raylib QUIET)
 
-# 2. Encontra o arquivo da biblioteca física (libraylib.a ou raylib.lib) dentro da pasta lib
-find_library(RAYLIB_STATIC_LIB
-    NAMES raylib libraylib
-    PATHS "C:/raylib-1/lib"
-    REQUIRED
-)
+if(NOT raylib_FOUND)
+    # Fallback caso o find_package não ache: permite definir via variável de ambiente RAYLIB_PATH ou usa caminhos comuns
+    if(NOT DEFINED RAYLIB_PATH)
+        if(WIN32)
+            set(RAYLIB_PATH "C:/raylib" CACHE PATH "Caminho para a Raylib")
+        else()
+            set(RAYLIB_PATH "/usr/local" CACHE PATH "Caminho para a Raylib")
+        endif()
+    endif()
 
-# 3. Vincula a biblioteca ao seu jogo junto com as dependências do Windows
-target_link_libraries(${PROJECT_NAME} PRIVATE 
-    ${RAYLIB_STATIC_LIB}
-    opengl32
-    gdi32
-    winmm
-)
-# ==============================================================================
+    target_include_directories(${PROJECT_NAME} PRIVATE "${RAYLIB_PATH}/include")
+    
+    find_library(RAYLIB_STATIC_LIB
+        NAMES raylib libraylib
+        PATHS "${RAYLIB_PATH}/lib"
+        REQUIRED
+    )
+    
+    target_link_libraries(${PROJECT_NAME} PRIVATE 
+        ${RAYLIB_STATIC_LIB}
+    )
+else()
+    target_link_libraries(${PROJECT_NAME} PRIVATE raylib)
+endif()
+
+# Dependências extras do Windows para a Raylib
+if(WIN32)
+    target_link_libraries(${PROJECT_NAME} PRIVATE opengl32 gdi32 winmm)
+endif()
