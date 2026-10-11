@@ -1,6 +1,6 @@
 #ifndef AVL_HPP
 #define AVL_HPP
-
+#include <iostream>
 struct NodoAvl;
 
 int avlAltura(const NodoAvl* nodo);
