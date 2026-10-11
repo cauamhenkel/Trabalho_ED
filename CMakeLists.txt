@@ -15,6 +15,7 @@ add_executable(${PROJECT_NAME}
     src/main.cpp
     src/game.cpp
     src/graphics.cpp
+    src/avl.cpp
     # Adicione os novos arquivos .cpp aqui conforme for criando-os
 )
 

@@ -4,6 +4,7 @@
 #include <iostream>
 #include <string>
 #include <vector>
+#include "avl.hpp"
 
 #include "raylib.h"
 
