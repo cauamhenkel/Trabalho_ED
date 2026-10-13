@@ -6,6 +6,7 @@
 
 void initializeGame(Game& game);
 
+void processMenus(Game& game);
 void processGame(Game& game);
 
 #endif
