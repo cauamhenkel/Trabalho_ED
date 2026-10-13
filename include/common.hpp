@@ -6,9 +6,10 @@
 #include <string>
 #include <vector>
 
+#include "avl.hpp"
 #include "raylib.h"
 
-namespace Game{
+namespace Constants{
     inline constexpr int Fps {60};
     inline constexpr int ScreenWidth {600};
     inline constexpr int ScreenHeight {600};
@@ -28,7 +29,8 @@ enum class MenuState{
 enum class MainMenuSelection{
     NewGame,
     HowToPlay,
-    Historic
+    Historic,
+    Exit,
     None
 };
 
@@ -46,19 +48,15 @@ struct Assets{
     
 };
 
-struct Order{
-    int code {};
-    std::string order {};
-};
-
 struct GameData{
-    NodeAvl orders {};
+    NodeAvl* orders {};
 };
 
 struct Game{
     Enums enums {};
     Assets assets {};
     GameData gameData {};
+    bool exitGame {false};
 };
 
 #endif

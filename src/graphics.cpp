@@ -3,6 +3,10 @@
 
 #include "graphics.hpp"
 
+void initializeAssets(Game& game){
+    
+}
+
 void drawGame(const Game& game){
     BeginDrawing();
     ClearBackground(RAYWHITE);

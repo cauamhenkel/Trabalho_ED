@@ -1,39 +1,40 @@
 #ifndef AVL_HPP
 #define AVL_HPP
-#include "game.hpp"
 
-struct NodeAvl {
+#include <string>
+#include <iostream>
+
+struct Order{
+    int code {};
+    std::string order {};
+};
+
+struct NodeAvl{
     Order data {};
-    int heigth {};
+    int height {};
 
-    NodoAvl *left {nullptr};
-    NodoAvl *dir {nullptr};
+    NodeAvl* left {nullptr};
+    NodeAvl* right {nullptr};
 
     /* Funções da struct */
-    void initialize(Order d);
-    void destroy();
-
-    void insert(Order d);
-    void remove(int cod);    
-
+    NodeAvl* insert(Order& data);
     NodeAvl* search(int code);
-
+    NodeAvl* remove(int code);    
+    void destroy();
     void printInOrder();
 
     /* Funções auxiliares */
-    NodeAvl* insertAux(Order d);
-    NodeAvl* removeAux(int code);
+    void updateHeight();
     NodeAvl* minimum();
     NodeAvl* rotRight();
     NodeAvl* rotLeft();
     NodeAvl* rebalance();
-    void updateHeight();
 
 };
 
+/* Funções auxiliares soltas */
+NodeAvl* initialize(Order& data);
 int avlHeight(const NodeAvl* nodo);
-
 int avlFb(const NodeAvl* nodo);
-
 
 #endif
