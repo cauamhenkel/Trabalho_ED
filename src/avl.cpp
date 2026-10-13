@@ -1,166 +1,166 @@
 #include "avl.hpp"
 
-int avlAltura(const NodoAvl* nodo) {
-    if (nodo == nullptr) return -1;
-    return nodo->altura;
+int avlHeight(const NodeAvl* node){
+    if (node == nullptr) return -1;
+    return node->height;
 }
 
-int avlFb(const NodoAvl* nodo) {
-    if (nodo==nullptr) return 0;
-    return avlAltura(nodo->esq) - avlAltura(nodo->dir);
+int avlFb(const NodeAvl* node) {
+    if (node==nullptr) return 0;
+    return avlHeight(node->left) - avlHeight(node->right);
 }
 
-void NodoAvl::inicializa(int d){
-    dado=d;
-    esq=nullptr;
-    dir=nullptr;
-    altura=0;
+void NodeAvl::initialize(Order d){
+    data=d;
+    left=nullptr;
+    right=nullptr;
+    height=0;
 }
 
-void NodoAvl::atualizarAltura(){
-    int ae = avlAltura(esq);
-    int ad = avlAltura(dir);
+void NodeAvl::updateHeight(){
+    int ae = avlHeight(left);
+    int ad = avlHeight(right);
     if(ae > ad){
-        altura=1+ae;
+        height=1+ae;
     } else {
-        altura=1+ad;
+        height=1+ad;
     }
 }
 
-NodoAvl* NodoAvl::rotDir(){
-    NodoAvl* x=esq;
-    NodoAvl* B=x->dir;
-    x->dir=this;
-    esq=B;
+NodeAvl* NodeAvl::rotRight(){
+    NodeAvl* x=left;
+    NodeAvl* B=x->right;
+    x->right=this;
+    left=B;
 
-    atualizarAltura();
-    x->atualizarAltura();
+    updateHeight();
+    x->updateHeight();
     return x;
 }
 
-NodoAvl* NodoAvl::rotEsq(){
-    NodoAvl* y=dir;
-    NodoAvl* B=y->esq;
-    y->esq=this;
-    dir=B;
+NodeAvl* NodeAvl::rotLeft(){
+    NodeAvl* y=right;
+    NodeAvl* B=y->left;
+    y->left=this;
+    right=B;
 
-    atualizarAltura();
-    y->atualizarAltura();
+    updateHeight();
+    y->updateHeight();
     return y;
 }
 
-NodoAvl* NodoAvl::reequilibrar(){
-    atualizarAltura();
+NodeAvl* NodeAvl::rebalance(){
+    updateHeight();
     int fb = avlFb(this);
 
-    if(fb==2 && avlFb(esq)>=0){
-        return rotDir();
+    if(fb==2 && avlFb(left)>=0){
+        return rotRight();
     }
     
-    if(fb==-2 && avlFb(dir) <=0){
-        return rotEsq();
+    if(fb==-2 && avlFb(right) <=0){
+        return rotLeft();
     }
 
     if(fb==2){
-        esq=esq->rotEsq();
-        return rotDir();
+        left=left->rotLeft();
+        return rotRight();
     }
 
     if(fb==-2){
-        dir=dir->rotDir();
-        return rotEsq();
+        right=right->rotRight();
+        return rotLeft();
     }
 
     return this;
 }
 
-NodoAvl* NodoAvl::inserir(int d){
-    if(d<dado){
-        if(esq==nullptr){esq=new NodoAvl; esq->inicializa(d);}
-        else esq=esq->inserir(d);
+NodeAvl* NodeAvl::insert(Order d){
+    if(d.code<data){
+        if(left==nullptr){left=new NodeAvl; left->initialize(d);}
+        else left=left->insert(d);
     }
-    else if (d>dado){
-        if(dir==nullptr){dir=new NodoAvl; dir->inicializa(d);}
-        else dir=dir->inserir(d);
+    else if (d>data){
+        if(right==nullptr){right=new NodeAvl; right->initialize(d);}
+        else right=right->insert(d);
     }
     else{
         return this;
     }
-    return reequilibrar();
+    return rebalance();
 }
-NodoAvl* NodoAvl::minimo(){
-    if(esq==nullptr){
+NodeAvl* NodeAvl::minimum(){
+    if(left==nullptr){
         return this;
     }
-    return esq->minimo();
+    return left->minimum();
 }
-NodoAvl* NodoAvl::remover(int cod){
-    if(cod<dado){
-        if(esq!=nullptr){
-            esq=esq->remover(cod);
+NodeAvl* NodeAvl::remove(int cod){
+    if(cod<data.code){
+        if(left!=nullptr){
+            left=left->remove(cod);
         }
         else{
             return this;
         }
     }
-    else if(cod>dado){
-        if(dir!=nullptr){
-            dir=dir->remover(cod);
+    else if(cod>data.code){
+        if(right!=nullptr){
+            right=right->remove(cod);
         }
         else{
             return this;
         }
     }
     else{
-        if(esq==nullptr){
-            NodoAvl* filho = dir;
+        if(left==nullptr){
+            NodeAvl* son = right;
             delete this;
-            return filho;
+            return son;
         }
-        if(dir==nullptr){
-            NodoAvl* filho = esq;
+        if(right==nullptr){
+            NodeAvl* son = left;
             delete this;
-            return filho;
+            return son;
         }
-        NodoAvl* sucessor = dir->minimo();
-        dado=sucessor->dado;
-        dir=dir->remover(sucessor->dado);
+        NodeAvl* successor = right->minimum();
+        data=successor->data;
+        right=right->remove(successor->data);
     }
 
-    return reequilibrar();
+    return rebalance();
 }
 
-NodoAvl* NodoAvl::buscar(int cod){
-    if(cod==dado){return this;}
-    if(cod<dado){
-        if(esq!=nullptr){
-            return esq->buscar(cod);
+NodeAvl* NodeAvl::search(int cod){
+    if(cod==data.code){return this;}
+    if(cod<data.code){
+        if(left!=nullptr){
+            return left->search(cod);
         }
         else{
             return nullptr;
         }
     }
-    if(dir!=nullptr){
-        return dir->buscar(cod);
+    if(right!=nullptr){
+        return right->search(cod);
     }
     else{
         return nullptr;
     }
 }
 
-void NodoAvl::destruir(){
-    if(esq!=nullptr){
-        esq->destruir();
+void NodeAvl::destroy(){
+    if(left!=nullptr){
+        left->destroy();
     }
-    if(dir!=nullptr){
-        dir->destruir();
+    if(right!=nullptr){
+        right->destroy();
     }
     delete this;
 }
-void NodoAvl::printEmOrdem(){
-    if(esq!=nullptr)
-        esq->printEmOrdem();
-    std::cout << dado;
-    if(dir!=nullptr)
-        dir->printEmOrdem();
+void NodeAvl::printInOrder(){
+    if(left!=nullptr)
+        left->printInOrder();
+    std::cout << data;
+    if(right!=nullptr)
+        right->printInOrder();
 }
