@@ -1,11 +1,15 @@
 #include "game.hpp"
 
-void initializeGame(Game& game){
+void readOrders(Game& game){
+    std::ifstream ordersFile {};
+}
+
+void initializeGame(Game& game, char* fileNames[]){
 
 }
 
 void processMenus(Game& game){
-    
+
 }
 
 void processGame(Game& game){
