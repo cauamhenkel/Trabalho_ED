@@ -1,17 +1,11 @@
 #ifndef GAME_HPP
 #define GAME_HPP
 
-#include <iostream>
-#include <string>
-#include <vector>
 #include "avl.hpp"
+#include "common.hpp"
 
-#include "raylib.h"
+void initializeGame(Game& game);
 
-namespace game{
-    static constexpr int fps {60};
-    static constexpr int screenWidth {600};
-    static constexpr int screenHeight {600};
-}
+void processGame(Game& game);
 
 #endif
