@@ -1,3 +1,3 @@
 #include "game.hpp"
 
-void drawGame();
+void drawGame(const Game& game);

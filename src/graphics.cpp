@@ -3,7 +3,7 @@
 
 #include "graphics.hpp"
 
-void drawGame(){
+void drawGame(const Game& game){
     BeginDrawing();
     ClearBackground(RAYWHITE);
 
