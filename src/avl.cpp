@@ -75,11 +75,11 @@ NodeAvl* NodeAvl::rebalance(){
 }
 
 NodeAvl* NodeAvl::insert(Order d){
-    if(d.code<data){
+    if(d.code<data.code){
         if(left==nullptr){left=new NodeAvl; left->initialize(d);}
         else left=left->insert(d);
     }
-    else if (d>data){
+    else if (d.code>data.code){
         if(right==nullptr){right=new NodeAvl; right->initialize(d);}
         else right=right->insert(d);
     }
