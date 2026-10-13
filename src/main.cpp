@@ -3,11 +3,17 @@
 #include "raylib.h"
 
 int main(){
-    InitWindow(game::screenWidth, game::screenHeight, "Trabalho Final ED");
-    SetTargetFPS(game::fps);
+    Game game {};
+
+    initializeGame(game);
+
+    InitWindow(Game::ScreenWidth, Game::ScreenHeight, "Trabalho Final ED");
+    SetTargetFPS(Game::Fps);
 
     while (!WindowShouldClose()) {
-        drawGame();
+        processGame(game);
+
+        drawGame(game);
     }
 
     CloseWindow();
