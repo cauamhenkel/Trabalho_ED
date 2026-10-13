@@ -4,7 +4,7 @@
 #include "avl.hpp"
 #include "common.hpp"
 
-void initializeGame(Game& game);
+void initializeGame(Game& game, char* fileNames[]);
 
 void processMenus(Game& game);
 void processGame(Game& game);
