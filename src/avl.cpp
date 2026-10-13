@@ -74,14 +74,22 @@ NodeAvl* NodeAvl::rebalance(){
     return this;
 }
 
-NodeAvl* NodeAvl::insert(Order d){
+void NodeAvl::insert(Order d){
+    this=insertAux(d);
+}
+
+void NodeAVL::remove(int cod){
+    this=removeAux(cod);
+}
+
+NodeAvl* NodeAvl::insertAux(Order d){
     if(d.code<data.code){
         if(left==nullptr){left=new NodeAvl; left->initialize(d);}
-        else left=left->insert(d);
+        else left=left->insertAux(d);
     }
     else if (d.code>data.code){
         if(right==nullptr){right=new NodeAvl; right->initialize(d);}
-        else right=right->insert(d);
+        else right=right->insertAux(d);
     }
     else{
         return this;
@@ -94,7 +102,7 @@ NodeAvl* NodeAvl::minimum(){
     }
     return left->minimum();
 }
-NodeAvl* NodeAvl::remove(int cod){
+NodeAvl* NodeAvl::removeAux(int cod){
     if(cod<data.code){
         if(left!=nullptr){
             left=left->remove(cod);

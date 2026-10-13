@@ -13,14 +13,16 @@ struct NodeAvl {
     void initialize(Order d);
     void destroy();
 
-    NodeAvl* insert(int d);
-    NodeAvl* remove(int code);
+    void insert(Order d);
+    void remove(int cod);    
 
     NodeAvl* search(int code);
 
     void printInOrder();
 
     /* Funções auxiliares */
+    NodeAvl* insertAux(Order d);
+    NodeAvl* removeAux(int code);
     NodeAvl* minimum();
     NodeAvl* rotRight();
     NodeAvl* rotLeft();
