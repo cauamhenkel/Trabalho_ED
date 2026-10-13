@@ -2,10 +2,14 @@
 #include "graphics.hpp"
 #include "raylib.h"
 
-int main(){
+int main(int argc, char* argv[]){
+    if (argc < 3){
+        return 1;
+    }
+
     Game game {};
 
-    initializeGame(game);
+    initializeGame(game, argv);
 
     InitWindow(Game::ScreenWidth, Game::ScreenHeight, "Trabalho Final ED");
     SetTargetFPS(Game::Fps);
