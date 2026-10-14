@@ -7,10 +7,9 @@
 void initializeGame(Game& game, char* filenames[]);
 void readOrders(NodeAvl*& avl, char* filename);
 
-void destroyVariables(Game& game);
-
 void processMenus(Game& game);
 void processGame(Game& game);
 
+void destroyVariables(Game& game);
 
 #endif

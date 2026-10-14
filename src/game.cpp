@@ -25,21 +25,23 @@ void readOrders(NodeAvl*& avl, char* filename){
     */
 }
 
-void destroyVariables(Game& game){
-    game.gameData.orders->destroy();
-}
-
-void processMenus(Game& game){
-
-}
 
 void processGame(Game& game){
     switch (game.enums.gameState){
     case GameState::InGame:
         
         break;
-    case GameState::InMenu:
+    case GameState::MainMenu:
 
         break;
+    case GameState::PauseMenu:
+
+        break;
+    // etc...
     }
+}
+
+void destroyVariables(Game& game){
+    // não pode destruir ainda pq não tem nenhum elemento
+    //game.gameData.orders->destroy();
 }

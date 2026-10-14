@@ -6,9 +6,6 @@ project(TrabalhoFinalED VERSION 1.0 LANGUAGES CXX)
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
-# 2. Coleta automaticamente todos os arquivos .cpp da pasta src/
-file(GLOB SOURCES "src/*.cpp")
-
 # 3. Define o executável usando todos os fontes encontrados automaticamente
 # Em vez de usar file(GLOB), liste os arquivos diretamente aqui:
 add_executable(${PROJECT_NAME} 
@@ -58,3 +55,14 @@ endif()
 if(WIN32)
     target_link_libraries(${PROJECT_NAME} PRIVATE opengl32 gdi32 winmm)
 endif()
+
+# Arquivos de entrada padrão (relativos à raiz do projeto)
+set(ORDERS_FILE "${CMAKE_SOURCE_DIR}/pedidos.txt" CACHE FILEPATH "Arquivo de pedidos")
+set(SECOND_FILE "${CMAKE_SOURCE_DIR}/historico.txt"   CACHE FILEPATH "Segundo arquivo de entrada")
+
+add_custom_target(run
+    COMMAND $<TARGET_FILE:${PROJECT_NAME}> "${ORDERS_FILE}" "${SECOND_FILE}"
+    WORKING_DIRECTORY ${CMAKE_BINARY_DIR}
+    DEPENDS ${PROJECT_NAME}
+    USES_TERMINAL
+)

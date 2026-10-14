@@ -11,19 +11,16 @@
 
 namespace Constants{
     inline constexpr int Fps {60};
-    inline constexpr int ScreenWidth {600};
+    inline constexpr int ScreenWidth {800};
     inline constexpr int ScreenHeight {600};
 }
 
 enum class GameState{
     InGame,
-    InMenu
-};
-
-enum class MenuState{
     MainMenu,
     PauseMenu,
-    None
+    HowToPlay,
+    Historic
 };
 
 enum class MainMenuSelection{
@@ -35,17 +32,34 @@ enum class MainMenuSelection{
 };
 
 struct Enums{
-    GameState gameState {GameState::InMenu};
-    MenuState menuState {MenuState::MainMenu};
+    GameState gameState {GameState::MainMenu};
     MainMenuSelection mainMenuSelection {MainMenuSelection::None};
 };
 
-struct AssetsMenu{
+struct AssetsMainMenu{
 
 };
 
+struct AssetsGameplay{
+    Texture2D topBread {};
+    Texture2D bottomBread {};
+    Texture2D ketchup {};
+    Texture2D mustard {};
+    Texture2D pickles {};
+    Texture2D lettuce {};
+    Texture2D swissCheese {};
+    Texture2D cheddarCheese {};
+    Texture2D onion {};
+    Texture2D tomato {};
+    Texture2D cookedHamburguerMeat {};
+    Texture2D rawHamburguerMeat {};
+    Texture2D friedEgg {};
+    Texture2D bacon {};
+};
+
 struct Assets{
-    
+    AssetsMainMenu assetsMainMenu {};
+    AssetsGameplay assetsGameplay {};
 };
 
 struct GameData{
