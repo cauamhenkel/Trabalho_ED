@@ -28,7 +28,7 @@ void MinHeap::heapify(int i){
         smallest=rightSon(i);
 
     if(smallest!=i){
-        std::swap(arr[i], arr[smallest].turnsLeft);
+        std::swap(arr[i], arr[smallest]);
         heapify(smallest);
     }
 }
@@ -70,5 +70,5 @@ bool MinHeap::extractMin(Perishable& dado){
 void MinHeap::destroy(){
     capacity=0;
     size=0;
-    delete[] vector;
+    delete[] arr;
 }
