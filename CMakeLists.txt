@@ -10,13 +10,14 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 # Em vez de usar file(GLOB), liste os arquivos diretamente aqui:
 add_executable(${PROJECT_NAME} 
     src/avl.cpp
+    src/buttons.cpp
     src/game.cpp
     src/graphics.cpp
+    src/hash.cpp
+    src/heap.cpp
+    src/linked_list.cpp
     src/main.cpp
     src/timer.cpp
-    src/hash.cpp
-    src/linked_list.cpp
-    src/heap.cpp
     # Adicione os novos arquivos .cpp aqui conforme for criando-os
 )
 
