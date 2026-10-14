@@ -8,6 +8,7 @@
 
 #include "avl.hpp"
 #include "raylib.h"
+#include "timer.hpp"
 
 namespace Constants{
     inline constexpr int Fps {60};
