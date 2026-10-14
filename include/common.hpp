@@ -1,7 +1,10 @@
 #ifndef COMMON_HPP
 #define COMMON_HPP
 
+#include <algorithm>
+#include <cstddef>
 #include <fstream>
+#include <functional>
 #include <iostream>
 #include <string>
 #include <vector>

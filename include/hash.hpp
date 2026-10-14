@@ -1,7 +1,6 @@
 #ifndef HASH_HPP
 #define HASH_HPP
 
-#include <functional>
 #include "common.hpp"
 
 struct NodeHash{

@@ -1,3 +1,5 @@
+#include "hash.hpp"
+
 void HashMap::init(size_t s, std::function<size_t(int, size_t)> hashFu){
     size=s;
     hashFunc=hashFu;

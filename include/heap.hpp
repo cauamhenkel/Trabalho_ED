@@ -1,9 +1,7 @@
 #ifndef HEAP_HPP
 #define HEAP_HPP
 
-#include <algorithm>
-
-
+#include "common.hpp"
 
 struct MinHeap{
     Perishable* arr; //TODO: criar struct de ingredientes perecíveis.
