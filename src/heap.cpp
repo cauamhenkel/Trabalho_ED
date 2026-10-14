@@ -28,7 +28,7 @@ void MinHeap::heapify(int i){
         smallest=rightSon(i);
 
     if(smallest!=i){
-        swap(arr[i], arr[smallest].turnsLeft);
+        std::swap(arr[i], arr[smallest].turnsLeft);
         heapify(smallest);
     }
 }

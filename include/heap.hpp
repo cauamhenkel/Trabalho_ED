@@ -3,7 +3,7 @@
 
 struct Perishable{
     int turnsLeft;
-}
+};
 #include "common.hpp"
 
 struct MinHeap{

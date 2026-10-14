@@ -63,14 +63,14 @@ bool HashMap::remove(int key){
     if (buckets[i]==nullptr){
         return false;
     }
-    if(buckets[i]->order.code==key){
+    if(buckets[i]->data.code==key){
         NodeHash* n = buckets[i]->next;
         delete buckets[i];
         buckets[i]=n;
         return true;
     }
     for(NodeHash* current = buckets[i]; current!=nullptr; prev=current, current=current->next){
-        if(current->order.code==key){
+        if(current->data.code==key){
             prev->next=current->next;
             delete current;
             return true;
