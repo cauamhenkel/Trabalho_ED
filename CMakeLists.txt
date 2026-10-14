@@ -14,6 +14,9 @@ add_executable(${PROJECT_NAME}
     src/graphics.cpp
     src/main.cpp
     src/timer.cpp
+    src/hash.cpp
+    src/linked_list.cpp
+    src/heap.cpp
     # Adicione os novos arquivos .cpp aqui conforme for criando-os
 )
 
