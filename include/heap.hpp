@@ -3,7 +3,9 @@
 
 #include <algorithm>
 
-
+struct Perishable{
+    int turnsLeft;
+}
 
 struct MinHeap{
     Perishable* arr; //TODO: criar struct de ingredientes perecíveis.
