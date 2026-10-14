@@ -42,6 +42,7 @@ void processGame(Game& game){
 }
 
 void destroyVariables(Game& game){
-    // não pode destruir ainda pq não tem nenhum elemento
-    //game.gameData.orders->destroy();
+    if (game.gameData.orders != nullptr){
+        game.gameData.orders->destroy();
+    }
 }

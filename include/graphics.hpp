@@ -1,7 +1,7 @@
 #ifndef GRAPHICS_HPP
 #define GRAPHICS_HPP
 
-#include "common.hpp"
+#include "game.hpp"
 
 void initializeAssets(Assets& assets);
 void initializeMainMenuAssets(AssetsMainMenu& assets);

@@ -6,7 +6,6 @@
 #include <string>
 #include <vector>
 
-#include "avl.hpp"
 #include "raylib.h"
 #include "timer.hpp"
 
@@ -32,11 +31,18 @@ enum class MainMenuSelection{
     None
 };
 
+/* Structs para dados do jogo */
 struct Enums{
     GameState gameState {GameState::MainMenu};
     MainMenuSelection mainMenuSelection {MainMenuSelection::None};
 };
 
+struct Order{
+    int code {};
+    std::string order {};
+};
+
+/* Structs para assets */
 struct AssetsMainMenu{
 
 };
@@ -61,17 +67,6 @@ struct AssetsGameplay{
 struct Assets{
     AssetsMainMenu assetsMainMenu {};
     AssetsGameplay assetsGameplay {};
-};
-
-struct GameData{
-    NodeAvl* orders {};
-};
-
-struct Game{
-    Enums enums {};
-    Assets assets {};
-    GameData gameData {};
-    bool exitGame {false};
 };
 
 #endif

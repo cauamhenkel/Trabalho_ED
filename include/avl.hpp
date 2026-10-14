@@ -1,13 +1,7 @@
 #ifndef AVL_HPP
 #define AVL_HPP
 
-#include <string>
-#include <iostream>
-
-struct Order{
-    int code {};
-    std::string order {};
-};
+#include "common.hpp"
 
 struct NodeAvl{
     Order data {};

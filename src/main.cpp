@@ -1,6 +1,5 @@
 #include "game.hpp"
 #include "graphics.hpp"
-#include "raylib.h"
 
 int main(int argc, char* argv[]){
     // descomentar esse bagulho quando a gente botar pra rodar os 2 arquivos certinho
