@@ -9,7 +9,7 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 # 3. Define o executável usando todos os fontes encontrados automaticamente
 # Em vez de usar file(GLOB), liste os arquivos diretamente aqui:
 add_executable(${PROJECT_NAME} 
-    src/avl.cpp    
+    src/avl.cpp
     src/game.cpp
     src/graphics.cpp
     src/main.cpp

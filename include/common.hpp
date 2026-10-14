@@ -31,42 +31,11 @@ enum class MainMenuSelection{
     None
 };
 
-/* Structs para dados do jogo */
-struct Enums{
-    GameState gameState {GameState::MainMenu};
-    MainMenuSelection mainMenuSelection {MainMenuSelection::None};
-};
+/* Structs básicas para o jogo (ingredientes, pedidos, pessoas, etc) */
 
 struct Order{
     int code {};
     std::string order {};
-};
-
-/* Structs para assets */
-struct AssetsMainMenu{
-
-};
-
-struct AssetsGameplay{
-    Texture2D topBread {};
-    Texture2D bottomBread {};
-    Texture2D ketchup {};
-    Texture2D mustard {};
-    Texture2D pickles {};
-    Texture2D lettuce {};
-    Texture2D swissCheese {};
-    Texture2D cheddarCheese {};
-    Texture2D onion {};
-    Texture2D tomato {};
-    Texture2D cookedHamburguerMeat {};
-    Texture2D rawHamburguerMeat {};
-    Texture2D friedEgg {};
-    Texture2D bacon {};
-};
-
-struct Assets{
-    AssetsMainMenu assetsMainMenu {};
-    AssetsGameplay assetsGameplay {};
 };
 
 #endif
