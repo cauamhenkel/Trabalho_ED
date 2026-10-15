@@ -32,7 +32,7 @@ void drawGame(const Game& game){
         drawMainMenu(game);
         break;
     case GameState::PauseMenu:
-
+        drawPausedMenu(game);
         break;
     // etc...
     }
@@ -54,6 +54,15 @@ void drawMainMenu(const Game& game){
     drawButton(menu.options, assets);
     drawButton(menu.credits, assets);
     drawButton(menu.exit, assets);
+}
+
+void drawPausedMenu(const Game& game){
+    const PausedMenuButtons& pausedMenu = game.buttons.pausedMenuButtons;
+    const GeneralAssets& assets = game.assets.generalAssets;
+
+    drawButton(pausedMenu.returnToGame, assets);
+    drawButton(pausedMenu.returnToMenu, assets);
+    drawButton(pausedMenu.exit, assets);
 }
 
 void unloadAssets(Assets& assets){
