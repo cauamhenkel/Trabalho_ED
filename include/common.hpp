@@ -18,6 +18,21 @@ namespace Constants{
     inline constexpr int ScreenHeight {600};
 }
 
+namespace Ingredients{
+    inline constexpr char TopBread {'z'};
+    inline constexpr char Ketchup {'k'};
+    inline constexpr char Mustard {'m'};
+    inline constexpr char Picles {'p'};
+    inline constexpr char Lettuce {'a'};
+    inline constexpr char SwissCheese {'s'};
+    inline constexpr char CheddarCheese {'q'};
+    inline constexpr char Onion {'c'};
+    inline constexpr char Tomato {'t'};
+    inline constexpr char BurgerMeat {'n'};
+    inline constexpr char FriedEgg {'o'};
+    inline constexpr char Bacon {'b'};
+}
+
 namespace Formatting{
     // Margens da tela
     inline constexpr int MarginLeft   {Constants::ScreenWidth / 32};    // ~25 px
