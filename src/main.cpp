@@ -36,4 +36,23 @@ Coisas para lembrar:
 - Fazer alguma função para resetar alguns dados do jogo a cada novo jogo 
 (chamada só no inicio para ter certeza que o pause funciona)
 provavelmente vai ser no processMainMenu()
+- tambem tem que salvar informações toda vez que sai do jogo para o menu
+
+- adicionar a pasta sprites no general assets (pra separar)
+// dar uma olhada depois nessas structs
+- structs:
+enum class IgredientState{
+    NeedPreparation,
+    Prepared,
+    HalfReady, // pra hamburgueres que precisam ser virados
+    Ready,
+    Rotten     // pra quando o perecivel estraga 
+};
+
+struct Ingredient{
+    char ingredient {};       // Salva qual ingrediente é
+    IngredientState state {}; // salva o estado (precisa ser preparado, parcialmente preparado, está pronto, está preparado)
+    int remainingTurns {};    // Salva o tempo para estragar se o ingrediente é perecivel
+};
+
 */
