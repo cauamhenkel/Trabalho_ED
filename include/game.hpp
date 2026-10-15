@@ -53,8 +53,8 @@ struct GameplayAssets{
     Texture2D cheddarCheese {};
     Texture2D onion {};
     Texture2D tomato {};
-    Texture2D cookedHamburguerMeat {};
-    Texture2D rawHamburguerMeat {};
+    Texture2D cookedBurgerMeat {};
+    Texture2D rawBurgerMeat {};
     Texture2D friedEgg {};
     Texture2D bacon {};
 };
