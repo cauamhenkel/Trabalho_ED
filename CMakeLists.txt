@@ -71,3 +71,5 @@ add_custom_target(run
     DEPENDS ${PROJECT_NAME}
     USES_TERMINAL
 )
+
+file(COPY ${CMAKE_SOURCE_DIR}/assets DESTINATION ${CMAKE_BINARY_DIR})
