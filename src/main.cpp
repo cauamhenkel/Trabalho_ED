@@ -39,7 +39,6 @@ Coisas para lembrar:
 provavelmente vai ser no processMainMenu()
 - tambem tem que salvar informações toda vez que sai do jogo para o menu
 
-- adicionar a pasta sprites no general assets (pra separar)
 // dar uma olhada depois nessas structs
 - structs:
 enum class IgredientState{

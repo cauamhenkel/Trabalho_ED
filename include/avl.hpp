@@ -6,7 +6,6 @@
 struct NodeAvl{
     Order data {};
     int height {};
-
     NodeAvl* left {nullptr};
     NodeAvl* right {nullptr};
 
@@ -24,6 +23,18 @@ struct NodeAvl{
     NodeAvl* rotLeft();
     NodeAvl* rebalance();
 
+};
+
+struct Orders{
+    NodeAvl* data {nullptr};
+    int maxValue {};
+    int minValue {};
+
+    Order search(int code);
+    void insert(Order& data);
+    void remove(int code);    
+    void destroy();
+    void printInOrder();
 };
 
 /* Funções auxiliares soltas */
