@@ -11,6 +11,7 @@ void initializeMainMenuAssets(MainMenuAssets& assets);
 void drawGame(const Game& game);
 void drawGameplay(const Game& game);
 void drawMainMenu(const Game& game);
+void drawPausedMenu(const Game& game);
 
 void unloadAssets(Assets& assets);
 void unloadGeneralAssets(GeneralAssets& assets);
