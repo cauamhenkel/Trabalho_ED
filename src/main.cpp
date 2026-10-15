@@ -32,6 +32,7 @@ int main(int argc, char* argv[]){
 
 /*
 Coisas para lembrar:
+- Alterar inicialização de variaveis pra usar {} pra maior consistência (alguns usam =)
 
 - Fazer alguma função para resetar alguns dados do jogo a cada novo jogo 
 (chamada só no inicio para ter certeza que o pause funciona)
