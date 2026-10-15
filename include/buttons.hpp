@@ -5,10 +5,10 @@
 
 struct Button{
     Rectangle bounds {};
+    std::string text {};
     bool hovered {false};
-    Texture2D image {};
 
-    void update();            
+    void update();
     bool isClicked() const;
 };
 

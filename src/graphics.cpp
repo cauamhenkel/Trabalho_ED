@@ -1,16 +1,22 @@
 #include "graphics.hpp"
 
 void initializeAssets(Assets& assets){
-    initializeMainMenuAssets(assets.assetsMainMenu);
-    initializeGameplayAssets(assets.assetsGameplay);
+    initializeGeneralAssets(assets.generalAssets);
+    initializeMainMenuAssets(assets.mainMenuAssets);
+    initializeGameplayAssets(assets.gameplayAssets);
 }
 
-void initializeMainMenuAssets(AssetsMainMenu& assets){
+void initializeGeneralAssets(GeneralAssets& assets){
+    assets.button = loadTextureResizedByHeight(Formatting::ButtonHeight, "../assets/general_assets/button.png");
+    assets.hoveredButton = loadTextureResizedByHeight(Formatting::ButtonHeight, "../assets/general_assets/hovered_button.png");
+}
+
+void initializeMainMenuAssets(MainMenuAssets& assets){
 
 }
 
-void initializeGameplayAssets(AssetsGameplay& assets){
-    assets.cookedHamburguerMeat = loadTextureResizedByWidth(80, "../assets/gameplay_assets/sprites/Cooked_meat.png");
+void initializeGameplayAssets(GameplayAssets& assets){
+
 }
 
 void drawGame(const Game& game){
@@ -18,9 +24,9 @@ void drawGame(const Game& game){
     // mudar isso aqui depois
     ClearBackground(RAYWHITE);
 
-    switch(game.enums.gameState){
+    switch(game.gameState){
     case GameState::InGame:
-
+        drawGameplay(game);
         break;
     case GameState::MainMenu:
         drawMainMenu(game);
@@ -34,28 +40,65 @@ void drawGame(const Game& game){
     EndDrawing();
 }
 
-void drawMainMenu(const Game& game){
-    // por enquanto é só teste
-    DrawTexture(game.assets.assetsGameplay.cookedHamburguerMeat, 250, 250, WHITE);
-}
-
 void drawGameplay(const Game& game){
 
 }
 
+void drawMainMenu(const Game& game){
+    const MainMenuButtons& menu = game.buttons.mainMenuButtons;
+    const GeneralAssets& assets = game.assets.generalAssets;
+
+    drawButton(menu.newGame, assets);
+    drawButton(menu.howToPlay, assets);
+    drawButton(menu.historic, assets);
+    drawButton(menu.options, assets);
+    drawButton(menu.credits, assets);
+    drawButton(menu.exit, assets);
+}
+
 void unloadAssets(Assets& assets){
-    unloadMainMenuAssets(assets.assetsMainMenu);
-    unloadGameplayAssets(assets.assetsGameplay);
+    unloadGeneralAssets(assets.generalAssets);
+    unloadMainMenuAssets(assets.mainMenuAssets);
+    unloadGameplayAssets(assets.gameplayAssets);
 }
 
-void unloadMainMenuAssets(AssetsMainMenu& assets){
+void unloadGeneralAssets(GeneralAssets& assets){
+    UnloadTexture(assets.button);
+    UnloadTexture(assets.hoveredButton);
+}
+
+void unloadMainMenuAssets(MainMenuAssets& assets){
 
 }
 
-void unloadGameplayAssets(AssetsGameplay& assets){
-    UnloadTexture(assets.cookedHamburguerMeat);
+void unloadGameplayAssets(GameplayAssets& assets){
+    
 }
 
+void drawButton(const Button& button, const GeneralAssets& assets){
+    const Texture2D& image = button.hovered ? assets.hoveredButton : assets.button;
+    DrawTexture(image, (int)button.bounds.x, (int)button.bounds.y, WHITE);
+
+    if(!button.text.empty()){
+        const int fontSize {Formatting::ButtonFontSize};
+        int textWidth = MeasureText(button.text.c_str(), fontSize);
+
+        // centraliza o texto dentro do botão
+        int textX = (int)(button.bounds.x + (button.bounds.width  - textWidth) / 2.0f);
+        int textY = (int)(button.bounds.y + (button.bounds.height - fontSize)  / 2.0f);
+
+        DrawText(button.text.c_str(), textX, textY, fontSize, BLACK);
+    }
+}
+
+Texture2D loadTextureResizedByHeight(int height, const char* path){
+    Image img = LoadImage(path);
+    int width = (int)((float)img.width * height / img.height + 0.5f);  // arredonda
+    ImageResize(&img, width, height);
+    Texture2D texture = LoadTextureFromImage(img);
+    UnloadImage(img);
+    return texture;
+}
 
 Texture2D loadTextureResizedByWidth(int width, const char* path){
     Image img = LoadImage(path);

@@ -2,6 +2,7 @@
 #define GAME_HPP
 
 #include "avl.hpp"
+#include "buttons.hpp"
 #include "common.hpp"
 
 /* Structs que compõem o jogo */
@@ -9,15 +10,15 @@ struct GameData{
     NodeAvl* orders {};
 };
 
-struct Enums{
-    GameState gameState {GameState::MainMenu};
-    MainMenuSelection mainMenuSelection {MainMenuSelection::None};
-};
-
 /* Structs para botões */
 
 struct MainMenuButtons{
-    
+    Button newGame {};
+    Button howToPlay {};
+    Button historic {};
+    Button options {};
+    Button credits {};
+    Button exit {};
 };
 
 struct GameButtons{
@@ -25,11 +26,16 @@ struct GameButtons{
 };
 
 /* Structs para assets */
-struct AssetsMainMenu{
-
+struct GeneralAssets{
+    Texture2D button {};
+    Texture2D hoveredButton {};
 };
 
-struct AssetsGameplay{
+struct MainMenuAssets{
+    
+};
+
+struct GameplayAssets{
     Texture2D topBread {};
     Texture2D bottomBread {};
     Texture2D ketchup {};
@@ -47,27 +53,41 @@ struct AssetsGameplay{
 };
 
 struct Assets{
-    AssetsMainMenu assetsMainMenu {};
-    AssetsGameplay assetsGameplay {};
+    GeneralAssets generalAssets {};
+    MainMenuAssets mainMenuAssets {};
+    GameplayAssets gameplayAssets {};
 };
 
 // struct que contem todos os dados. Precisa ter todos os .hpp como include para funcionar
 struct Game{
     GameData gameData {};
-    Enums enums {};
+    GameState gameState {};
     GameButtons buttons {};
     Assets assets {};
     bool exitGame {false};
 };
 
-void initializeGame(Game& game, char* filenames[]);
+/* Inicialização das variáveis */
+void initializeGame(Game& game, char* filenames[], GeneralAssets& assets);
+
+void initializeButtons(GameButtons& buttons, GeneralAssets& assets);
+void initializeMainMenuButtons(MainMenuButtons& buttons, GeneralAssets& assets);
+
 void readOrders(NodeAvl*& avl, char* filename);
 
+/* Processamento da lógica do jogo */
 void processGame(Game& game);
 
 void processGameplay(Game& game);
-void processMainMenu(Game& game);
 
-void destroyVariables(Game& game);
+void processMainMenu(Game& game);
+void updateMainMenuButtons(MainMenuButtons& buttons);
+/* Destruição das variáveis */
+void destroyGame(Game& game);
+
+/* Funções auxiliares */
+// ver ainda se vou usar todas ou se vou tirar algumas
+Rectangle boundsFromWidth(float x, float y, float width, const Texture2D& image);
+Rectangle mainMenuButtonsBounds(int column, int row, const Texture2D& image);
 
 #endif

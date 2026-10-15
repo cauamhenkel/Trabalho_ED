@@ -1,9 +1,36 @@
 #include "game.hpp"
 
-void initializeGame(Game& game, char* filenames[]){
-    game.enums.gameState = GameState::MainMenu;
+/* Inicialização das variáveis */
+void initializeGame(Game& game, char* filenames[], GeneralAssets& assets){
+    game.gameState = GameState::MainMenu;
+
+    initializeButtons(game.buttons, assets);
     // argv[1] é o arquivo de pedidos
     readOrders(game.gameData.orders, filenames[1]);
+}
+// talvez da pra só mandar os botões ao invés do jogo todo
+void initializeButtons(GameButtons& buttons, GeneralAssets& assets){
+    initializeMainMenuButtons(buttons.mainMenuButtons, assets);
+}
+
+void initializeMainMenuButtons(MainMenuButtons& buttons, GeneralAssets& assets){
+    buttons.newGame.bounds = mainMenuButtonsBounds(0, 0, assets.button);
+    buttons.newGame.text = "Novo jogo";
+
+    buttons.howToPlay.bounds = mainMenuButtonsBounds(0, 1, assets.button);
+    buttons.howToPlay.text = "Como jogar";
+
+    buttons.historic.bounds = mainMenuButtonsBounds(0, 2, assets.button);
+    buttons.historic.text = "Historico";
+
+    buttons.options.bounds = mainMenuButtonsBounds(1, 0, assets.button);
+    buttons.options.text = "Opcoes";
+
+    buttons.credits.bounds = mainMenuButtonsBounds(1, 1, assets.button);
+    buttons.credits.text = "Creditos";
+
+    buttons.exit.bounds = mainMenuButtonsBounds(1, 2, assets.button);
+    buttons.exit.text = "Sair";
 }
 
 void readOrders(NodeAvl*& avl, char* filename){
@@ -24,8 +51,9 @@ void readOrders(NodeAvl*& avl, char* filename){
     */
 }
 
+/* Lógica do jogo */
 void processGame(Game& game){
-    switch (game.enums.gameState){
+    switch (game.gameState){
     case GameState::InGame:
         processGameplay(game);
         break;
@@ -44,12 +72,46 @@ void processGameplay(Game& game){
 }
 
 void processMainMenu(Game& game){
-    game.enums.mainMenuSelection = MainMenuSelection::None;
+    MainMenuButtons& buttons = game.buttons.mainMenuButtons;
+    updateMainMenuButtons(buttons);
 
+    if (buttons.exit.isClicked()){
+        game.exitGame = true;
+    }
 }
 
-void destroyVariables(Game& game){
+void updateMainMenuButtons(MainMenuButtons& buttons){
+    buttons.newGame.update();
+    buttons.howToPlay.update();
+    buttons.historic.update();
+    buttons.options.update();
+    buttons.credits.update();
+    buttons.exit.update();
+}
+
+/* Destruição das variáveis */
+void destroyGame(Game& game){
     if (game.gameData.orders != nullptr){
         game.gameData.orders->destroy();
     }
+}
+
+/* Funções auxiliares */
+
+Rectangle boundsFromWidth(float x, float y, float width, const Texture2D& image){
+    if (image.width == 0){
+        return {x, y, width, width};   // textura inválida: evita divisão por zero
+    }
+    float height = (width * (float)image.height) / (float)image.width;
+    return {x, y, width, height};
+}
+
+Rectangle mainMenuButtonsBounds(int column, int row, const Texture2D& image){
+    float width = (float)image.width;
+    float height = (float)image.height;
+
+    float x = Formatting::MarginLeft + column * (width + Formatting::ButtonHorizontalGap);
+    float y = Formatting::MenuGridTopY + row * (height + Formatting::ButtonVerticalGap);
+
+    return {x, y, width, height};
 }

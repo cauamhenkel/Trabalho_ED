@@ -2,10 +2,10 @@
 #include "graphics.hpp"
 
 int main(int argc, char* argv[]){
-    // descomentar esse bagulho quando a gente botar pra rodar os 2 arquivos certinho
     if (argc < 3){
         return 1;
     }
+
     InitWindow(Constants::ScreenWidth, Constants::ScreenHeight, "Trabalho Final ED");
     SetTargetFPS(Constants::Fps);
     // depois tenho que adicionar um cursor novo bonito
@@ -13,8 +13,9 @@ int main(int argc, char* argv[]){
 
     Game game {};
 
-    initializeGame(game, argv);
+    // É preciso inicializar os assets antes porque algumas variáveis dependem das texturas carregadas
     initializeAssets(game.assets);
+    initializeGame(game, argv, game.assets.generalAssets);
 
     while (!WindowShouldClose() && (game.exitGame == false)){
         processGame(game);
@@ -22,7 +23,7 @@ int main(int argc, char* argv[]){
         drawGame(game);
     }
 
-    destroyVariables(game);
+    destroyGame(game);
     unloadAssets(game.assets);
 
     CloseWindow();
