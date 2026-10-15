@@ -11,6 +11,7 @@ void initializeGame(Game& game, char* filenames[], GeneralAssets& assets){
 // talvez da pra só mandar os botões ao invés do jogo todo
 void initializeButtons(GameButtons& buttons, GeneralAssets& assets){
     initializeMainMenuButtons(buttons.mainMenuButtons, assets);
+    initializePauseMenuButtons(buttons.pausedMenuButtons, assets);
 }
 
 void initializeMainMenuButtons(MainMenuButtons& buttons, GeneralAssets& assets){
@@ -31,6 +32,17 @@ void initializeMainMenuButtons(MainMenuButtons& buttons, GeneralAssets& assets){
 
     buttons.exit.bounds = mainMenuButtonsBounds(1, 2, assets.button);
     buttons.exit.text = "Sair";
+}
+
+void initializePauseMenuButtons(PausedMenuButtons& buttons, GeneralAssets& assets){
+    buttons.returnToGame.bounds = pauseMenuButtonBounds(0, assets.button);
+    buttons.returnToGame.text = "Voltar ao jogo";
+
+    buttons.returnToMenu.bounds = pauseMenuButtonBounds(1, assets.button);
+    buttons.returnToMenu.text = "Voltar ao menu";
+
+    buttons.exit.bounds = pauseMenuButtonBounds(2, assets.button);
+    buttons.exit.text = "Sair do jogo";
 }
 
 void readOrders(NodeAvl*& avl, char* filename){
@@ -61,14 +73,16 @@ void processGame(Game& game){
         processMainMenu(game);
         break;
     case GameState::PauseMenu:
-
+        processPausedMenu(game);
         break;
     // etc...
     }
 }
 
 void processGameplay(Game& game){
-
+    if (IsKeyPressed(KEY_TAB)){
+        game.gameState = GameState::PauseMenu;
+    }
 }
 
 void processMainMenu(Game& game){
@@ -105,6 +119,27 @@ void updateMainMenuButtons(MainMenuButtons& buttons){
     buttons.exit.update();
 }
 
+void processPausedMenu(Game& game){
+    PausedMenuButtons& buttons = game.buttons.pausedMenuButtons;
+    updatePausedMenuButtons(buttons);
+
+    if (buttons.returnToGame.isClicked()){
+        game.gameState = GameState::InGame;
+    }
+    if (buttons.returnToMenu.isClicked()){
+        game.gameState = GameState::MainMenu;
+    }
+    if (buttons.exit.isClicked()){
+        game.exitGame = true;
+    }
+}
+
+void updatePausedMenuButtons(PausedMenuButtons& buttons){
+    buttons.returnToGame.update();
+    buttons.returnToMenu.update();
+    buttons.exit.update();
+}
+
 /* Destruição das variáveis */
 void destroyGame(Game& game){
     if (game.gameData.orders != nullptr){
@@ -128,6 +163,16 @@ Rectangle mainMenuButtonsBounds(int column, int row, const Texture2D& image){
 
     float x = Formatting::MarginLeft + column * (width + Formatting::ButtonHorizontalGap);
     float y = Formatting::MenuGridTopY + row * (height + Formatting::ButtonVerticalGap);
+
+    return {x, y, width, height};
+}
+
+Rectangle pauseMenuButtonBounds(int row, const Texture2D& image){
+    float width  = (float)image.width;
+    float height = (float)image.height;
+
+    float x = (Constants::ScreenWidth - width) / 2.0f;
+    float y = Formatting::PauseMenuTopY + row * (height + Formatting::ButtonVerticalGap);
 
     return {x, y, width, height};
 }
