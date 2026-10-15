@@ -7,8 +7,8 @@ void initializeAssets(Assets& assets){
 }
 
 void initializeGeneralAssets(GeneralAssets& assets){
-    assets.button = loadTextureResizedByHeight(Formatting::ButtonHeight, "../assets/general_assets/button.png");
-    assets.hoveredButton = loadTextureResizedByHeight(Formatting::ButtonHeight, "../assets/general_assets/hovered_button.png");
+    assets.button = loadTextureResizedByHeight(Formatting::ButtonHeight, "assets/general_assets/button.png");
+    assets.hoveredButton = loadTextureResizedByHeight(Formatting::ButtonHeight, "assets/general_assets/hovered_button.png");
 }
 
 void initializeMainMenuAssets(MainMenuAssets& assets){
