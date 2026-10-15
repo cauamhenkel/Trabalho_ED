@@ -10,6 +10,7 @@ struct NodeHash{
 
 struct HashMap{
     size_t size;
+    int elements;
     NodeHash** buckets;
     std::function<size_t(int, size_t)> hashFunc;
 

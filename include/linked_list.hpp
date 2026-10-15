@@ -16,11 +16,9 @@ struct List{
 
     char search(int i);
     
-    bool insertBeginning();
-    bool insertEnd();
+    bool insertBeginning(char ing);
+    bool insertEnd(char ing);
 
-
-    void insert(char ing);
     void remove(int i);
 
     int size();

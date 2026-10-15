@@ -3,6 +3,7 @@
 void HashMap::init(size_t s, std::function<size_t(int, size_t)> hashFu){
     size=s;
     hashFunc=hashFu;
+    elements=0;
     buckets=new NodeHash*[s];
     for(size_t i=0; i<s; i++){
         buckets[i]=nullptr;
@@ -30,6 +31,7 @@ bool HashMap::insert(int key, std::string value){
     novo->data.order=value;
     novo->next=buckets[i];
     buckets[i]=novo;
+    elements++;
     return true;
 }
 
@@ -44,6 +46,7 @@ void HashMap::destroy(){
     delete[] buckets;
     buckets=nullptr;
     size=0;
+    elements=0;
 }
 
 bool HashMap::get(int key, std::string& out) {
@@ -67,12 +70,14 @@ bool HashMap::remove(int key){
         NodeHash* n = buckets[i]->next;
         delete buckets[i];
         buckets[i]=n;
+        elements--;
         return true;
     }
     for(NodeHash* current = buckets[i]; current!=nullptr; prev=current, current=current->next){
         if(current->data.code==key){
             prev->next=current->next;
             delete current;
+            elements--;
             return true;
         }
     }
