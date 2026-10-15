@@ -75,6 +75,22 @@ void processMainMenu(Game& game){
     MainMenuButtons& buttons = game.buttons.mainMenuButtons;
     updateMainMenuButtons(buttons);
 
+    if (buttons.newGame.isClicked()){
+        game.gameState = GameState::InGame;
+        // inserir função para reiniciar dados do jogo
+    }
+    if (buttons.howToPlay.isClicked()){
+        game.gameState = GameState::HowToPlay;
+    }
+    if (buttons.historic.isClicked()){
+        game.gameState = GameState::Historic;
+    }
+    if (buttons.options.isClicked()){
+        game.gameState = GameState::Options;
+    }
+    if (buttons.credits.isClicked()){
+        game.gameState = GameState::Credits;
+    }
     if (buttons.exit.isClicked()){
         game.exitGame = true;
     }

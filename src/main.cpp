@@ -29,3 +29,11 @@ int main(int argc, char* argv[]){
     CloseWindow();
     return 0;
 }
+
+/*
+Coisas para lembrar:
+
+- Fazer alguma função para resetar alguns dados do jogo a cada novo jogo 
+(chamada só no inicio para ter certeza que o pause funciona)
+provavelmente vai ser no processMainMenu()
+*/
