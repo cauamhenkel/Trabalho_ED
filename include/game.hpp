@@ -21,8 +21,15 @@ struct MainMenuButtons{
     Button exit {};
 };
 
+struct PausedMenuButtons{
+    Button returnToGame {};
+    Button returnToMenu {};
+    Button exit {};
+};
+
 struct GameButtons{
     MainMenuButtons mainMenuButtons {};
+    PausedMenuButtons pausedMenuButtons {};
 };
 
 /* Structs para assets */
@@ -72,6 +79,7 @@ void initializeGame(Game& game, char* filenames[], GeneralAssets& assets);
 
 void initializeButtons(GameButtons& buttons, GeneralAssets& assets);
 void initializeMainMenuButtons(MainMenuButtons& buttons, GeneralAssets& assets);
+void initializePauseMenuButtons(PausedMenuButtons& buttons, GeneralAssets& assets);
 
 void readOrders(NodeAvl*& avl, char* filename);
 
@@ -82,12 +90,18 @@ void processGameplay(Game& game);
 
 void processMainMenu(Game& game);
 void updateMainMenuButtons(MainMenuButtons& buttons);
+
+void processPausedMenu(Game& game);
+void updatePausedMenuButtons(PausedMenuButtons& buttons);
+
 /* Destruição das variáveis */
 void destroyGame(Game& game);
 
 /* Funções auxiliares */
 // ver ainda se vou usar todas ou se vou tirar algumas
 Rectangle boundsFromWidth(float x, float y, float width, const Texture2D& image);
+
 Rectangle mainMenuButtonsBounds(int column, int row, const Texture2D& image);
+Rectangle pauseMenuButtonBounds(int row, const Texture2D& image);
 
 #endif
