@@ -27,7 +27,9 @@ void Stack::reverse(){
 Ingredient Stack::pop(){
     if(isEmpty()){
         Ingredient retValue;
-        retValue.c='\0';
+        retValue.ingredient = '\0';
+        retValue.remainingTurns = 0;
+        retValue.state = IngredientState::Rotten;
         return retValue;
     }
     Ingredient retValue=top->ingred;

@@ -3,10 +3,6 @@
 
 #include "common.hpp"
 
-struct Ingredient{
-    char c;
-};
-
 struct NodeStack{
     Ingredient ingred;
     NodeStack* next;

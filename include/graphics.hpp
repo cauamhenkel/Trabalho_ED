@@ -9,6 +9,8 @@ void initializeGameplayAssets(GameplayAssets& assets);
 void initializeMainMenuAssets(MainMenuAssets& assets);
 
 void drawGame(const Game& game);
+void drawCursor(const GeneralAssets& assets);
+
 void drawGameplay(const Game& game);
 void drawMainMenu(const Game& game);
 void drawPausedMenu(const Game& game);

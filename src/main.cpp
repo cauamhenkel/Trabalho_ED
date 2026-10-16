@@ -8,8 +8,7 @@ int main(int argc, char* argv[]){
 
     InitWindow(Constants::ScreenWidth, Constants::ScreenHeight, "Trabalho Final ED");
     SetTargetFPS(Constants::Fps);
-    // depois tenho que adicionar um cursor novo bonito
-    // HideCursor();
+    HideCursor();
 
     Game game {};
 

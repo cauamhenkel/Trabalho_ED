@@ -21,8 +21,8 @@ void initializeMainMenuButtons(MainMenuButtons& buttons, GeneralAssets& assets){
     buttons.howToPlay.bounds = mainMenuButtonsBounds(0, 1, assets.button);
     buttons.howToPlay.text = "Como jogar";
 
-    buttons.historic.bounds = mainMenuButtonsBounds(0, 2, assets.button);
-    buttons.historic.text = "Historico";
+    buttons.history.bounds = mainMenuButtonsBounds(0, 2, assets.button);
+    buttons.history.text = "Historico";
 
     buttons.options.bounds = mainMenuButtonsBounds(1, 0, assets.button);
     buttons.options.text = "Opcoes";
@@ -96,8 +96,8 @@ void processMainMenu(Game& game){
     if (buttons.howToPlay.isClicked()){
         game.gameState = GameState::HowToPlay;
     }
-    if (buttons.historic.isClicked()){
-        game.gameState = GameState::Historic;
+    if (buttons.history.isClicked()){
+        game.gameState = GameState::History;
     }
     if (buttons.options.isClicked()){
         game.gameState = GameState::Options;
@@ -113,7 +113,7 @@ void processMainMenu(Game& game){
 void updateMainMenuButtons(MainMenuButtons& buttons){
     buttons.newGame.update();
     buttons.howToPlay.update();
-    buttons.historic.update();
+    buttons.history.update();
     buttons.options.update();
     buttons.credits.update();
     buttons.exit.update();

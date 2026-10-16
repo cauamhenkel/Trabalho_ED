@@ -7,8 +7,9 @@ void initializeAssets(Assets& assets){
 }
 
 void initializeGeneralAssets(GeneralAssets& assets){
-    assets.button = loadTextureResizedByHeight(Formatting::ButtonHeight, "../assets/general_assets/sprites/button.png");
-    assets.hoveredButton = loadTextureResizedByHeight(Formatting::ButtonHeight, "../assets/general_assets/sprites/hovered_button.png");
+    assets.cursor = loadTextureResizedByHeight(Constants::CursorHeight, "../assets/general_assets/sprites/Cursor.png");
+    assets.button = loadTextureResizedByHeight(Formatting::ButtonHeight, "../assets/general_assets/sprites/Button.png");
+    assets.hoveredButton = loadTextureResizedByHeight(Formatting::ButtonHeight, "../assets/general_assets/sprites/Hovered_button.png");
 }
 
 void initializeMainMenuAssets(MainMenuAssets& assets){
@@ -37,7 +38,13 @@ void drawGame(const Game& game){
     // etc...
     }
 
+    drawCursor(game.assets.generalAssets);
     EndDrawing();
+}
+
+void drawCursor(const GeneralAssets& assets){
+    Vector2 pos {GetMousePosition()};
+    DrawTexture(assets.cursor, pos.x, pos.y, WHITE);
 }
 
 void drawGameplay(const Game& game){
@@ -50,7 +57,7 @@ void drawMainMenu(const Game& game){
 
     drawButton(menu.newGame, assets);
     drawButton(menu.howToPlay, assets);
-    drawButton(menu.historic, assets);
+    drawButton(menu.history, assets);
     drawButton(menu.options, assets);
     drawButton(menu.credits, assets);
     drawButton(menu.exit, assets);

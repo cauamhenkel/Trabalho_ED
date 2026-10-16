@@ -15,7 +15,7 @@ struct GameData{
 struct MainMenuButtons{
     Button newGame {};
     Button howToPlay {};
-    Button historic {};
+    Button history {};
     Button options {};
     Button credits {};
     Button exit {};
@@ -34,6 +34,7 @@ struct GameButtons{
 
 /* Structs para assets */
 struct GeneralAssets{
+    Texture2D cursor {};
     Texture2D button {};
     Texture2D hoveredButton {};
 };
