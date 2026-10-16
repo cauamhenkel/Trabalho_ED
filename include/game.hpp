@@ -37,6 +37,7 @@ struct GeneralAssets{
     Texture2D cursor {};
     Texture2D button {};
     Texture2D hoveredButton {};
+    Font font {};
 };
 
 struct MainMenuAssets{

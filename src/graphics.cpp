@@ -10,6 +10,7 @@ void initializeGeneralAssets(GeneralAssets& assets){
     assets.cursor = loadTextureResizedByHeight(Constants::CursorHeight, "../assets/general_assets/sprites/Cursor.png");
     assets.button = loadTextureResizedByHeight(Formatting::ButtonHeight, "../assets/general_assets/sprites/Button.png");
     assets.hoveredButton = loadTextureResizedByHeight(Formatting::ButtonHeight, "../assets/general_assets/sprites/Hovered_button.png");
+    assets.font = LoadFontEx("../assets/general_assets/Itim_Regular.ttf", Formatting::ButtonFontSize, nullptr, 0);
 }
 
 void initializeMainMenuAssets(MainMenuAssets& assets){
@@ -79,8 +80,11 @@ void unloadAssets(Assets& assets){
 }
 
 void unloadGeneralAssets(GeneralAssets& assets){
+    UnloadTexture(assets.cursor);
     UnloadTexture(assets.button);
     UnloadTexture(assets.hoveredButton);
+
+    UnloadFont(assets.font);
 }
 
 void unloadMainMenuAssets(MainMenuAssets& assets){
@@ -96,14 +100,19 @@ void drawButton(const Button& button, const GeneralAssets& assets){
     DrawTexture(image, (int)button.bounds.x, (int)button.bounds.y, WHITE);
 
     if(!button.text.empty()){
-        const int fontSize {Formatting::ButtonFontSize};
-        int textWidth = MeasureText(button.text.c_str(), fontSize);
+        const float fontSize {(float)Formatting::ButtonFontSize};
+        const float spacing  {Formatting::ButtonFontSpacing};
+
+        // MeasureTextEx devolve largura (x) e altura (y) do texto
+        Vector2 textSize = MeasureTextEx(assets.font, button.text.c_str(), fontSize, spacing);
 
         // centraliza o texto dentro do botão
-        int textX = (int)(button.bounds.x + (button.bounds.width  - textWidth) / 2.0f);
-        int textY = (int)(button.bounds.y + (button.bounds.height - fontSize)  / 2.0f);
+        Vector2 textPos {
+            (float)(int)(button.bounds.x + (button.bounds.width  - textSize.x) / 2.0f),
+            (float)(int)(button.bounds.y + (button.bounds.height - textSize.y) / 2.0f)
+        };
 
-        DrawText(button.text.c_str(), textX, textY, fontSize, BLACK);
+        DrawTextEx(assets.font, button.text.c_str(), textPos, fontSize, spacing, BLACK);
     }
 }
 

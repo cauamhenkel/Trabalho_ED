@@ -14,8 +14,8 @@
 
 namespace Constants{
     inline constexpr int Fps {60};
-    inline constexpr int ScreenWidth {800};
-    inline constexpr int ScreenHeight {600};
+    inline constexpr int ScreenWidth {1200};
+    inline constexpr int ScreenHeight {675};
     inline constexpr int CursorHeight {Constants::ScreenHeight / 25};
 }
 
@@ -35,6 +35,7 @@ namespace Ingredients{
 }
 
 namespace Formatting{
+    inline constexpr float ButtonFontSpacing {1.0f};
     // Margens da tela
     inline constexpr int MarginLeft {Constants::ScreenWidth / 32};    // ~25 px
     inline constexpr int MarginBottom {Constants::ScreenHeight / 13};   // ~46 px
