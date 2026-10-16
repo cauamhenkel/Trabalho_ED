@@ -18,6 +18,7 @@ add_executable(${PROJECT_NAME}
     src/linked_list.cpp
     src/main.cpp
     src/timer.cpp
+    src/stack.cpp
     # Adicione os novos arquivos .cpp aqui conforme for criando-os
 )
 
