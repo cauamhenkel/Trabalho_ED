@@ -7,7 +7,7 @@
 
 /* Structs que compõem o jogo */
 struct GameData{
-    NodeAvl* orders {};
+    Orders orders {};
 };
 
 /* Structs para botões */
@@ -81,7 +81,7 @@ void initializeButtons(GameButtons& buttons, GeneralAssets& assets);
 void initializeMainMenuButtons(MainMenuButtons& buttons, GeneralAssets& assets);
 void initializePauseMenuButtons(PausedMenuButtons& buttons, GeneralAssets& assets);
 
-void readOrders(NodeAvl*& avl, char* filename);
+void readOrders(Orders& orders, char* filename);
 
 /* Processamento da lógica do jogo */
 void processGame(Game& game);

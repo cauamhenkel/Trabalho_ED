@@ -45,7 +45,7 @@ void initializePauseMenuButtons(PausedMenuButtons& buttons, GeneralAssets& asset
     buttons.exit.text = "Sair do jogo";
 }
 
-void readOrders(NodeAvl*& avl, char* filename){
+void readOrders(Orders& orders, char* filename){
     std::ifstream ordersFile {};
     Order data {};
     /* while que le os arquivos, 
@@ -58,7 +58,7 @@ void readOrders(NodeAvl*& avl, char* filename){
         // tem que arrumar pra ler direito, 
         // o arquivo obviamente n consegue ler data direto, só int/string, etc
         data << ordersFile;
-        avl = avl.insert(data);
+        orders = orders.insert(data);
     }
     */
 }
@@ -142,9 +142,7 @@ void updatePausedMenuButtons(PausedMenuButtons& buttons){
 
 /* Destruição das variáveis */
 void destroyGame(Game& game){
-    if (game.gameData.orders != nullptr){
-        game.gameData.orders->destroy();
-    }
+    game.gameData.orders.destroy();
 }
 
 /* Funções auxiliares */

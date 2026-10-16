@@ -4,7 +4,7 @@
 struct ListNode{
     char ingredient; //provisório
     ListNode* next;
-}
+};
 
 struct List{
     ListNode* ini;
@@ -19,14 +19,14 @@ struct List{
     bool insertBeginning(char ing);
     bool insertEnd(char ing);
     char removeBeginning();
-    char removeEnd()
+    char removeEnd();
 
     char remove(int i);
     bool insert(char ing, int i);
 
     int size();
 
-}
+};
 
 
 #endif
