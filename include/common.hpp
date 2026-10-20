@@ -98,4 +98,9 @@ struct Ingredient{
     int remainingTurns {};    // Salva o tempo para estragar se o ingrediente é perecivel
 };
 
+struct HistoryEntry{
+    std::string name {};
+    int points {};
+};
+
 #endif

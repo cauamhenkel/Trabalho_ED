@@ -30,6 +30,7 @@ int main(int argc, char* argv[]){
 }
 
 /*
+
 Coisas para lembrar:
 - Ideia das telas:
 tela principal: clientes, montagem do hambueguer, seleção de ingredientes não pereciveis e que nao precisam de preparo
@@ -42,21 +43,5 @@ tela da esquerda: chapa, onde se prepara os ingredientes preparaveis e perecivei
 (chamada só no inicio para ter certeza que o pause funciona)
 provavelmente vai ser no processMainMenu()
 - tambem tem que salvar informações toda vez que sai do jogo para o menu
-
-// dar uma olhada depois nessas structs
-- structs:
-enum class IgredientState{
-    NeedPreparation,
-    Prepared,
-    HalfReady, // pra hamburgueres que precisam ser virados
-    Ready,
-    Rotten     // pra quando o perecivel estraga 
-};
-
-struct Ingredient{
-    char ingredient {};       // Salva qual ingrediente é
-    IngredientState state {}; // salva o estado (precisa ser preparado, parcialmente preparado, está pronto, está preparado)
-    int remainingTurns {};    // Salva o tempo para estragar se o ingrediente é perecivel
-};
 
 */

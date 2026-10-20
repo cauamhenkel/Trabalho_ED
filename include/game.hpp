@@ -4,10 +4,12 @@
 #include "avl.hpp"
 #include "buttons.hpp"
 #include "common.hpp"
+#include "history.hpp"
 
 /* Structs que compõem o jogo */
 struct GameData{
     Orders orders {};
+    History history {};
 };
 
 /* Structs para botões */

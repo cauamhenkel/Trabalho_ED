@@ -15,12 +15,12 @@ add_executable(${PROJECT_NAME}
     src/graphics.cpp
     src/hash.cpp
     src/heap.cpp
+    src/history.cpp
     src/linked_list.cpp
     src/main.cpp
+    src/queue.cpp
     src/timer.cpp
     src/stack.cpp
-    src/queue.cpp
-    # Adicione os novos arquivos .cpp aqui conforme for criando-os
 )
 
 # 4. Inclui a pasta de headers local do projeto
