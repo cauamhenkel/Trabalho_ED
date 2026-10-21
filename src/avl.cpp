@@ -1,7 +1,8 @@
 #include "avl.hpp"
 
 Order Orders::search(int code){
-    NodeAvl* result {searchAvl(data, code)};
+    searches++;
+    NodeAvl* result {searchAvl(data, code, comparisons)};
     if (result == nullptr){
         return Order{-1, ""};
     }
@@ -60,17 +61,19 @@ NodeAvl* insertAvl(NodeAvl* node, const Order& data, int& numRots, int& numNodes
     return rebalanceAvl(node, numRots);
 }
 
-NodeAvl* searchAvl(NodeAvl* node, int code){
+NodeAvl* searchAvl(NodeAvl* node, int code, int& comps){
     if (node == nullptr){
         return nullptr;
     }
     if (node->data.code == code){
+        comps++;
         return node;
     }
     if (node->data.code > code){
-        return searchAvl(node->left, code);
+        comps++;
+        return searchAvl(node->left, code, comps);
     }
-    return searchAvl(node->right, code);
+    return searchAvl(node->right, code, comps);
 }
 
 NodeAvl* removeAvl(NodeAvl* node, int code, int& numRots){

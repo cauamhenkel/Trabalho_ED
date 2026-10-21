@@ -5,6 +5,9 @@ void initializeGame(Game& game, char* filenames[], GeneralAssets& assets, std::o
     game.gameState = GameState::MainMenu;
 
     initializeButtons(game.buttons, assets);
+
+    logFile<<"Loading Stats: \n\n";
+
     // argv[1] é o arquivo de pedidos
     Timer t;
     timer_iniciar(&t);
@@ -17,6 +20,16 @@ void initializeGame(Game& game, char* filenames[], GeneralAssets& assets, std::o
     "Number of inserted Nodes: "<<game.gameData.orders.numNodes<<"\n"<<
     "Height of tree: "<<avlHeight(game.gameData.orders.data)+1<<"\n"<<
     "Number of rotations: "<<game.gameData.orders.numRotations<<"\n"<<
+    "Time to Load: "<<loadTime<<"\n\n";
+
+    timer_iniciar(&t);
+
+    readHistory(game.gameData.history, filenames[2]);
+
+    loadTime=timer_parar(&t);
+
+    logFile<<"History:\n"<<
+    "Number of loaded entries: "<<game.gameData.history.size<<"\n"<<
     "Time to Load: "<<loadTime<<"\n\n";
 
 }
@@ -69,6 +82,19 @@ void readOrders(Orders& orders, char* filename){
         orders.insert(data);
     }
 
+}
+
+void readHistory(History& history, char* filename){
+    std::ifstream historyFile(filename);
+    HistoryEntry data {};
+    std::string name;
+    int points;
+    while (getline(historyFile, name) && historyFile>>points){
+        historyFile.ignore(); //pula o \n q sobra
+        data.name=name;
+        data.points=points;
+        history.insertEnd(data);
+    }
 }
 
 /* Lógica do jogo */

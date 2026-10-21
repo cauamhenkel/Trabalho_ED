@@ -86,6 +86,7 @@ void initializeMainMenuButtons(MainMenuButtons& buttons, GeneralAssets& assets);
 void initializePauseMenuButtons(PausedMenuButtons& buttons, GeneralAssets& assets);
 
 void readOrders(Orders& orders, char* filename);
+void readHistory(History& history, char* filename);
 
 /* Processamento da lógica do jogo */
 void processGame(Game& game);

@@ -16,6 +16,8 @@ struct Orders{
     int minValue {};
     int numRotations {0};
     int numNodes {0};
+    int comparisons {0};
+    int searches {0};
 
     Order search(int code);
     void insert(const Order& newData);
@@ -26,7 +28,7 @@ struct Orders{
 
 /* Funções do NodeAvl */
 NodeAvl* insertAvl(NodeAvl* node, const Order& data, int& numRots, int& numNodes);
-NodeAvl* searchAvl(NodeAvl* node, int code);
+NodeAvl* searchAvl(NodeAvl* node, int code, int& comps);
 NodeAvl* removeAvl(NodeAvl* node, int code, int& numRots);    
 NodeAvl* destroyAvl(NodeAvl* node);
 void printInOrderAvl(NodeAvl* node);

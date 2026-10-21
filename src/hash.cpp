@@ -13,16 +13,22 @@ void HashMap::init(size_t s, std::function<size_t(int, size_t)> hashFu){
 bool HashMap::contains(int key){
     size_t i=hashFunc(key, size);
     for(NodeHash* current=buckets[i]; current!=nullptr; current=current->next){
-        if(current->data.code==key) return true;
+        if(current->data.code==key){
+            return true;  
+        }
     }
     return false;
 }
 
 bool HashMap::insert(int key, std::string value){
     size_t i = hashFunc(key, size);
+    if(buckets[i]!=nullptr){
+        collisions++;
+    }
     for(NodeHash* current = buckets[i]; current != nullptr; current = current->next){
         if(current->data.code == key){
             current->data.order = value;
+            collisions--;
             return false;
         }
     }
@@ -35,14 +41,19 @@ bool HashMap::insert(int key, std::string value){
     return true;
 }
 
-void HashMap::destroy(){
+void HashMap::clear(){
     for(size_t i=0; i<size; i++){
         for(NodeHash* current=buckets[i]; current!=nullptr; ){
             NodeHash* toDelete=current;
             current=current->next;
             delete toDelete;
         }
+        buckets[i]=nullptr;
     }
+}
+
+void HashMap::destroy(){
+    clear();
     delete[] buckets;
     buckets=nullptr;
     size=0;
@@ -54,9 +65,11 @@ bool HashMap::get(int key, std::string& out) {
     for (NodeHash* current = buckets[i]; current!=nullptr; current = current->next) {
         if (current->data.code == key) {
             out = current->data.order;
+            hits++;
             return true;
         }
     }
+    misses++;
     return false;
 }
 

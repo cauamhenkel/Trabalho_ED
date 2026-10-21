@@ -11,11 +11,15 @@ struct NodeHash{
 struct HashMap{
     size_t size;
     int elements;
+    int hits;
+    int misses;
+    int collisions;
     NodeHash** buckets;
     std::function<size_t(int, size_t)> hashFunc;
 
     void init(size_t s, std::function<size_t(int, size_t)> hashFu);
     void destroy();
+    void clear();
 
     
     bool insert(int key, std::string value);
