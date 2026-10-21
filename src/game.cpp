@@ -151,6 +151,7 @@ void updatePausedMenuButtons(PausedMenuButtons& buttons){
 /* Destruição das variáveis */
 void destroyGame(Game& game){
     game.gameData.orders.destroy();
+    game.gameData.history.destroy();
 }
 
 /* Funções auxiliares */
