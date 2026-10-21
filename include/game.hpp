@@ -79,7 +79,7 @@ struct Game{
 };
 
 /* Inicialização das variáveis */
-void initializeGame(Game& game, char* filenames[], GeneralAssets& assets);
+void initializeGame(Game& game, char* filenames[], GeneralAssets& assets, std::ofstream& logFile);
 
 void initializeButtons(GameButtons& buttons, GeneralAssets& assets);
 void initializeMainMenuButtons(MainMenuButtons& buttons, GeneralAssets& assets);

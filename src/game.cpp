@@ -1,12 +1,24 @@
 #include "game.hpp"
 
 /* Inicialização das variáveis */
-void initializeGame(Game& game, char* filenames[], GeneralAssets& assets){
+void initializeGame(Game& game, char* filenames[], GeneralAssets& assets, std::ofstream& logFile){
     game.gameState = GameState::MainMenu;
 
     initializeButtons(game.buttons, assets);
     // argv[1] é o arquivo de pedidos
+    Timer t;
+    timer_iniciar(&t);
+
     readOrders(game.gameData.orders, filenames[1]);
+    
+    double loadTime=timer_parar(&t);
+
+    logFile<<"AVL:\n"<<
+    "Number of inserted Nodes: "<<game.gameData.orders.numNodes<<"\n"<<
+    "Height of tree: "<<avlHeight(game.gameData.orders.data)+1<<"\n"<<
+    "Number of rotations: "<<game.gameData.orders.numRotations<<"\n"<<
+    "Time to Load: "<<loadTime<<"\n\n";
+
 }
 // talvez da pra só mandar os botões ao invés do jogo todo
 void initializeButtons(GameButtons& buttons, GeneralAssets& assets){
@@ -46,21 +58,17 @@ void initializePauseMenuButtons(PausedMenuButtons& buttons, GeneralAssets& asset
 }
 
 void readOrders(Orders& orders, char* filename){
-    std::ifstream ordersFile {};
+    std::ifstream ordersFile(filename);
     Order data {};
-    /* while que le os arquivos, 
-    // nesse momento avl é nullptr
-    // le o primeiro item do arquivo e adiciona na arvore
-    // depois disso da pra usar insert pq o ponteiro ja n vai mais ser nulo
-    data << ordersFile; // arrumar essa porra dps
-    avl = initialize(data);
-    while (){
-        // tem que arrumar pra ler direito, 
-        // o arquivo obviamente n consegue ler data direto, só int/string, etc
-        data << ordersFile;
-        orders = orders.insert(data);
+    std::string ord;
+    int cod;
+
+    while(ordersFile>>cod>>ord){
+        data.code=cod;
+        data.order=ord;
+        orders.insert(data);
     }
-    */
+
 }
 
 /* Lógica do jogo */

@@ -8,13 +8,13 @@ Order Orders::search(int code){
     return result->data;
 }
 
-void Orders::insert(Order& newData){
+void Orders::insert(const Order& newData){
     if (data == nullptr){
         maxValue = newData.code;
         minValue = newData.code;
     }
     
-    data = insertAvl(data, newData);
+    data = insertAvl(data, newData, numRotations, numNodes);
 
     if (newData.code > maxValue){
         maxValue = newData.code;
@@ -25,7 +25,7 @@ void Orders::insert(Order& newData){
 }
 
 void Orders::remove(int code){
-    data = removeAvl(data, code);
+    data = removeAvl(data, code, numRotations);
 }
 
 void Orders::destroy(){
@@ -37,8 +37,10 @@ void Orders::printInOrder(){
 }
 
 /* Funções do NodeAvl */
-NodeAvl* insertAvl(NodeAvl* node, Order& data){
+NodeAvl* insertAvl(NodeAvl* node, const Order& data, int& numRots, int& numNodes){
+    
     if (node == nullptr){
+        numNodes++;
         NodeAvl* newNode {new NodeAvl};
         newNode->data = data;
         newNode->height = 0;
@@ -47,15 +49,15 @@ NodeAvl* insertAvl(NodeAvl* node, Order& data){
         return newNode;
     }
     if (data.code < node->data.code){
-        node->left = insertAvl(node->left, data);
+        node->left = insertAvl(node->left, data, numRots, numNodes);
     }
     else if (data.code > node->data.code){
-        node->right = insertAvl(node->right, data);
+        node->right = insertAvl(node->right, data, numRots, numNodes);
     }
     else{
         return node;
     }
-    return rebalanceAvl(node);
+    return rebalanceAvl(node, numRots);
 }
 
 NodeAvl* searchAvl(NodeAvl* node, int code){
@@ -71,15 +73,15 @@ NodeAvl* searchAvl(NodeAvl* node, int code){
     return searchAvl(node->right, code);
 }
 
-NodeAvl* removeAvl(NodeAvl* node, int code){
+NodeAvl* removeAvl(NodeAvl* node, int code, int& numRots){
     if (node == nullptr){
         return nullptr;
     }
     if (node->data.code > code){
-        node->left = removeAvl(node->left, code);
+        node->left = removeAvl(node->left, code, numRots);
     }
     else if (node->data.code < code){
-        node->right = removeAvl(node->right, code);
+        node->right = removeAvl(node->right, code, numRots);
     }
     else{
         if (node->left == nullptr){
@@ -94,9 +96,9 @@ NodeAvl* removeAvl(NodeAvl* node, int code){
         }
         NodeAvl* sucessor {minimumAvl(node->right)};
         node->data = sucessor->data;
-        node->right = removeAvl(node->right, sucessor->data.code);
+        node->right = removeAvl(node->right, sucessor->data.code, numRots);
     }
-    return rebalanceAvl(node);
+    return rebalanceAvl(node, numRots);
 }
 
 NodeAvl* destroyAvl(NodeAvl* node){
@@ -165,24 +167,28 @@ NodeAvl* rotLeftAvl(NodeAvl* node){
     return y;
 }
 
-NodeAvl* rebalanceAvl(NodeAvl* node){
+NodeAvl* rebalanceAvl(NodeAvl* node, int& numRots){
     updateHeightAvl(node);
     int fb = avlFb(node);
 
     if(fb == 2 && avlFb(node->left) >= 0){
+        numRots++;
         return rotRightAvl(node);
     }
     
     if(fb == -2 && avlFb(node->right) <= 0){
+        numRots++;
         return rotLeftAvl(node);
     }
 
     if(fb == 2){
+        numRots+=2;
         node->left = rotLeftAvl(node->left);
         return rotRightAvl(node);
     }
 
     if(fb == -2){
+        numRots+=2;
         node->right = rotRightAvl(node->right);
         return rotLeftAvl(node);
     }
