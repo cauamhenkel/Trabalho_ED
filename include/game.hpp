@@ -9,7 +9,7 @@
 /* Structs que compõem o jogo */
 struct GameData{
     Orders orders {};
-    DynamicArray history {};
+    History history {};
 };
 
 /* Structs para botões */
@@ -86,7 +86,7 @@ void initializeMainMenuButtons(MainMenuButtons& buttons, GeneralAssets& assets);
 void initializePauseMenuButtons(PausedMenuButtons& buttons, GeneralAssets& assets);
 
 void readOrders(Orders& orders, char* filename);
-void readHistory(DynamicArray& history, char* filename);
+void readHistory(History& history, char* filename);
 
 /* Processamento da lógica do jogo */
 void processGame(Game& game);

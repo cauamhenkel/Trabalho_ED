@@ -85,7 +85,7 @@ void readOrders(Orders& orders, char* filename){
 
 }
 
-void readHistory(DynamicArray& history, char* filename){
+void readHistory(History& history, char* filename){
     std::ifstream historyFile(filename);
     HistoryEntry data {};
     std::string name;
