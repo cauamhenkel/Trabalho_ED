@@ -1,7 +1,7 @@
 #include "avl.hpp"
 
 Order Orders::search(int code){
-    searches++;
+    ++searches;
     NodeAvl* result {searchAvl(data, code, comparisons)};
     if (result == nullptr){
         return Order{-1, ""};

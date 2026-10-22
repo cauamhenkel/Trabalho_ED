@@ -1,6 +1,6 @@
-#include "history.hpp"
+#include "dynamic_array.hpp"
 
-void History::insertEnd(const HistoryEntry& entry){
+void DynamicArray::insertEnd(const HistoryEntry& entry){
     if (capacity == size){
         resize();
     }
@@ -9,35 +9,35 @@ void History::insertEnd(const HistoryEntry& entry){
     ++size;
 }
 
-void History::removeEnd(){
+void DynamicArray::removeEnd(){
     if (size > 0){
        --size; 
     }
 }
 
-HistoryEntry* History::get(int index){
+HistoryEntry* DynamicArray::get(int index){
     if (index < 0 || index >= size){
         return nullptr;
     }
     return &data[index];
 }
 
-void History::clear(){
+void DynamicArray::clear(){
     size = 0;
 }
 
-void History::sort(){
+void DynamicArray::sort(){
     
 }
 
-void History::destroy(){
+void DynamicArray::destroy(){
     delete[] data;
     data = nullptr;
     size = 0;
     capacity = 0;
 }
 
-void History::resize(){
+void DynamicArray::resize(){
     HistoryEntry* temp {};
     // arbitrário, só pra n dar merda no inicio
     if (capacity < 5){

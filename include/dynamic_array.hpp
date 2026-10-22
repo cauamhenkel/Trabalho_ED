@@ -1,6 +1,6 @@
 #include "common.hpp"
 
-struct History{
+struct DynamicArray{
     HistoryEntry* data {nullptr};
     int size {0};
     int capacity {0};

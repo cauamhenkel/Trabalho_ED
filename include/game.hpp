@@ -4,12 +4,12 @@
 #include "avl.hpp"
 #include "buttons.hpp"
 #include "common.hpp"
-#include "history.hpp"
+#include "dynamic_array.hpp"
 
 /* Structs que compõem o jogo */
 struct GameData{
     Orders orders {};
-    History history {};
+    DynamicArray history {};
 };
 
 /* Structs para botões */
@@ -86,7 +86,7 @@ void initializeMainMenuButtons(MainMenuButtons& buttons, GeneralAssets& assets);
 void initializePauseMenuButtons(PausedMenuButtons& buttons, GeneralAssets& assets);
 
 void readOrders(Orders& orders, char* filename);
-void readHistory(History& history, char* filename);
+void readHistory(DynamicArray& history, char* filename);
 
 /* Processamento da lógica do jogo */
 void processGame(Game& game);

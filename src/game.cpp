@@ -6,32 +6,33 @@ void initializeGame(Game& game, char* filenames[], GeneralAssets& assets, std::o
 
     initializeButtons(game.buttons, assets);
 
+    /* Log e abertura de arquivos */
     logFile<<"Loading Stats: \n\n";
 
-    // argv[1] é o arquivo de pedidos
-    Timer t;
+    Timer t {};
+    double loadTime {};
+
+    // leitura do arquivo de pedidos
     timer_iniciar(&t);
-
     readOrders(game.gameData.orders, filenames[1]);
-    
-    double loadTime=timer_parar(&t);
+    loadTime = timer_parar(&t);
 
+    // escrita no log
     logFile<<"AVL:\n"<<
     "Number of inserted Nodes: "<<game.gameData.orders.numNodes<<"\n"<<
     "Height of tree: "<<avlHeight(game.gameData.orders.data)+1<<"\n"<<
     "Number of rotations: "<<game.gameData.orders.numRotations<<"\n"<<
     "Time to Load: "<<loadTime<<"\n\n";
 
+    // leitura do arquivo de histórico
     timer_iniciar(&t);
-
     readHistory(game.gameData.history, filenames[2]);
+    loadTime = timer_parar(&t);
 
-    loadTime=timer_parar(&t);
-
+    // escrita no log
     logFile<<"History:\n"<<
     "Number of loaded entries: "<<game.gameData.history.size<<"\n"<<
     "Time to Load: "<<loadTime<<"\n\n";
-
 }
 // talvez da pra só mandar os botões ao invés do jogo todo
 void initializeButtons(GameButtons& buttons, GeneralAssets& assets){
@@ -84,7 +85,7 @@ void readOrders(Orders& orders, char* filename){
 
 }
 
-void readHistory(History& history, char* filename){
+void readHistory(DynamicArray& history, char* filename){
     std::ifstream historyFile(filename);
     HistoryEntry data {};
     std::string name;

@@ -11,11 +11,11 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 add_executable(${PROJECT_NAME} 
     src/avl.cpp
     src/buttons.cpp
+    src/dynamic_array.cpp
     src/game.cpp
     src/graphics.cpp
     src/hash.cpp
     src/heap.cpp
-    src/history.cpp
     src/linked_list.cpp
     src/main.cpp
     src/queue.cpp
