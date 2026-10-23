@@ -26,10 +26,16 @@ void Orders::insert(const Order& newData){
 }
 
 void Orders::remove(int code){
+    numNodes--;
+    //nn atualizamos maxValue nem MinValue pq é chato pra caralho fazer isso.
     data = removeAvl(data, code, numRotations);
 }
 
 void Orders::destroy(){
+    numNodes=0;
+    numRotations=0;
+    comparisons=0;
+    searches=0;
     data = destroyAvl(data);
 }
 
@@ -65,12 +71,12 @@ NodeAvl* searchAvl(NodeAvl* node, int code, int& comps){
     if (node == nullptr){
         return nullptr;
     }
+    comps++; //independente da comparação a seguir dar certo temos q aumentar o numero de comparações feitas
     if (node->data.code == code){
-        comps++;
         return node;
     }
+    comps++; //mesma coisa aqui
     if (node->data.code > code){
-        comps++;
         return searchAvl(node->left, code, comps);
     }
     return searchAvl(node->right, code, comps);

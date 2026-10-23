@@ -71,4 +71,5 @@ void MinHeap::destroy(){
     capacity=0;
     size=0;
     delete[] arr;
+    arr=nullptr;
 }

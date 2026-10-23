@@ -26,6 +26,7 @@ Client Queue::dequeue(){
     Client retValue;
     if(!isEmpty()){
         retValue=first->cli;
+        retValue.valid=true;
     }else{
         retValue.valid=false;
         return retValue;

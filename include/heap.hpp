@@ -2,14 +2,14 @@
 #define HEAP_HPP
 
 struct Perishable{
-    int turnsLeft;
+    int turnsLeft {};
 };
 #include "common.hpp"
 
 struct MinHeap{
-    Perishable* arr; //TODO: criar struct de ingredientes perecíveis.
-    int capacity;
-    int size;
+    Perishable* arr {nullptr}; //TODO: criar struct de ingredientes perecíveis.
+    int capacity {0};
+    int size {0};
 
     void insert(Perishable data);
     bool extractMin(Perishable& dado);

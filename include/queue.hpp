@@ -4,19 +4,19 @@
 #include "common.hpp"
 
 struct Client{
-    int patience;
-    Order order;
-    bool valid;
+    int patience {};
+    Order order {};
+    bool valid {true};
 };
 
 struct NodeQueue{
-    Client cli;
-    NodeQueue* next;
+    Client cli {};
+    NodeQueue* next {nullptr};
 };
 
 struct Queue{
-    NodeQueue* first; //FIFO
-    NodeQueue* last; //LILO
+    NodeQueue* first {nullptr}; //FIFO
+    NodeQueue* last {nullptr}; //LILO
 
     void init();
 

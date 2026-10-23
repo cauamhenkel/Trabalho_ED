@@ -4,12 +4,12 @@
 #include "common.hpp"
 
 struct NodeStack{
-    Ingredient ingred;
-    NodeStack* next;
+    Ingredient ingred {};
+    NodeStack* next {nullptr};
 };
 
 struct Stack{
-    NodeStack* top;
+    NodeStack* top {nullptr};
 
     void init();
 

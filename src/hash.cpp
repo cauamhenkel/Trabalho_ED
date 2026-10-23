@@ -27,7 +27,6 @@ bool HashMap::insert(int key, std::string value){
     }
     for(NodeHash* current = buckets[i]; current != nullptr; current = current->next){
         if(current->data.code == key){
-            current->data.order = value;
             collisions--;
             return false;
         }
@@ -50,6 +49,10 @@ void HashMap::clear(){
         }
         buckets[i]=nullptr;
     }
+    elements=0;
+    hits=0;
+    misses=0;
+    collisions=0;
 }
 
 void HashMap::destroy(){

@@ -4,17 +4,17 @@
 #include "common.hpp"
 
 struct NodeHash{
-    Order data;
-    NodeHash* next;
+    Order data {};
+    NodeHash* next {nullptr};
 };
 
 struct HashMap{
-    size_t size;
-    int elements;
-    int hits;
-    int misses;
-    int collisions;
-    NodeHash** buckets;
+    size_t size {0};
+    int elements {0};
+    int hits {0};
+    int misses {0};
+    int collisions {0};
+    NodeHash** buckets {nullptr};
     std::function<size_t(int, size_t)> hashFunc;
 
     void init(size_t s, std::function<size_t(int, size_t)> hashFu);
