@@ -11,4 +11,52 @@ struct Button{
     bool isClicked() const;
 };
 
+/* Structs para botões */
+namespace GPButtons{
+    enum Id{
+        Nada,
+        Count
+    };
+    enum Tex{
+        NadaTex,
+        CountTex
+    };
+}
+
+namespace MMButtons{
+    enum Id{
+        NewGame,
+        Options,
+        HowToPlay,
+        History,
+        Credits,
+        Exit,
+        Count
+    };
+    enum Tex{
+        NewGameTex,
+        OptionsTex,
+        HowToPlayTex,
+        HistoryTex,
+        CreditsTex,
+        ExitTex,
+        CountTex
+    };
+}
+
+namespace PMButtons{
+    enum Id{
+        ReturnToGame,
+        ReturnToMenu,
+        Exit,
+        Count
+    };
+    enum Tex{
+        ReturnToGameTex,
+        ReturnToMenuTex,
+        ExitTex,
+        CountTex
+    };
+}
+
 #endif
