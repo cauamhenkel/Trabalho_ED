@@ -35,15 +35,13 @@ struct GameButtons{
 };
 
 /* Structs para assets */
-struct GeneralAssets{
-    Texture2D cursor {};
-    Texture2D button {};
-    Texture2D hoveredButton {};
-    Font font {};
+struct ButtonTextures{
+    Texture2D normal {};
+    Texture2D hovered {};
 };
 
-struct MainMenuAssets{
-    
+struct GeneralAssets{
+    Texture2D cursor {};
 };
 
 struct GameplayAssets{
@@ -63,10 +61,27 @@ struct GameplayAssets{
     Texture2D bacon {};
 };
 
+struct MainMenuAssets{
+    Texture2D background {};
+    Texture2D title {};
+    
+    ButtonTextures newGame {};
+    ButtonTextures options {};
+    ButtonTextures howToPlay {};
+    ButtonTextures history {};
+    ButtonTextures credits {};
+    ButtonTextures exit {};
+};
+
+struct PausedMenuAssets{
+
+};
+
 struct Assets{
     GeneralAssets generalAssets {};
-    MainMenuAssets mainMenuAssets {};
     GameplayAssets gameplayAssets {};
+    MainMenuAssets mainMenuAssets {};
+    PausedMenuAssets pausedMenuAssets {};
 };
 
 // struct que contem todos os dados. Precisa ter todos os .hpp como include para funcionar
@@ -79,11 +94,11 @@ struct Game{
 };
 
 /* Inicialização das variáveis */
-void initializeGame(Game& game, char* filenames[], GeneralAssets& assets, std::ofstream& logFile);
+void initializeGame(Game& game, char* filenames[], std::ofstream& logFile);
 
-void initializeButtons(GameButtons& buttons, GeneralAssets& assets);
-void initializeMainMenuButtons(MainMenuButtons& buttons, GeneralAssets& assets);
-void initializePauseMenuButtons(PausedMenuButtons& buttons, GeneralAssets& assets);
+void initializeButtons(GameButtons& buttons, Assets& assets);
+void initializeMainMenuButtons(MainMenuButtons& buttons, MainMenuAssets& assets);
+void initializePauseMenuButtons(PausedMenuButtons& buttons, PausedMenuAssets& assets);
 
 void readOrders(Orders& orders, char* filename);
 void readHistory(History& history, char* filename);
@@ -103,10 +118,7 @@ void updatePausedMenuButtons(PausedMenuButtons& buttons);
 void destroyGame(Game& game);
 
 /* Funções auxiliares */
-// ver ainda se vou usar todas ou se vou tirar algumas
-Rectangle boundsFromWidth(float x, float y, float width, const Texture2D& image);
-
-Rectangle mainMenuButtonsBounds(int column, int row, const Texture2D& image);
-Rectangle pauseMenuButtonBounds(int row, const Texture2D& image);
+int widthFromHeight(Texture2D tex, int height);
+int heightFromWidth(Texture2D tex, int width);
 
 #endif

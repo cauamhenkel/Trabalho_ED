@@ -1,10 +1,10 @@
 #include "game.hpp"
 
 /* Inicialização das variáveis */
-void initializeGame(Game& game, char* filenames[], GeneralAssets& assets, std::ofstream& logFile){
+void initializeGame(Game& game, char* filenames[], std::ofstream& logFile){
     game.gameState = GameState::MainMenu;
 
-    initializeButtons(game.buttons, assets);
+    initializeButtons(game.buttons, game.assets);
 
     /* Log e abertura de arquivos */
     logFile<<"Loading Stats: \n\n";
@@ -35,40 +35,17 @@ void initializeGame(Game& game, char* filenames[], GeneralAssets& assets, std::o
     "Time to Load: "<<loadTime<<"\n\n";
 }
 // talvez da pra só mandar os botões ao invés do jogo todo
-void initializeButtons(GameButtons& buttons, GeneralAssets& assets){
-    initializeMainMenuButtons(buttons.mainMenuButtons, assets);
-    initializePauseMenuButtons(buttons.pausedMenuButtons, assets);
+void initializeButtons(GameButtons& buttons, Assets& assets){
+    initializeMainMenuButtons(buttons.mainMenuButtons, assets.mainMenuAssets);
+    initializePauseMenuButtons(buttons.pausedMenuButtons, assets.pausedMenuAssets);
 }
 
-void initializeMainMenuButtons(MainMenuButtons& buttons, GeneralAssets& assets){
-    buttons.newGame.bounds = mainMenuButtonsBounds(0, 0, assets.button);
-    buttons.newGame.text = "Novo jogo";
-
-    buttons.howToPlay.bounds = mainMenuButtonsBounds(0, 1, assets.button);
-    buttons.howToPlay.text = "Como jogar";
-
-    buttons.history.bounds = mainMenuButtonsBounds(0, 2, assets.button);
-    buttons.history.text = "Historico";
-
-    buttons.options.bounds = mainMenuButtonsBounds(1, 0, assets.button);
-    buttons.options.text = "Opcoes";
-
-    buttons.credits.bounds = mainMenuButtonsBounds(1, 1, assets.button);
-    buttons.credits.text = "Creditos";
-
-    buttons.exit.bounds = mainMenuButtonsBounds(1, 2, assets.button);
-    buttons.exit.text = "Sair";
+void initializeMainMenuButtons(MainMenuButtons& buttons, MainMenuAssets& assets){
+    buttons.newGame.bounds = {300, 300, 200, 200};
 }
 
-void initializePauseMenuButtons(PausedMenuButtons& buttons, GeneralAssets& assets){
-    buttons.returnToGame.bounds = pauseMenuButtonBounds(0, assets.button);
-    buttons.returnToGame.text = "Voltar ao jogo";
-
-    buttons.returnToMenu.bounds = pauseMenuButtonBounds(1, assets.button);
-    buttons.returnToMenu.text = "Voltar ao menu";
-
-    buttons.exit.bounds = pauseMenuButtonBounds(2, assets.button);
-    buttons.exit.text = "Sair do jogo";
+void initializePauseMenuButtons(PausedMenuButtons& buttons, PausedMenuAssets& assets){
+    
 }
 
 void readOrders(Orders& orders, char* filename){
@@ -82,7 +59,6 @@ void readOrders(Orders& orders, char* filename){
         data.order=ord;
         orders.insert(data);
     }
-
 }
 
 void readHistory(History& history, char* filename){
@@ -182,31 +158,10 @@ void destroyGame(Game& game){
 }
 
 /* Funções auxiliares */
-
-Rectangle boundsFromWidth(float x, float y, float width, const Texture2D& image){
-    if (image.width == 0){
-        return {x, y, width, width};   // textura inválida: evita divisão por zero
-    }
-    float height = (width * (float)image.height) / (float)image.width;
-    return {x, y, width, height};
+int widthFromHeight(Texture2D tex, int height){
+    return height * (float)tex.width / (float)tex.height;
 }
 
-Rectangle mainMenuButtonsBounds(int column, int row, const Texture2D& image){
-    float width = (float)image.width;
-    float height = (float)image.height;
-
-    float x = Formatting::MarginLeft + column * (width + Formatting::ButtonHorizontalGap);
-    float y = Formatting::MenuGridTopY + row * (height + Formatting::ButtonVerticalGap);
-
-    return {x, y, width, height};
-}
-
-Rectangle pauseMenuButtonBounds(int row, const Texture2D& image){
-    float width  = (float)image.width;
-    float height = (float)image.height;
-
-    float x = (Constants::ScreenWidth - width) / 2.0f;
-    float y = Formatting::PauseMenuTopY + row * (height + Formatting::ButtonVerticalGap);
-
-    return {x, y, width, height};
+int heightFromWidth(Texture2D tex, int width){
+    return width * (float)tex.height / (float)tex.width;
 }

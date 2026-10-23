@@ -21,9 +21,7 @@ void unloadGameplayAssets(GameplayAssets& assets);
 void unloadMainMenuAssets(MainMenuAssets& assets);
 
 /* Funções auxiliares */
-void drawButton(const Button& button, const GeneralAssets& assets);
+void drawTexture(Texture2D tex, Rectangle dest);
 
-Texture2D loadTextureResizedByHeight(int height, const char* path);
-Texture2D loadTextureResizedByWidth(int width, const char* path);
 
 #endif

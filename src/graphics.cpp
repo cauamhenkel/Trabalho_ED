@@ -7,14 +7,28 @@ void initializeAssets(Assets& assets){
 }
 
 void initializeGeneralAssets(GeneralAssets& assets){
-    assets.cursor = loadTextureResizedByHeight(Constants::CursorHeight, "../assets/general_assets/sprites/Cursor.png");
-    assets.button = loadTextureResizedByHeight(Formatting::ButtonHeight, "../assets/general_assets/sprites/Button.png");
-    assets.hoveredButton = loadTextureResizedByHeight(Formatting::ButtonHeight, "../assets/general_assets/sprites/Hovered_button.png");
-    assets.font = LoadFontEx("../assets/general_assets/Itim_Regular.ttf", Formatting::ButtonFontSize, nullptr, 0);
+    std::string path {"../assets/general_assets/sprites/"};
+    assets.cursor = LoadTexture((path + "Cursor.png").c_str());
 }
 
 void initializeMainMenuAssets(MainMenuAssets& assets){
+    std::string path {"../assets/main_menu_assets/sprites/"};
 
+    assets.title = LoadTexture((path + "Title.png").c_str());
+    assets.background = LoadTexture((path + "Main_menu_background.png").c_str());
+
+    assets.newGame.normal = LoadTexture((path + "New_game.png").c_str());
+    assets.newGame.hovered = LoadTexture((path + "Hovered_new_game.png").c_str());
+    assets.options.normal = LoadTexture((path + "Options.png").c_str());
+    assets.options.hovered = LoadTexture((path + "Hovered_options.png").c_str());
+    assets.howToPlay.normal = LoadTexture((path + "How_to_play.png").c_str());
+    assets.howToPlay.hovered = LoadTexture((path + "Hovered_how_to_play.png").c_str());
+    assets.history.normal = LoadTexture((path + "History.png").c_str());
+    assets.history.hovered = LoadTexture((path + "Hovered_history.png").c_str());
+    assets.credits.normal = LoadTexture((path + "Credits.png").c_str());
+    assets.credits.hovered = LoadTexture((path + "Hovered_credits.png").c_str());
+    assets.exit.normal = LoadTexture((path + "Exit.png").c_str());
+    assets.exit.hovered = LoadTexture((path + "Hovered_exit.png").c_str());
 }
 
 void initializeGameplayAssets(GameplayAssets& assets){
@@ -45,7 +59,13 @@ void drawGame(const Game& game){
 
 void drawCursor(const GeneralAssets& assets){
     Vector2 pos {GetMousePosition()};
-    DrawTexture(assets.cursor, pos.x, pos.y, WHITE);
+    const Texture2D& tex = assets.cursor;
+    const float height = (float)Constants::yUnit * 4;
+    const float width = widthFromHeight(tex, height);
+
+    Rectangle dest {pos.x, pos.y, width, height};
+
+    drawTexture(tex, dest);
 }
 
 void drawGameplay(const Game& game){
@@ -53,24 +73,44 @@ void drawGameplay(const Game& game){
 }
 
 void drawMainMenu(const Game& game){
-    const MainMenuButtons& menu = game.buttons.mainMenuButtons;
-    const GeneralAssets& assets = game.assets.generalAssets;
+    const MainMenuAssets& assets {game.assets.mainMenuAssets};
 
-    drawButton(menu.newGame, assets);
-    drawButton(menu.howToPlay, assets);
-    drawButton(menu.history, assets);
-    drawButton(menu.options, assets);
-    drawButton(menu.credits, assets);
-    drawButton(menu.exit, assets);
+    const Texture2D& background {assets.background};
+    drawTexture(background, {0, 0, Constants::ScreenWidth, Constants::ScreenHeight});
+
+    const Texture2D title {assets.title};
+    Rectangle dest {Constants::xUnit * 5, Constants::yUnit * 5, (float)widthFromHeight(title, Constants::yUnit * 30), (float)Constants::yUnit * 30};
+    drawTexture(title, dest);
+    
+    const MainMenuButtons& gButtons {game.buttons.mainMenuButtons};
+    const Button* const buttons[] = {
+        &gButtons.newGame,
+        &gButtons.options,
+        &gButtons.howToPlay,
+        &gButtons.history,
+        &gButtons.credits,
+        &gButtons.exit
+    };
+
+    const MainMenuAssets& gAssets {game.assets.mainMenuAssets};
+    const ButtonTextures* const textures[] = {
+        &gAssets.newGame,
+        &gAssets.options,
+        &gAssets.howToPlay,
+        &gAssets.history,
+        &gAssets.credits,
+        &gAssets.exit
+    };
+
+    for (int i {0} ; i < std::size(buttons) ; ++i){
+        const Texture2D tex {buttons[i]->hovered ? textures[i]->hovered : textures[i]->normal};
+        drawTexture(tex, buttons[i]->bounds);
+    }
 }
 
 void drawPausedMenu(const Game& game){
     const PausedMenuButtons& pausedMenu = game.buttons.pausedMenuButtons;
     const GeneralAssets& assets = game.assets.generalAssets;
-
-    drawButton(pausedMenu.returnToGame, assets);
-    drawButton(pausedMenu.returnToMenu, assets);
-    drawButton(pausedMenu.exit, assets);
 }
 
 void unloadAssets(Assets& assets){
@@ -81,55 +121,31 @@ void unloadAssets(Assets& assets){
 
 void unloadGeneralAssets(GeneralAssets& assets){
     UnloadTexture(assets.cursor);
-    UnloadTexture(assets.button);
-    UnloadTexture(assets.hoveredButton);
-
-    UnloadFont(assets.font);
 }
 
 void unloadMainMenuAssets(MainMenuAssets& assets){
+    UnloadTexture(assets.title);
+    UnloadTexture(assets.background);
 
+    UnloadTexture(assets.newGame.normal);
+    UnloadTexture(assets.newGame.hovered);
+    UnloadTexture(assets.options.normal);
+    UnloadTexture(assets.options.hovered);
+    UnloadTexture(assets.howToPlay.normal);
+    UnloadTexture(assets.howToPlay.hovered);
+    UnloadTexture(assets.history.normal);
+    UnloadTexture(assets.history.hovered);
+    UnloadTexture(assets.credits.normal);
+    UnloadTexture(assets.credits.hovered);
+    UnloadTexture(assets.exit.normal);
+    UnloadTexture(assets.exit.hovered);
 }
 
 void unloadGameplayAssets(GameplayAssets& assets){
     
 }
 
-void drawButton(const Button& button, const GeneralAssets& assets){
-    const Texture2D& image = button.hovered ? assets.hoveredButton : assets.button;
-    DrawTexture(image, (int)button.bounds.x, (int)button.bounds.y, WHITE);
-
-    if(!button.text.empty()){
-        const float fontSize {(float)Formatting::ButtonFontSize};
-        const float spacing  {Formatting::ButtonFontSpacing};
-
-        // MeasureTextEx devolve largura (x) e altura (y) do texto
-        Vector2 textSize = MeasureTextEx(assets.font, button.text.c_str(), fontSize, spacing);
-
-        // centraliza o texto dentro do botão
-        Vector2 textPos {
-            (float)(int)(button.bounds.x + (button.bounds.width  - textSize.x) / 2.0f),
-            (float)(int)(button.bounds.y + (button.bounds.height - textSize.y) / 2.0f)
-        };
-
-        DrawTextEx(assets.font, button.text.c_str(), textPos, fontSize, spacing, BLACK);
-    }
-}
-
-Texture2D loadTextureResizedByHeight(int height, const char* path){
-    Image img = LoadImage(path);
-    int width = (int)((float)img.width * height / img.height + 0.5f);  // arredonda
-    ImageResize(&img, width, height);
-    Texture2D texture = LoadTextureFromImage(img);
-    UnloadImage(img);
-    return texture;
-}
-
-Texture2D loadTextureResizedByWidth(int width, const char* path){
-    Image img = LoadImage(path);
-    int height = (int)((float)img.height * width / img.width + 0.5f);  // arredonda
-    ImageResize(&img, width, height);
-    Texture2D texture = LoadTextureFromImage(img);
-    UnloadImage(img);
-    return texture;
+/* Funções auxiliares */
+void drawTexture(Texture2D tex, Rectangle dest){
+    DrawTexturePro(tex, {0.0f, 0.0f, (float)tex.width, (float)tex.height}, dest, {0.0f, 0.0f}, 0.0f, WHITE);
 }

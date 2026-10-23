@@ -5,7 +5,6 @@
 
 struct Button{
     Rectangle bounds {};
-    std::string text {};
     bool hovered {false};
 
     void update();
