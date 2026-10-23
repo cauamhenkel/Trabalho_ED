@@ -1,3 +1,6 @@
+#ifndef DYNAMIC_ARRAY_HPP
+#define DYNAMIC_ARRAY_HPP
+
 #include "common.hpp"
 
 struct History{
@@ -17,3 +20,5 @@ struct History{
     // Aumenta a capacidade do vetor, função auxiliar
     void resize();
 };
+
+#endif
