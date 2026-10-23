@@ -36,15 +36,54 @@ void initializeGame(Game& game, char* filenames[], std::ofstream& logFile){
 }
 // talvez da pra só mandar os botões ao invés do jogo todo
 void initializeButtons(GameButtons& buttons, Assets& assets){
+    initializeGameplayButtons(buttons.gameplayButtons, assets.gameplayAssets);
     initializeMainMenuButtons(buttons.mainMenuButtons, assets.mainMenuAssets);
     initializePauseMenuButtons(buttons.pausedMenuButtons, assets.pausedMenuAssets);
 }
 
-void initializeMainMenuButtons(MainMenuButtons& buttons, MainMenuAssets& assets){
-    buttons.newGame.bounds = {300, 300, 200, 200};
+void initializeGameplayButtons(Button buttons[], GameplayAssets& assets){
+
 }
 
-void initializePauseMenuButtons(PausedMenuButtons& buttons, PausedMenuAssets& assets){
+void initializeMainMenuButtons(Button buttons[], MainMenuAssets& assets){
+    // botoes de novo jogo e sair
+    float bigButtonWidth {Constants::xUnit * 28};
+    float bigButtonLeftMargin {Constants::xUnit * 10};
+
+    // outros 4 botoes
+    float smallButtonWidth {bigButtonWidth / 2.2f};
+    float smallButtonLeftMargin {Constants::xUnit * 11};
+    float smallButtonRightMargin {Constants::xUnit};
+
+    // acertando o x dos botoes direitos para ficarem centralizados
+    float rightSmallButtonsXPos {bigButtonLeftMargin + bigButtonWidth - smallButtonWidth - smallButtonRightMargin};
+    float yMargin {Constants::yUnit * 2};
+
+    // primeira linha de botoes
+    float firstRowHeight {heightFromWidth(assets.buttons[MMButtons::NewGameTex].normal, bigButtonWidth)};
+    float initYPos {Constants::yUnit * 40};
+    buttons[MMButtons::NewGame] = {bigButtonLeftMargin, initYPos, bigButtonWidth, firstRowHeight};
+    
+    // botoes da segunda e terceira linha tem a mesma altura
+    float secondAndThirdRowHeight {heightFromWidth(assets.buttons[MMButtons::OptionsTex].normal, smallButtonWidth)};
+    
+    // segunda linha de botoes
+    float secondRowPosY {(initYPos + firstRowHeight + yMargin)};
+    buttons[MMButtons::Options] = {smallButtonLeftMargin, secondRowPosY, smallButtonWidth, secondAndThirdRowHeight};
+    buttons[MMButtons::HowToPlay] = {rightSmallButtonsXPos, secondRowPosY, smallButtonWidth, secondAndThirdRowHeight};
+
+    // terceira linha de botoes
+    float thirdRowPosY {secondRowPosY + secondAndThirdRowHeight + yMargin};
+    buttons[MMButtons::History] = {smallButtonLeftMargin, thirdRowPosY, smallButtonWidth, secondAndThirdRowHeight};
+    buttons[MMButtons::Credits] = {rightSmallButtonsXPos, thirdRowPosY, smallButtonWidth, secondAndThirdRowHeight};
+
+    // quarta linha de botoes
+    float forthRowHeight {heightFromWidth(assets.buttons[MMButtons::ExitTex].normal, bigButtonWidth)};
+    float forthRowPosY {thirdRowPosY + secondAndThirdRowHeight + yMargin};
+    buttons[MMButtons::Exit] = {bigButtonLeftMargin, forthRowPosY, bigButtonWidth, forthRowHeight};
+}
+
+void initializePauseMenuButtons(Button buttons[], PausedMenuAssets& assets){
     
 }
 
@@ -97,58 +136,45 @@ void processGameplay(Game& game){
 }
 
 void processMainMenu(Game& game){
-    MainMenuButtons& buttons = game.buttons.mainMenuButtons;
-    updateMainMenuButtons(buttons);
+    Button* buttons {game.buttons.mainMenuButtons};
 
-    if (buttons.newGame.isClicked()){
+    updateButtons(buttons, MMButtons::Count);
+
+    if (buttons[MMButtons::NewGame].isClicked()){
         game.gameState = GameState::InGame;
         // inserir função para reiniciar dados do jogo
     }
-    if (buttons.howToPlay.isClicked()){
-        game.gameState = GameState::HowToPlay;
-    }
-    if (buttons.history.isClicked()){
-        game.gameState = GameState::History;
-    }
-    if (buttons.options.isClicked()){
+    if (buttons[MMButtons::Options].isClicked()){
         game.gameState = GameState::Options;
     }
-    if (buttons.credits.isClicked()){
+    if (buttons[MMButtons::HowToPlay].isClicked()){
+        game.gameState = GameState::HowToPlay;
+    }
+    if (buttons[MMButtons::History].isClicked()){
+        game.gameState = GameState::History;
+    }
+    if (buttons[MMButtons::Credits].isClicked()){
         game.gameState = GameState::Credits;
     }
-    if (buttons.exit.isClicked()){
+    if (buttons[MMButtons::Exit].isClicked()){
         game.exitGame = true;
     }
-}
-
-void updateMainMenuButtons(MainMenuButtons& buttons){
-    buttons.newGame.update();
-    buttons.howToPlay.update();
-    buttons.history.update();
-    buttons.options.update();
-    buttons.credits.update();
-    buttons.exit.update();
 }
 
 void processPausedMenu(Game& game){
-    PausedMenuButtons& buttons = game.buttons.pausedMenuButtons;
-    updatePausedMenuButtons(buttons);
+    Button* buttons {game.buttons.pausedMenuButtons};
 
-    if (buttons.returnToGame.isClicked()){
+    updateButtons(buttons, PMButtons::Count);
+
+    if (buttons[PMButtons::ReturnToGame].isClicked()){
         game.gameState = GameState::InGame;
     }
-    if (buttons.returnToMenu.isClicked()){
+    if (buttons[PMButtons::ReturnToMenu].isClicked()){
         game.gameState = GameState::MainMenu;
     }
-    if (buttons.exit.isClicked()){
+    if (buttons[PMButtons::Exit].isClicked()){
         game.exitGame = true;
     }
-}
-
-void updatePausedMenuButtons(PausedMenuButtons& buttons){
-    buttons.returnToGame.update();
-    buttons.returnToMenu.update();
-    buttons.exit.update();
 }
 
 /* Destruição das variáveis */
@@ -158,10 +184,16 @@ void destroyGame(Game& game){
 }
 
 /* Funções auxiliares */
-int widthFromHeight(Texture2D tex, int height){
+void updateButtons(Button* buttons, int count){
+    for (int i {0}; i < count; ++i){
+        buttons[i].update();
+    }
+}
+
+float widthFromHeight(Texture2D tex, float height){
     return height * (float)tex.width / (float)tex.height;
 }
 
-int heightFromWidth(Texture2D tex, int width){
+float heightFromWidth(Texture2D tex, float width){
     return width * (float)tex.height / (float)tex.width;
 }
