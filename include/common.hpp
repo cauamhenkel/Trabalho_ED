@@ -16,15 +16,15 @@ namespace Constants{
     inline constexpr int Fps {60};
     inline constexpr int ScreenWidth {1200};
     inline constexpr int ScreenHeight {675};
-    inline constexpr int xUnit {ScreenWidth / 100};
-    inline constexpr int yUnit {ScreenHeight / 100};
+    inline constexpr float xUnit {ScreenWidth / 100.0f};
+    inline constexpr float yUnit {ScreenHeight / 100.0f};
 }
 
 namespace Ingredients{
     inline constexpr char TopBread {'z'};
     inline constexpr char Ketchup {'k'};
     inline constexpr char Mustard {'m'};
-    inline constexpr char Picles {'p'};
+    inline constexpr char Pickles {'p'};
     inline constexpr char Lettuce {'a'};
     inline constexpr char SwissCheese {'s'};
     inline constexpr char CheddarCheese {'q'};
