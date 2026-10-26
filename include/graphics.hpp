@@ -21,6 +21,7 @@ void unloadGameplayAssets(GameplayAssets& assets);
 void unloadMainMenuAssets(MainMenuAssets& assets);
 
 /* Funções auxiliares */
+void drawTitle(Texture2D titleTex);
 void drawTexture(Texture2D tex, Rectangle dest);
 void drawButtons(const Button* buttons, const ButtonTextures* texs, const int* texOf, int count);
 

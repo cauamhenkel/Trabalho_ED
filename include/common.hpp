@@ -2,6 +2,7 @@
 #define COMMON_HPP
 
 #include <algorithm>
+#include <cmath>
 #include <cstddef>
 #include <fstream>
 #include <functional>

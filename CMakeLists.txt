@@ -19,8 +19,8 @@ add_executable(${PROJECT_NAME}
     src/linked_list.cpp
     src/main.cpp
     src/queue.cpp
-    src/timer.cpp
     src/stack.cpp
+    src/timer.cpp
 )
 
 # 4. Inclui a pasta de headers local do projeto

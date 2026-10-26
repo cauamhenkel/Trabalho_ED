@@ -75,12 +75,9 @@ void drawGameplay(const Game& game){
 void drawMainMenu(const Game& game){
     const MainMenuAssets& assets {game.assets.mainMenuAssets};
 
-    const Texture2D& background {assets.background};
-    drawTexture(background, {0, 0, Constants::ScreenWidth, Constants::ScreenHeight});
+    drawTexture(assets.background, {0, 0, Constants::ScreenWidth, Constants::ScreenHeight});
 
-    const Texture2D title {assets.title};
-    Rectangle dest {Constants::xUnit * 5, Constants::yUnit * 5, (float)widthFromHeight(title, Constants::yUnit * 30), (float)Constants::yUnit * 30};
-    drawTexture(title, dest);
+    drawTitle(assets.title);
 
     // basicamente eu transformo os indices Id (nome) em indices de textura, então ids diferentes podem ter mesma textura
     // tem que ficar na mesma ordem que o enum Id
@@ -124,6 +121,21 @@ void unloadGameplayAssets(GameplayAssets& assets){
 }
 
 /* Funções auxiliares */
+void drawTitle(Texture2D titleTex){
+    constexpr float period {5.3f};                  // segundos por ciclo (o seu atual dura ~5,3 s a 60 FPS)
+    constexpr float maxAngle {4.0f};                // graus
+    const float  maxGrow {Constants::yUnit * 2.4f}; // equivale aos ±16 px, mas escala com a tela
+
+    const float s = std::sin(2.0f * PI * (float)GetTime() / period);   // varia de -1 a 1
+
+    const float height = Constants::yUnit * 30 + maxGrow * s;
+    const float width  = widthFromHeight(titleTex, height);
+
+    Rectangle dest {Constants::xUnit * 25, Constants::yUnit * 20, width, height};
+    Vector2 origin {width / 2.0f, height / 2.0f};
+    DrawTexturePro(titleTex, {0.0f, 0.0f, (float)titleTex.width, (float)titleTex.height}, dest, origin, (-maxAngle * s), WHITE);
+}
+
 void drawTexture(Texture2D tex, Rectangle dest){
     DrawTexturePro(tex, {0.0f, 0.0f, (float)tex.width, (float)tex.height}, dest, {0.0f, 0.0f}, 0.0f, WHITE);
 }
