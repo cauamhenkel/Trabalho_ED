@@ -4,6 +4,7 @@ void initializeAssets(Assets& assets){
     initializeGeneralAssets(assets.generalAssets);
     initializeMainMenuAssets(assets.mainMenuAssets);
     initializeGameplayAssets(assets.gameplayAssets);
+    initializePausedMenuAssets(assets.pausedMenuAssets);
 }
 
 void initializeGeneralAssets(GeneralAssets& assets){
@@ -48,6 +49,7 @@ void unloadAssets(Assets& assets){
     unloadGeneralAssets(assets.generalAssets);
     unloadMainMenuAssets(assets.mainMenuAssets);
     unloadGameplayAssets(assets.gameplayAssets);
+    unloadPausedMenuAssets(assets.pausedMenuAssets);
 }
 
 void unloadGeneralAssets(GeneralAssets& assets){

@@ -41,6 +41,10 @@ tela da esquerda: chapa, onde se prepara os ingredientes preparaveis e perecivei
 
 - Alterar inicialização de variaveis pra usar {} pra maior consistência (alguns usam =)
 
+- Adicionar um método de verificação mais correto por parte dos hamburgueres, fazendo comparações
+não apenas entre caracteres, mas dando pontos diferentes para cada estado do ingrediente
+- Fazer os pontos (provavelmente vai ser muito diferente doq o sor colocou)
+
 - Fazer alguma função para resetar alguns dados do jogo a cada novo jogo 
 (chamada só no inicio para ter certeza que o pause funciona)
 provavelmente vai ser no processMainMenu()

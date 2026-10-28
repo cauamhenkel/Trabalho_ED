@@ -12,6 +12,7 @@ add_executable(${PROJECT_NAME}
     src/assets.cpp
     src/avl.cpp
     src/buttons.cpp
+    src/double_linked_list.cpp
     src/dynamic_array.cpp
     src/game.cpp
     src/gameplay.cpp
