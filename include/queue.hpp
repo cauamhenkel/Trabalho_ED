@@ -3,12 +3,6 @@
 
 #include "common.hpp"
 
-struct Client{
-    int patience {};
-    Order order {};
-    bool valid {true};
-};
-
 struct NodeQueue{
     Client cli {};
     NodeQueue* next {nullptr};

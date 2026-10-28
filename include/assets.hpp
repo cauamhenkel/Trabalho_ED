@@ -49,4 +49,11 @@ struct PausedMenuAssets{
     ButtonTextures buttons [PMButtons::CountTex] {};
 };
 
+/* Funções auxiliares */
+float widthFromHeight(Texture2D tex, float height);
+float heightFromWidth(Texture2D tex, float width);
+
+void drawTexture(Texture2D tex, Rectangle dest);
+void drawButtons(const Button* buttons, const ButtonTextures* texs, const int* texOf, int count);
+
 #endif

@@ -1,0 +1,38 @@
+#ifndef GAMEDATA_HPP
+#define GAMEDATA_HPP
+
+#include "assets.hpp"
+#include "avl.hpp"
+#include "buttons.hpp"
+#include "common.hpp"
+#include "dynamic_array.hpp"
+
+/* Structs que compõem o jogo */
+struct GameData{
+    Orders orders {};
+};
+
+struct GameButtons{
+    Button gameplayButtons[GPButtons::Count] {};
+    Button mainMenuButtons[MMButtons::Count] {};
+    Button pausedMenuButtons[PMButtons::Count] {};
+};
+
+struct Assets{
+    GeneralAssets generalAssets {};
+    GameplayAssets gameplayAssets {};
+    MainMenuAssets mainMenuAssets {};
+    PausedMenuAssets pausedMenuAssets {};
+};
+
+// struct que contem todos os dados. Precisa ter todos os .hpp como include para funcionar
+struct Game{
+    GameData gameData {};    // Informações da gameplay
+    GameState gameState {};  // Parte atual do jogo sendo processada
+    GameButtons buttons {};  // Botoões do jogo
+    History history {};      // Histórico das partidas
+    Assets assets {};        // Assets do jogo
+    bool exitGame {false};   // Variável para sair do jogo
+};
+
+#endif

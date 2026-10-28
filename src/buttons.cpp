@@ -10,3 +10,9 @@ bool Button::isClicked() const{
     }
     return false;
 }
+
+void updateButtons(Button* buttons, int count){
+    for (int i {0}; i < count; ++i){
+        buttons[i].update();
+    }
+}

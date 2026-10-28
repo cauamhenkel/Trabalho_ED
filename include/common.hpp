@@ -56,7 +56,6 @@ enum class IngredientState{
 };
 
 /* Structs básicas para o jogo (ingredientes, pedidos, pessoas, etc) */
-
 struct Order{
     int code {};
     std::string order {};
@@ -66,6 +65,12 @@ struct Ingredient{
     char ingredient {};       // Salva qual ingrediente é
     IngredientState state {}; // salva o estado (precisa ser preparado, parcialmente preparado, está pronto, está preparado)
     int remainingTurns {};    // Salva o tempo para estragar se o ingrediente é perecivel
+};
+
+struct Client{
+    int patience {};
+    Order order {};
+    bool valid {true};
 };
 
 struct HistoryEntry{

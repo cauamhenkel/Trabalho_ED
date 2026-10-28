@@ -59,4 +59,7 @@ namespace PMButtons{
     };
 }
 
+/* Funções auxiliares */
+void updateButtons(Button* buttons, int count);
+
 #endif
