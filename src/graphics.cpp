@@ -30,6 +30,7 @@ void drawGame(const Game& game){
     // etc...
     }
 
+    
     drawCursor(game.assets.generalAssets);
     EndDrawing();
 }

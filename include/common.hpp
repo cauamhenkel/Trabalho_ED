@@ -34,6 +34,7 @@ namespace Ingredients{
     inline constexpr char BurgerMeat {'n'};
     inline constexpr char FriedEgg {'o'};
     inline constexpr char Bacon {'b'};
+    inline constexpr char BottomBread {'B'};
 }
 
 enum class GameState{

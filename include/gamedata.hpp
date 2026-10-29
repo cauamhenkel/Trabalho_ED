@@ -10,6 +10,7 @@
 /* Structs que compõem o jogo */
 struct GameData{
     Orders orders {};
+    Ingredient ingredientOnHand {};
 };
 
 struct GameButtons{
