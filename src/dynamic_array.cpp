@@ -26,8 +26,66 @@ void History::clear(){
     size = 0;
 }
 
-void History::sort(){
+void merge(bool alphabetic, int start, int mid, int end, HistoryEntry* aux, HistoryEntry* arr){
+    int i, j, k;
     
+    for(i=start; i<end; i++){
+        aux[i]=arr[i];
+    }
+
+    i=start;
+    j=mid;
+    k=start;
+    while(i<mid && j<end){
+        if(!alphabetic){
+            if(aux[i].points<=aux[j].points){
+                arr[k]=aux[i];
+                i++;
+            }
+            else{
+                arr[k]=aux[j];
+                j++;
+            }
+        }
+        else{
+            if(aux[i].name<=aux[j].name){
+                arr[k]=aux[i];
+                i++;
+            }
+            else{
+                arr[k]=aux[j];
+                j++;
+            }
+        }
+        k++;
+    }
+    while(i<mid){
+        arr[k]=aux[i];
+        i++;
+        k++;
+    }
+    while(j<end){
+        arr[k]=aux[j];
+        j++;
+        k++;
+    }
+}
+
+void mergeSort(bool alphabetic, int start, int end, HistoryEntry* arr, HistoryEntry* aux){
+    if(start<end){
+        int mid = start + (end-start)/2;
+
+        mergeSort(alphabetic, start, mid, arr, aux);
+        mergeSort(alphabetic, mid, end, arr, aux);
+
+        merge(alphabetic, start, mid, end, aux, arr);
+    }
+}
+
+void History::sort(bool alphabetic){
+    HistoryEntry* aux=new HistoryEntry[size];
+    mergeSort(alphabetic, 0, size, data, aux);
+    delete[] aux;
 }
 
 void History::destroy(){

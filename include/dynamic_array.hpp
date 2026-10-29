@@ -12,13 +12,14 @@ struct History{
     void removeEnd();
 
     HistoryEntry* get(int index);
-    void sort();
+    void sort(bool alphabetic);
 
     void clear();
     void destroy();
 
     // Aumenta a capacidade do vetor, função auxiliar
     void resize();
+
 };
 
 #endif
