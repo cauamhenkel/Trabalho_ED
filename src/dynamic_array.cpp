@@ -72,7 +72,7 @@ void merge(bool alphabetic, int start, int mid, int end, HistoryEntry* aux, Hist
 }
 
 void mergeSort(bool alphabetic, int start, int end, HistoryEntry* arr, HistoryEntry* aux){
-    if(start<end){
+    if(end - start > 1){
         int mid = start + (end-start)/2;
 
         mergeSort(alphabetic, start, mid, arr, aux);
