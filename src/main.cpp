@@ -35,9 +35,13 @@ int main(int argc, char* argv[]){
 
 Coisas para lembrar:
 - Ideia das telas:
-tela principal: clientes, montagem do hambueguer, seleção de ingredientes não pereciveis e que nao precisam de preparo
+tela principal: clientes, montagem do hamburguer, seleção de ingredientes não pereciveis e que nao precisam de preparo
 tela da direita: geladeira e local onde são preparados ingredientes preparaveis, mas não pereciveis
 tela da esquerda: chapa, onde se prepara os ingredientes preparaveis e pereciveis
+
+tela principal: 3 pratos para os hamburgueres; tubos de molhos; picles, alface; queijos, cebola e tomate (preparados); carne, ovo e bacon preparados
+tela da esquerda: chapa onde é preparado a carne, o bacon e o ovo
+tela da direita: tela onde é cortado o queijo, a cebola e o tomate
 
 - Alterar inicialização de variaveis pra usar {} pra maior consistência (alguns usam =)
 

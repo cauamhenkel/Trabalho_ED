@@ -9,8 +9,10 @@
 
 /* Structs que compõem o jogo */
 struct GameData{
+    GameplayState currentScreen {};
     Orders orders {};
     Ingredient ingredientOnHand {};
+    bool passTurn {false};
 };
 
 struct GameButtons{

@@ -14,11 +14,13 @@ struct Button{
 /* Structs para botões */
 namespace GPButtons{
     enum Id{
-        Nada,
+        FirstPlate,
+        SecondPlate,
+        ThirdPlate,
         Count
     };
     enum Tex{
-        NadaTex,
+        PlateTex,
         CountTex
     };
 }

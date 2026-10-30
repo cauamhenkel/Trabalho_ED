@@ -9,27 +9,34 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 # 3. Define o executável usando todos os fontes encontrados automaticamente
 # Em vez de usar file(GLOB), liste os arquivos diretamente aqui:
 add_executable(${PROJECT_NAME}
-    src/assets.cpp
-    src/avl.cpp
-    src/buttons.cpp
-    src/double_linked_list.cpp
-    src/dynamic_array.cpp
-    src/game.cpp
-    src/gameplay.cpp
-    src/graphics.cpp
-    src/hash.cpp
-    src/heap.cpp
-    src/linked_list.cpp
-    src/main_menu.cpp
     src/main.cpp
-    src/paused_menu.cpp
-    src/queue.cpp
-    src/stack.cpp
-    src/timer.cpp
+
+    src/core/assets.cpp
+    src/core/buttons.cpp
+    src/core/game.cpp
+    src/core/graphics.cpp
+    src/core/timer.cpp
+
+    src/states/gameplay.cpp
+    src/states/main_menu.cpp
+    src/states/paused_menu.cpp
+
+    src/structures/avl.cpp
+    src/structures/double_linked_list.cpp
+    src/structures/dynamic_array.cpp
+    src/structures/hash.cpp
+    src/structures/heap.cpp
+    src/structures/linked_list.cpp
+    src/structures/queue.cpp
+    src/structures/stack.cpp
 )
 
 # 4. Inclui a pasta de headers local do projeto
-target_include_directories(${PROJECT_NAME} PRIVATE include)
+target_include_directories(${PROJECT_NAME} PRIVATE
+    include/core
+    include/structures
+    include/states
+)
 
 # ==============================================================================
 # 5. GERENCIAMENTO DA RAYLIB (Compatível com múltiplos PCs)

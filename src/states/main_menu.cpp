@@ -46,6 +46,7 @@ void processMainMenu(Game& game){
 
     if (buttons[MMButtons::NewGame].isClicked()){
         game.gameState = GameState::InGame;
+        game.gameData.currentScreen = GameplayState::MainScreen;
         // inserir função para reiniciar dados do jogo
     }
     if (buttons[MMButtons::Options].isClicked()){

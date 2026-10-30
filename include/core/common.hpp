@@ -35,6 +35,7 @@ namespace Ingredients{
     inline constexpr char FriedEgg {'o'};
     inline constexpr char Bacon {'b'};
     inline constexpr char BottomBread {'B'};
+    inline constexpr char None {'\0'};
 }
 
 enum class GameState{
@@ -45,6 +46,12 @@ enum class GameState{
     History,
     Options,
     Credits
+};
+
+enum class GameplayState{
+    MainScreen,
+    LeftScreen,
+    RightScreen
 };
 
 enum class IngredientState{
