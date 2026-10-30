@@ -33,6 +33,12 @@ void initializeGame(Game& game, char* filenames[], std::ofstream& logFile){
     logFile<<"History:\n"<<
     "Number of loaded entries: "<<game.history.size<<"\n"<<
     "Time to Load: "<<loadTime<<"\n\n";
+
+    timer_iniciar(&t);
+    game.history.sort(false);
+    loadTime= timer_parar(&t);
+
+    logFile<<"Sort of History time (debug): "<<loadTime<<"\n\n";
 }
 
 void initializeButtons(GameButtons& buttons, Assets& assets){
