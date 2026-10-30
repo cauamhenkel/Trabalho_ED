@@ -63,6 +63,18 @@ enum class IngredientState{
     Rotten     // pra quando o perecivel estraga 
 };
 
+namespace CounterTops{
+    enum Id{
+        Lettuce,
+        Pickles,
+        SwissCheese,
+        CheddarCheese,
+        Onion,
+        Tomato,
+        Count
+    };
+}
+
 /* Structs básicas para o jogo (ingredientes, pedidos, pessoas, etc) */
 struct Order{
     int code {};

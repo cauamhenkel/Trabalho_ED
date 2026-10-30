@@ -90,7 +90,7 @@ void initializeMainMenuAssets(MainMenuAssets& assets){
 void drawMainMenu(const Game& game){
     const MainMenuAssets& assets {game.assets.mainMenuAssets};
 
-    drawTexture(assets.background, {0, 0, Constants::ScreenWidth, Constants::ScreenHeight});
+    drawTexture(assets.background, {0, 0, Constants::ScreenWidth, Constants::ScreenHeight}, false);
 
     drawTitle(assets.title);
 

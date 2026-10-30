@@ -1,7 +1,44 @@
 #include "gameplay.hpp"
 
 /* Funções lógicas */
-void initializeGameplayButtons(Button buttons[], GameplayAssets& assets){
+void initializeGameplayButtons(GameplayButtons& buttons, GameplayAssets& assets){
+    initializePlates(buttons.plates, assets);
+    initializeCounterTops(buttons.counterTops, assets);
+}
+
+void initializePlates(Button buttons[], GameplayAssets& assets){
+    // hitbox em que da pra clicar para botar o ingrediente no hamburguer
+    float platesWidth {Constants::xUnit * 8};
+    float platesHeight {Constants::yUnit * 30};
+    float platesPosY {Constants::yUnit * 35};
+    float platesDist {Constants::xUnit * 12};
+
+    float centerPosX {Constants::ScreenWidth / 2.0f - platesWidth / 2.0f};
+    buttons[Plates::Center].bounds = {centerPosX, platesPosY, platesWidth, platesHeight};
+
+    float leftPosX {centerPosX - platesDist};
+    buttons[Plates::Left].bounds = {leftPosX, platesPosY, platesWidth, platesHeight};
+
+    float rightPosX {centerPosX + platesDist};
+    buttons[Plates::Right].bounds = {rightPosX, platesPosY, platesWidth, platesHeight};
+    
+}
+
+void initializeCounterTops(Button buttons[], GameplayAssets& assets){
+    float width {Constants::xUnit * 8};
+    // a altura é reduzida por causa da parte de baixo que tem perspectiva
+    float height {heightFromWidth(assets.counterTops[0], width) * 0.75f};
+
+    float firstCTopPosX {Constants::xUnit * 12};
+    float secondCTopPosX {firstCTopPosX + width};
+    float posY {Constants::yUnit * 50};
+    float layer {0};
+
+    for (int i {0} ; i < CounterTops::Count ; ++i){
+        buttons[i].bounds = {firstCTopPosX, posY + layer * height, width, height};
+        buttons[++i].bounds = {secondCTopPosX, posY + layer * height, width, height};
+        ++layer;
+    }
 
 }
 
@@ -76,6 +113,20 @@ void initializeGameplayAssets(GameplayAssets& assets){
     assets.ingredients[IngredientsTex::Egg] = LoadTexture((ingPath + "White_egg.png").c_str());
     assets.ingredients[IngredientsTex::RawEgg] = LoadTexture((ingPath + "Raw_egg.png").c_str());
     assets.ingredients[IngredientsTex::FriedEgg] = LoadTexture((ingPath + "Fried_egg.png").c_str());
+
+    std::string cTopPath {"../assets/gameplay_assets/sprites/counter_tops/"};
+
+    assets.counterTops[CounterTopsTex::Empty] = LoadTexture((cTopPath + "empty.png").c_str());
+    assets.counterTops[CounterTopsTex::Lettuce] = LoadTexture((cTopPath + "lettuce.png").c_str());
+    assets.counterTops[CounterTopsTex::Pickles] = LoadTexture((cTopPath + "pickles.png").c_str());
+    assets.counterTops[CounterTopsTex::HalfSwissCheese] = LoadTexture((cTopPath + "half_swiss_cheese.png").c_str());
+    assets.counterTops[CounterTopsTex::FullSwissCheese] = LoadTexture((cTopPath + "full_swiss_cheese.png").c_str());
+    assets.counterTops[CounterTopsTex::HalfCheddarCheese] = LoadTexture((cTopPath + "half_cheddar_cheese.png").c_str());
+    assets.counterTops[CounterTopsTex::FullCheddarCheese] = LoadTexture((cTopPath + "full_cheddar_cheese.png").c_str());
+    assets.counterTops[CounterTopsTex::HalfOnion] = LoadTexture((cTopPath + "half_onion.png").c_str());
+    assets.counterTops[CounterTopsTex::FullOnion] = LoadTexture((cTopPath + "full_onion.png").c_str());
+    assets.counterTops[CounterTopsTex::HalfTomato] = LoadTexture((cTopPath + "half_tomato.png").c_str());
+    assets.counterTops[CounterTopsTex::FullTomato] = LoadTexture((cTopPath + "full_tomato.png").c_str());
 }
 
 void drawGameplay(const Game& game){
@@ -100,6 +151,7 @@ void drawGameplay(const Game& game){
 void drawMainScreen(const Game& game){
     drawBackground(game);
     drawPlates(game);
+    drawCounterTops(game);
 
     // desenha as setas para mudar de tela
     if (GetMousePosition().x < Constants::xUnit * 5){
@@ -115,17 +167,32 @@ void drawBackground(const Game& game){
     const GameplayAssets& assets {game.assets.gameplayAssets};
     float backgroundHeight {heightFromWidth(assets.background, (float)Constants::ScreenWidth)};
     Rectangle destBackground {0.0f, 0.0f, (float)Constants::ScreenWidth, backgroundHeight};
-    drawTexture(assets.background, destBackground);
+    drawTexture(assets.background, destBackground, false);
 
     // desenha a bancada
     float counterHeight {heightFromWidth(assets.counter, (float)Constants::ScreenWidth)};
     float posYCounter {backgroundHeight - counterHeight};
     Rectangle destCounter {0.0f, posYCounter, (float)Constants::ScreenWidth, counterHeight};
-    drawTexture(assets.counter, destCounter);
+    drawTexture(assets.counter, destCounter, false);
 }
 
 void drawPlates(const Game& game){
+    float height {heightFromWidth(game.assets.gameplayAssets.plate, game.buttons.gameplayButtons.plates[0].bounds.width)};
+    for (int i {0} ; i < Plates::Count ; ++i){
+        const Rectangle& bounds {game.buttons.gameplayButtons.plates[i].bounds};
+        Rectangle dest {bounds.x, bounds.y + bounds.height - height, bounds.width, height};
+        drawTexture(game.assets.gameplayAssets.plate, dest, false);
+    }
+}
 
+void drawCounterTops(const Game& game){
+    Texture2D tex {};
+    for (int i {0} ; i < CounterTops::Count ; ++i){
+        tex = getCounterTopTex(game.assets.gameplayAssets.counterTops, game.gameData.counterTops[i], i);
+        Rectangle bounds {game.buttons.gameplayButtons.counterTops[i].bounds};
+        Rectangle dest {bounds.x, bounds.y, bounds.width, heightFromWidth(tex, bounds.width)};
+        drawTexture(tex, dest, false);
+    }
 }
 
 void drawLeftScreen(const Game& game){
@@ -150,6 +217,9 @@ void unloadGameplayAssets(GameplayAssets& assets){
 
     for (int i {0} ; i < IngredientsTex::Count ; ++i){
         UnloadTexture(assets.ingredients[i]);
+    }
+    for (int i {0} ; i < CounterTopsTex::Count ; i++){
+        UnloadTexture(assets.counterTops[i]);
     }
 }
 
@@ -210,6 +280,46 @@ Texture2D getIngredientTex(const Texture2D textures[], Ingredient ing){
     default:
         // Caso de merda por enquanto devolve um pão
         return textures[IngredientsTex::TopBread];
+    }
+}
+
+Texture2D getCounterTopTex(const Texture2D textures[], int numElements, int id){
+    if (numElements <= 0 && id != CounterTops::Lettuce && id != CounterTops::Pickles){
+        return textures[CounterTopsTex::Empty];
+    }
+    switch (id){
+    case CounterTops::Lettuce:
+        return textures[CounterTopsTex::Lettuce];
+    
+    case CounterTops::Pickles:
+        return textures[CounterTopsTex::Pickles];
+
+    case CounterTops::SwissCheese:
+        if (numElements < 4){
+            return textures[CounterTopsTex::HalfSwissCheese];
+        }
+        return textures[CounterTopsTex::FullSwissCheese];
+
+    case CounterTops::CheddarCheese:
+        if (numElements < 4){
+            return textures[CounterTopsTex::HalfCheddarCheese];
+        }
+        return textures[CounterTopsTex::FullCheddarCheese];
+
+    case CounterTops::Onion:
+        if (numElements < 4){
+            return textures[CounterTopsTex::HalfOnion];
+        }
+        return textures[CounterTopsTex::FullOnion];
+
+    case CounterTops::Tomato:
+        if (numElements < 4){
+            return textures[CounterTopsTex::HalfTomato];
+        }
+        return textures[CounterTopsTex::FullTomato];
+
+    default:
+        return textures[CounterTopsTex::Empty];
     }
 }
 

@@ -12,18 +12,19 @@ struct Button{
 };
 
 /* Structs para botões */
-namespace GPButtons{
+namespace Plates{
     enum Id{
-        FirstPlate,
-        SecondPlate,
-        ThirdPlate,
+        Center,
+        Left,
+        Right,
         Count
     };
-    enum Tex{
-        PlateTex,
-        CountTex
-    };
 }
+
+struct GameplayButtons{
+    Button plates[Plates::Count] {};
+    Button counterTops[CounterTops::Count] {};
+};
 
 namespace MMButtons{
     enum Id{

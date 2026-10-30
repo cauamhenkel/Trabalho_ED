@@ -29,6 +29,23 @@ namespace IngredientsTex{
     };
 }
 
+namespace CounterTopsTex{
+    enum Tex{
+        Empty,
+        Lettuce,
+        Pickles,
+        HalfSwissCheese,
+        FullSwissCheese,
+        HalfCheddarCheese,
+        FullCheddarCheese,
+        HalfOnion,
+        FullOnion,
+        HalfTomato,
+        FullTomato,
+        Count
+    };
+}
+
 /* Structs para assets */
 struct ButtonTextures{
     Texture2D normal {};
@@ -46,6 +63,7 @@ struct GameplayAssets{
     Texture2D plate {};
 
     Texture2D ingredients [IngredientsTex::Count] {};
+    Texture2D counterTops [CounterTopsTex::Count] {};
 };
 
 struct MainMenuAssets{
@@ -63,7 +81,7 @@ struct PausedMenuAssets{
 float widthFromHeight(Texture2D tex, float height);
 float heightFromWidth(Texture2D tex, float width);
 
-void drawTexture(Texture2D tex, Rectangle dest);
+void drawTexture(Texture2D tex, Rectangle dest, bool centered);
 void drawButtons(const Button* buttons, const ButtonTextures* texs, const int* texOf, int count);
 
 #endif

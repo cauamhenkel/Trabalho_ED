@@ -11,12 +11,13 @@
 struct GameData{
     GameplayState currentScreen {};
     Orders orders {};
+    int counterTops[CounterTops::Count] {};
     Ingredient ingredientOnHand {};
     bool passTurn {false};
 };
 
 struct GameButtons{
-    Button gameplayButtons[GPButtons::Count] {};
+    GameplayButtons gameplayButtons {};
     Button mainMenuButtons[MMButtons::Count] {};
     Button pausedMenuButtons[PMButtons::Count] {};
 };

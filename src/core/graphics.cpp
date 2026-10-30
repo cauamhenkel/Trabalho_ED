@@ -43,7 +43,7 @@ void drawCursor(const GeneralAssets& assets){
 
     Rectangle dest {pos.x, pos.y, width, height};
 
-    drawTexture(tex, dest);
+    drawTexture(tex, dest, false);
 }
 
 void unloadAssets(Assets& assets){
