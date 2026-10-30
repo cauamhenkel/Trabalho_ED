@@ -26,7 +26,6 @@ add_executable(${PROJECT_NAME}
     src/structures/dynamic_array.cpp
     src/structures/hash.cpp
     src/structures/heap.cpp
-    src/structures/linked_list.cpp
     src/structures/queue.cpp
     src/structures/stack.cpp
 )
