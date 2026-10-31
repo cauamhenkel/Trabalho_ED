@@ -6,12 +6,6 @@ void initializeGameplayButtons(GameplayButtons& buttons, GameplayAssets& assets)
     initializeCounterTops(buttons.counterTops, assets);
 }
 
-size_t hash(int key, size_t size){
-    double product = key * Constants::A;
-    double frac=product-std::floor(product);
-    return static_cast<size_t>(size*frac);
-}
-
 void initializeGameplayStructs(GameData& gameData){
     gameData.currentClients.init(3);
     gameData.cache.init(23, hash);

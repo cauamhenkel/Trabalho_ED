@@ -8,6 +8,8 @@ struct NodeHash{
     NodeHash* next {nullptr};
 };
 
+size_t hash(int key, size_t size);
+
 struct HashMap{
     size_t size {0};
     int elements {0};
