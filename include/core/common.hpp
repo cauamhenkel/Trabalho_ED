@@ -9,6 +9,7 @@
 #include <iostream>
 #include <string>
 #include <vector>
+#include <random>
 
 #include "raylib.h"
 #include "timer.hpp"

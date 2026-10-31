@@ -16,6 +16,7 @@ add_executable(${PROJECT_NAME}
     src/core/game.cpp
     src/core/graphics.cpp
     src/core/timer.cpp
+    src/core/clients_and_assorted.cpp
 
     src/states/gameplay_left_screen.cpp
     src/states/gameplay_main_screen.cpp
@@ -31,6 +32,7 @@ add_executable(${PROJECT_NAME}
     src/structures/heap.cpp
     src/structures/queue.cpp
     src/structures/stack.cpp
+    src/structures/static_array.cpp
 )
 
 # 4. Inclui a pasta de headers local do projeto
