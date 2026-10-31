@@ -19,6 +19,7 @@ struct GameData{
     Orders orders {};
     Queue clients {};
     CurrentClients currentClients {};
+    HashMap cache {};
 
     // inventarios
     Hamburger burgers[Plates::Count] {};
@@ -48,7 +49,6 @@ struct Game{
     GameButtons buttons {};  // Botoões do jogo
     History history {};      // Histórico das partidas
     Assets assets {};        // Assets do jogo
-    bool newGame; //pra debug, tirar
     bool exitGame {false};   // Variável para sair do jogo
 };
 

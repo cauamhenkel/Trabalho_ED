@@ -4,6 +4,7 @@
 #include <algorithm>
 #include <cmath>
 #include <cstddef>
+#include <cstdint>
 #include <fstream>
 #include <functional>
 #include <iostream>
@@ -21,6 +22,9 @@ namespace Constants{
     inline constexpr float xUnit {ScreenWidth / 100.0f};
     inline constexpr float yUnit {ScreenHeight / 100.0f};
     inline constexpr int burgerMaxSize {8};
+    inline constexpr int valMin {20};
+    inline constexpr int valMax {30};
+    inline constexpr double A {0.6180339887498949};
 }
 
 namespace Ingredients{

@@ -2,6 +2,7 @@
 #define MAIN_MENU_HPP
 
 #include "gamedata.hpp"
+#include "gameplay.hpp"
 
 /* Funções lógicas */
 void initializeMainMenuButtons(Button buttons[], MainMenuAssets& assets);

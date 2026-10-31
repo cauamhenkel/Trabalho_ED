@@ -6,12 +6,20 @@ void initializeGameplayButtons(GameplayButtons& buttons, GameplayAssets& assets)
     initializeCounterTops(buttons.counterTops, assets);
 }
 
+size_t hash(int key, size_t size){
+    double product = key * Constants::A;
+    double frac=product-std::floor(product);
+    return static_cast<size_t>(size*frac);
+}
+
 void initializeGameplayStructs(GameData& gameData){
     gameData.currentClients.init(3);
+    gameData.cache.init(23, hash);
+
     std::random_device rd;
     std::mt19937 rng=seedAvlGenerator(rd());
     std::uniform_int_distribution<int> patience(6,16);
-    generateQueueOfClients(gameData.clients, rng, patience, 20, gameData.orders);
+    generateQueueOfClients(gameData.clients, rng, patience, 20, gameData.orders, gameData.cache);
     for(int i=0; i<3; i++){
         moveNextClientToCurrent(gameData.clients, gameData.currentClients);
         std::cout<<"Client "<<i<<": "<<"\n";
@@ -25,10 +33,6 @@ void initializeGameplayStructs(GameData& gameData){
 }
 
 void processGameplay(Game& game){
-    if(game.newGame){
-        game.newGame=false;
-        initializeGameplayStructs(game.gameData);
-    }
 
     if (IsKeyPressed(KEY_TAB)){
         game.gameState = GameState::PauseMenu;
