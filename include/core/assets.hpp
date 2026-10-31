@@ -8,13 +8,18 @@ namespace IngredientsTex{
     enum Tex{
         TopBread,
         BottomBread,
+        KetchupBottle,
         Ketchup,
+        MustardBottle,
         Mustard,
-        Pickles,
         Lettuce,
+        Pickles,
+        SwissBlock,
         SwissCheese,
+        CheddarBlock,
         CheddarCheese,
         Onion,
+        OnionSlice,
         Tomato,
         TomatoSlice,
         RawMeat,
@@ -81,7 +86,13 @@ struct PausedMenuAssets{
 float widthFromHeight(Texture2D tex, float height);
 float heightFromWidth(Texture2D tex, float width);
 
+Texture2D getIngredientTex(const Texture2D textures[], Ingredient ing);
+Texture2D getCounterTopTex(const Texture2D textures[], int numElements, int id);
+
 void drawTexture(Texture2D tex, Rectangle dest, bool centered);
 void drawButtons(const Button* buttons, const ButtonTextures* texs, const int* texOf, int count);
+
+void drawIngredient(const Texture2D textures[], Ingredient ing, Vector2 pos, float width);
+void drawArrow(const Texture2D tex, bool reverse);
 
 #endif

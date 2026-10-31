@@ -17,6 +17,9 @@ add_executable(${PROJECT_NAME}
     src/core/graphics.cpp
     src/core/timer.cpp
 
+    src/states/gameplay_left_screen.cpp
+    src/states/gameplay_main_screen.cpp
+    src/states/gameplay_right_screen.cpp
     src/states/gameplay.cpp
     src/states/main_menu.cpp
     src/states/paused_menu.cpp

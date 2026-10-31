@@ -11,7 +11,7 @@
 struct GameData{
     GameplayState currentScreen {};
     Orders orders {};
-    int counterTops[CounterTops::Count] {};
+    int counterTops[CounterTops::Count] {0, 0, 3, 4, 6, 6};
     Ingredient ingredientOnHand {};
     bool passTurn {false};
 };

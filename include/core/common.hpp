@@ -55,11 +55,11 @@ enum class GameplayState{
 };
 
 enum class IngredientState{
+    Bottle,     // para ketchup e mostarda
     NeedPreparation,
+    HalfPrepared, // pra hamburgueres que precisam ser virados
+    HalfPreparedFlipped,
     Prepared,
-    HalfReady, // pra hamburgueres que precisam ser virados
-    HalfReadyFlipped,
-    Ready,
     Rotten     // pra quando o perecivel estraga 
 };
 
