@@ -35,7 +35,6 @@ void initializeGameplayAssets(GameplayAssets& assets){
 
     assets.arrow = LoadTexture((path + "Arrow.png").c_str());
     assets.background = LoadTexture((path + "Background.png").c_str());
-    assets.counter = LoadTexture((path + "Counter.png").c_str());
     assets.plate = LoadTexture((path + "Plate.png").c_str());
 
     std::string ingPath {"../assets/gameplay_assets/sprites/ingredients/"};
@@ -48,6 +47,7 @@ void initializeGameplayAssets(GameplayAssets& assets){
     assets.ingredients[IngredientsTex::Mustard] = LoadTexture((ingPath + "Mustard.png").c_str());
     assets.ingredients[IngredientsTex::Lettuce] = LoadTexture((ingPath + "Lettuce.png").c_str());
     assets.ingredients[IngredientsTex::Pickles] = LoadTexture((ingPath + "Pickles.png").c_str());
+    assets.ingredients[IngredientsTex::SwissBlock] = LoadTexture((ingPath + "Swiss_block.png").c_str());
     assets.ingredients[IngredientsTex::SwissCheese] = LoadTexture((ingPath + "Swiss_cheese.png").c_str());
     assets.ingredients[IngredientsTex::CheddarBlock] = LoadTexture((ingPath + "Cheddar_block.png").c_str());
     assets.ingredients[IngredientsTex::CheddarCheese] = LoadTexture((ingPath + "Cheddar_cheese.png").c_str());
@@ -99,7 +99,6 @@ void drawGameplay(const Game& game){
 void unloadGameplayAssets(GameplayAssets& assets){
     UnloadTexture(assets.arrow);
     UnloadTexture(assets.background);
-    UnloadTexture(assets.counter);
     UnloadTexture(assets.plate);
 
     for (int i {0} ; i < IngredientsTex::Count ; ++i){

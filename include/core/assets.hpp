@@ -64,7 +64,6 @@ struct GeneralAssets{
 struct GameplayAssets{
     Texture2D arrow {};
     Texture2D background {};
-    Texture2D counter {};
     Texture2D plate {};
 
     Texture2D ingredients [IngredientsTex::Count] {};

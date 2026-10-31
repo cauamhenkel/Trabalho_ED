@@ -41,7 +41,12 @@ Texture2D getIngredientTex(const Texture2D textures[], Ingredient ing){
     
 
     case Ingredients::SwissCheese:
-        return textures[IngredientsTex::SwissCheese];
+        switch(ing.state){
+        case IngredientState::NeedPreparation:
+            return textures[IngredientsTex::SwissBlock];
+        case IngredientState::Prepared:
+            return textures[IngredientsTex::SwissCheese];
+        }
     
     case Ingredients::CheddarCheese:
         switch(ing.state){

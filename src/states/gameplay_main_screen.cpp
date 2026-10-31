@@ -4,14 +4,16 @@
 void processMainScreen(Game& game){
     updateMainScreenButtons(game.buttons.gameplayButtons);
     // testa para mudar de tela
-    if (GetMousePosition().x < Constants::xUnit * 5 && IsMouseButtonPressed(MOUSE_BUTTON_LEFT)){
+    Vector2 mousePos {GetMousePosition()};
+    if (mousePos.x < Constants::xUnit * 5 && mousePos.y < Constants::ScreenHeight /2.0f && IsMouseButtonPressed(MOUSE_BUTTON_LEFT)){
         game.gameData.currentScreen = GameplayState::LeftScreen;
     }
-    if (GetMousePosition().x > Constants::xUnit * 95 && IsMouseButtonPressed(MOUSE_BUTTON_LEFT)){
+    if (mousePos.x > Constants::xUnit * 95 && mousePos.y < Constants::ScreenHeight /2.0f && IsMouseButtonPressed(MOUSE_BUTTON_LEFT)){
         game.gameData.currentScreen = GameplayState::RightScreen;
     }
     
     processCounterTops(game);
+    processPlates(game);
 }
 
 void updateMainScreenButtons(GameplayButtons& buttons){
@@ -56,12 +58,36 @@ void processCounterTops(Game& game){
     }
 }
 
+void processPlates(Game& game){
+    Button* buttons {game.buttons.gameplayButtons.plates};
+    Ingredient& hand {game.gameData.ingredientOnHand};
+    Hamburger* burgers {game.gameData.burgers};
+
+    for (int i {0} ; i < Plates::Count ; ++i){
+        if (!buttons[i].isClicked()){
+            continue;
+        }
+
+        if (hand.ingredient == Ingredients::None){
+            Ingredient out;
+            // se tiver algo devolve
+            if (burgers[i].removeIngredient(out)){
+                hand = out;
+            }
+        }
+        else{
+            burgers[i].addIngredient(hand);
+            hand.ingredient = Ingredients::None;
+        }
+    }
+}
+
 /* Funções gráficas */
 void initializePlates(Button buttons[], GameplayAssets& assets){
     // hitbox em que da pra clicar para botar o ingrediente no hamburguer
     float platesWidth {Constants::xUnit * 8};
-    float platesHeight {Constants::yUnit * 30};
-    float platesPosY {Constants::yUnit * 35};
+    float platesHeight {Constants::yUnit * 25};
+    float platesPosY {Constants::yUnit * 50};
     float platesDist {Constants::xUnit * 12};
 
     float centerPosX {Constants::ScreenWidth / 2.0f - platesWidth / 2.0f};
@@ -80,9 +106,9 @@ void initializeCounterTops(Button buttons[], GameplayAssets& assets){
     // a altura é reduzida por causa da parte de baixo que tem perspectiva
     float height {heightFromWidth(assets.counterTops[0], width) * 0.75f};
 
-    float firstCTopPosX {Constants::xUnit * 12};
+    float firstCTopPosX {Constants::xUnit * 6};
     float secondCTopPosX {firstCTopPosX + width};
-    float posY {Constants::yUnit * 50};
+    float posY {Constants::yUnit * 55};
     float layer {0};
 
     for (int i {0} ; i < CounterTops::Count ; ++i){
@@ -98,10 +124,11 @@ void drawMainScreen(const Game& game){
     drawCounterTops(game);
 
     // desenha as setas para mudar de tela
-    if (GetMousePosition().x < Constants::xUnit * 5){
+    Vector2 mousePos {GetMousePosition()};
+    if (mousePos.x < Constants::xUnit * 5 && mousePos.y < Constants::ScreenHeight /2.0f){
         drawArrow(game.assets.gameplayAssets.arrow, false);
     }
-    if (GetMousePosition().x > Constants::xUnit * 95){
+    if (mousePos.x > Constants::xUnit * 95 & mousePos.y < Constants::ScreenHeight /2.0f){
         drawArrow(game.assets.gameplayAssets.arrow, true);
     }
 }
@@ -109,21 +136,15 @@ void drawMainScreen(const Game& game){
 void drawBackground(const Game& game){
     // desenha o fundo
     const GameplayAssets& assets {game.assets.gameplayAssets};
-    float backgroundHeight {heightFromWidth(assets.background, (float)Constants::ScreenWidth)};
-    Rectangle destBackground {0.0f, 0.0f, (float)Constants::ScreenWidth, backgroundHeight};
+    Rectangle destBackground {0.0f, 0.0f, (float)Constants::ScreenWidth, (float)Constants::ScreenHeight};
     drawTexture(assets.background, destBackground, false);
-
-    // desenha a bancada
-    float counterHeight {heightFromWidth(assets.counter, (float)Constants::ScreenWidth)};
-    float posYCounter {backgroundHeight - counterHeight};
-    Rectangle destCounter {0.0f, posYCounter, (float)Constants::ScreenWidth, counterHeight};
-    drawTexture(assets.counter, destCounter, false);
 }
 
 void drawPlates(const Game& game){
     float height {heightFromWidth(game.assets.gameplayAssets.plate, game.buttons.gameplayButtons.plates[0].bounds.width)};
     for (int i {0} ; i < Plates::Count ; ++i){
         const Rectangle& bounds {game.buttons.gameplayButtons.plates[i].bounds};
+        DrawRectangle(bounds.x, bounds.y, bounds.width, bounds.height, RED);
         Rectangle dest {bounds.x, bounds.y + bounds.height - height, bounds.width, height};
         drawTexture(game.assets.gameplayAssets.plate, dest, false);
     }

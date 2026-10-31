@@ -6,13 +6,21 @@
 #include "buttons.hpp"
 #include "common.hpp"
 #include "dynamic_array.hpp"
+#include "double_linked_list.hpp"
+#include "hash.hpp"
+#include "heap.hpp"
+#include "queue.hpp"
 
 /* Structs que compõem o jogo */
 struct GameData{
     GameplayState currentScreen {};
     Orders orders {};
+
+    // inventarios
+    Hamburger burgers[Plates::Count] {};
     int counterTops[CounterTops::Count] {0, 0, 3, 4, 6, 6};
     Ingredient ingredientOnHand {};
+
     bool passTurn {false};
 };
 

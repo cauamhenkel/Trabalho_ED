@@ -23,10 +23,11 @@ namespace Constants{
 
 namespace Ingredients{
     inline constexpr char TopBread {'z'};
+    inline constexpr char BottomBread {'B'};
     inline constexpr char Ketchup {'k'};
     inline constexpr char Mustard {'m'};
-    inline constexpr char Pickles {'p'};
     inline constexpr char Lettuce {'a'};
+    inline constexpr char Pickles {'p'};
     inline constexpr char SwissCheese {'s'};
     inline constexpr char CheddarCheese {'q'};
     inline constexpr char Onion {'c'};
@@ -34,7 +35,6 @@ namespace Ingredients{
     inline constexpr char BurgerMeat {'n'};
     inline constexpr char FriedEgg {'o'};
     inline constexpr char Bacon {'b'};
-    inline constexpr char BottomBread {'B'};
     inline constexpr char None {'\0'};
 }
 

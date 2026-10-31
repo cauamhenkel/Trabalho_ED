@@ -7,6 +7,7 @@
 void processMainScreen(Game& game);
 void updateMainScreenButtons(GameplayButtons& buttons);
 void processCounterTops(Game& game);
+void processPlates(Game& game);
 
 /* Funções gráficas */
 void initializePlates(Button buttons[], GameplayAssets& assets);
