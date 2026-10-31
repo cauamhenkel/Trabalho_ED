@@ -15,10 +15,13 @@ void initializeCounterTops(Button buttons[], GameplayAssets& assets);
 
 void drawMainScreen(const Game& game);
 void drawBackground(const Game& game);
-void drawPlates(const Game& game);
+void drawBurgers(const Game& game);
 void drawCounterTops(const Game& game);
 
 /* Funções auxliares lógicas */
 bool isUnlimited(int counterTop);
+
+/* Funções auxiliares gráficas */
+void drawBurger(const Hamburger& burger, const Texture2D textures[], float width, float initPosY, float center);
 
 #endif

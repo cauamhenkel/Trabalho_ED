@@ -36,25 +36,22 @@ void processCounterTops(Game& game){
     Button* buttons {game.buttons.gameplayButtons.counterTops};
 
     for (int i {0} ; i < CounterTops::Count ; ++i){
-        if (!buttons[i].isClicked()){
-            continue;
-        } 
-
-        if (hand.ingredient == Ingredients::None){                 // mão vazia: pega
-            if (isUnlimited(i) || stock[i] > 0){
-                hand = {counterTopIngredient[i], IngredientState::Prepared, 0};
+        if (buttons[i].isClicked()){
+            if (hand.ingredient == Ingredients::None){                 // mão vazia: pega
+                if (isUnlimited(i) || stock[i] > 0){
+                    hand = {counterTopIngredient[i], IngredientState::Prepared, 0};
+                    if (!isUnlimited(i)){
+                        --stock[i];
+                    } 
+                }
+            }
+            else if (hand.ingredient == counterTopIngredient[i]){      // ingrediente certo na mão: devolve
                 if (!isUnlimited(i)){
-                    --stock[i];
+                    ++stock[i];
                 } 
+                hand.ingredient = Ingredients::None;
             }
         }
-        else if (hand.ingredient == counterTopIngredient[i]){      // ingrediente certo na mão: devolve
-            if (!isUnlimited(i)){
-                ++stock[i];
-            } 
-            hand.ingredient = Ingredients::None;
-        }
-        break;                                                     // um clique, uma ação
     }
 }
 
@@ -64,20 +61,18 @@ void processPlates(Game& game){
     Hamburger* burgers {game.gameData.burgers};
 
     for (int i {0} ; i < Plates::Count ; ++i){
-        if (!buttons[i].isClicked()){
-            continue;
-        }
-
-        if (hand.ingredient == Ingredients::None){
-            Ingredient out;
-            // se tiver algo devolve
-            if (burgers[i].removeIngredient(out)){
-                hand = out;
+        if(buttons[i].isClicked()){
+            if (hand.ingredient == Ingredients::None){
+                Ingredient out;
+                // se tiver algo devolve
+                if (burgers[i].removeIngredient(out)){
+                    hand = out;
+                }
             }
-        }
-        else{
-            burgers[i].addIngredient(hand);
-            hand.ingredient = Ingredients::None;
+            else if (burgers[i].size < Constants::burgerMaxSize){
+                burgers[i].addIngredient(hand);
+                hand.ingredient = Ingredients::None;
+            }
         }
     }
 }
@@ -120,7 +115,7 @@ void initializeCounterTops(Button buttons[], GameplayAssets& assets){
 
 void drawMainScreen(const Game& game){
     drawBackground(game);
-    drawPlates(game);
+    drawBurgers(game);
     drawCounterTops(game);
 
     // desenha as setas para mudar de tela
@@ -140,13 +135,26 @@ void drawBackground(const Game& game){
     drawTexture(assets.background, destBackground, false);
 }
 
-void drawPlates(const Game& game){
-    float height {heightFromWidth(game.assets.gameplayAssets.plate, game.buttons.gameplayButtons.plates[0].bounds.width)};
+void drawBurgers(const Game& game){
+    const Texture2D plateTex {game.assets.gameplayAssets.plate};
+    const Texture2D* ingTexs {game.assets.gameplayAssets.ingredients};
+    const Hamburger* burgers {game.gameData.burgers};
+
+    float plateHeight {};
+    
     for (int i {0} ; i < Plates::Count ; ++i){
-        const Rectangle& bounds {game.buttons.gameplayButtons.plates[i].bounds};
-        DrawRectangle(bounds.x, bounds.y, bounds.width, bounds.height, RED);
-        Rectangle dest {bounds.x, bounds.y + bounds.height - height, bounds.width, height};
-        drawTexture(game.assets.gameplayAssets.plate, dest, false);
+        Rectangle bounds {game.buttons.gameplayButtons.plates[i].bounds};
+        float initPosY {bounds.y + bounds.height};
+        float width {bounds.width};
+        float center {bounds.x + width / 2.0f};
+        
+        // desenha o prato
+        float plateHeight {heightFromWidth(plateTex, width)};
+        Rectangle plateDest {bounds.x, initPosY - plateHeight, width, plateHeight};
+        drawTexture(plateTex, plateDest, false);
+
+        // desenha o hamburger
+        drawBurger(burgers[i], ingTexs, width, initPosY, center);
     }
 }
 
@@ -163,4 +171,22 @@ void drawCounterTops(const Game& game){
 /* Funções auxiliares lógicas */
 bool isUnlimited(int counterTop){
     return counterTop == CounterTops::Lettuce || counterTop == CounterTops::Pickles;
+}
+
+void drawBurger(const Hamburger& burger, const Texture2D textures[], float width, float initPosY, float center){
+    const NodeDList* curIng {burger.bottom};
+    float accHeight {0};
+    for (int i {0} ; i < burger.size ; ++i){
+        const Ingredient& ing {curIng->data};
+        Texture2D tex {getIngredientTex(textures, ing)};
+        float texHeight {heightFromWidth(tex, width)};
+        // pega a altura acumulada, 0 é o prato
+        accHeight += Constants::yUnit;
+
+        Rectangle dest {center, (initPosY - texHeight / 2.0f) - accHeight, width, texHeight};
+        drawTexture(tex, dest, true);
+
+        // vai de tras pra frente
+        curIng = curIng->prev;
+    }
 }

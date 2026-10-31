@@ -19,6 +19,7 @@ namespace Constants{
     inline constexpr int ScreenHeight {675};
     inline constexpr float xUnit {ScreenWidth / 100.0f};
     inline constexpr float yUnit {ScreenHeight / 100.0f};
+    inline constexpr int burgerMaxSize {8};
 }
 
 namespace Ingredients{

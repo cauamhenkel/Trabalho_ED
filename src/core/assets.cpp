@@ -137,7 +137,7 @@ Texture2D getCounterTopTex(const Texture2D textures[], int numElements, int id){
 
 void drawTexture(Texture2D tex, Rectangle dest, bool centered){
     if (centered){
-        DrawTexturePro(tex, {0.0f, 0.0f, (float)tex.width, (float)tex.height}, dest, {tex.width / 2.0f, tex.height / 2.0f}, 0.0f, WHITE);
+        DrawTexturePro(tex, {0.0f, 0.0f, (float)tex.width, (float)tex.height}, dest, {dest.width / 2.0f, dest.height / 2.0f}, 0.0f, WHITE);
     }
     else{
         DrawTexturePro(tex, {0.0f, 0.0f, (float)tex.width, (float)tex.height}, dest, {0.0f, 0.0f}, 0.0f, WHITE);
