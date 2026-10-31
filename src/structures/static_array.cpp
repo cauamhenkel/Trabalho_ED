@@ -16,7 +16,7 @@ void CurrentClients::insertEnd(const Client& entry){
 }
 
 void CurrentClients::remove(int index){
-    if (size > 0 && i>=0 && i<size){
+    if (size > 0 && index>=0 && index<size){
         
         for(int i=index+1; i<size; i++){
             data[i-1]=data[i];

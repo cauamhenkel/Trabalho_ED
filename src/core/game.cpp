@@ -3,6 +3,7 @@
 /* Inicialização das variáveis */
 void initializeGame(Game& game, char* filenames[], std::ofstream& logFile){
     game.gameState = GameState::MainMenu;
+    game.newGame=true;
 
     initializeButtons(game.buttons, game.assets);
 

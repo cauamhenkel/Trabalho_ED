@@ -8,6 +8,8 @@
 /* Funções lógicas */
 void initializeGameplayButtons(GameplayButtons& buttons, GameplayAssets& assets);
 
+void initializeGameplayStructs(GameData& gameData);
+
 void processGameplay(Game& game);
 
 /* Funções gráficas */
