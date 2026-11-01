@@ -9,7 +9,6 @@ void initializeGameplayButtons(GameplayButtons& buttons, GameplayAssets& assets)
 }
 
 void initializeGameplayStructs(GameData& gameData){
-    gameData.currentClients.init(Constants::NumOfClients);
     gameData.cache.init(23, hash);
 
     std::random_device rd;
@@ -19,11 +18,11 @@ void initializeGameplayStructs(GameData& gameData){
     for(int i=0; i < Constants::ClientsBeingServed; i++){
         moveNextClientToCurrent(gameData.clients, gameData.currentClients, i);
         std::cout<<"Client "<<i<<": "<<"\n";
-        std::cout<<"\tPatience: "<<gameData.currentClients.get(i)->patience<<'\n';
-        std::cout<<"\tValid: "<<gameData.currentClients.get(i)->valid<<'\n';
+        std::cout<<"\tPatience: "<<gameData.currentClients[i].patience<<'\n';
+        std::cout<<"\tValid: "<<gameData.currentClients[i].valid<<'\n';
         std::cout<<"\tOrder: "<<"\n";
-        std::cout<<"\t\tCode: "<<gameData.currentClients.get(i)->order.code<<'\n';
-        std::cout<<"\t\tString: "<<gameData.currentClients.get(i)->order.order<<'\n';
+        std::cout<<"\t\tCode: "<<gameData.currentClients[i].order.code<<'\n';
+        std::cout<<"\t\tString: "<<gameData.currentClients[i].order.order<<'\n';
     }
 
     for (int i {0} ; i < Bottles::Count ; ++i){

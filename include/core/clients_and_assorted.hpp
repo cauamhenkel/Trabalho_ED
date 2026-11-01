@@ -8,7 +8,7 @@
 #include "hash.hpp"
 
 
-void moveNextClientToCurrent(Queue& q, CurrentClients& curr, int index);
+void moveNextClientToCurrent(Queue& q, Client curr[], int index);
 
 void generateClientOrder(Client& c, Orders& avl, int code);
 
@@ -18,6 +18,6 @@ void generateQueueOfClients(Queue& q, std::mt19937& rng, std::uniform_int_distri
 
 void addRandomClientToQueue(Queue& q, std::mt19937& rng, std::uniform_int_distribution<int> treeRange, std::uniform_int_distribution<int> patienceRange, Orders& avl, HashMap& map);
 
-void removeClientFromCurrentClients(Queue& q, CurrentClients& curr, int clientIndex);
+void removeClientFromCurrentClients(Queue& q, Client curr[], int clientIndex);
 
 #endif

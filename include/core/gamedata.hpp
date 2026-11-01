@@ -20,7 +20,7 @@ struct GameData{
     Queue clients {};
     //Client currentClients[Constants::ClientsBeingServed] {}; // oq eu pensei
     
-    CurrentClients currentClients {}; // oq tu fez
+    Client currentClients[Constants::ClientsBeingServed] {}; // oq tu fez
     HashMap cache {};
 
     // inventarios

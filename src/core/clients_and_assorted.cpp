@@ -1,7 +1,7 @@
 #include "clients_and_assorted.hpp"
 
-void moveNextClientToCurrent(Queue& q, CurrentClients& curr, int index){
-    curr.overwrite(q.dequeue(), index);
+void moveNextClientToCurrent(Queue& q, Client curr[], int index){
+    curr[index]=q.dequeue();
 }
 
 void generateClientOrder(Client& c, Orders& avl, int code){
@@ -38,8 +38,12 @@ void addRandomClientToQueue(Queue& q, std::mt19937& rng, std::uniform_int_distri
     q.enqueue(c);
 }
 
-void removeClientFromCurrentClients(Queue& q, CurrentClients& curr, int clientIndex){
+void removeClientFromCurrentClients(Queue& q, Client curr[], int clientIndex){
     if(!q.isEmpty()){
         moveNextClientToCurrent(q, curr, clientIndex);
     }
+    else{
+        curr[clientIndex].valid=false;
+    }
+    
 }
