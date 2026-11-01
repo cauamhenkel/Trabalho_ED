@@ -101,7 +101,7 @@ bool HashMap::remove(int key){
 }
 
 size_t hash(int key, size_t size){
-    double product = key * Constants::A;
+    double product = key * Constants::Knuth;
     double frac=product-std::floor(product);
     return static_cast<size_t>(size*frac);
 }

@@ -8,7 +8,7 @@
 #include "hash.hpp"
 
 
-void moveNextClientToCurrent(Queue& q, CurrentClients& curr);
+void moveNextClientToCurrent(Queue& q, CurrentClients& curr, int index);
 
 void generateClientOrder(Client& c, Orders& avl, int code);
 

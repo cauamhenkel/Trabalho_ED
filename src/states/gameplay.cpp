@@ -17,7 +17,7 @@ void initializeGameplayStructs(GameData& gameData){
     std::uniform_int_distribution<int> patience(Constants::ValMinPatiance, Constants::ValMaxPatiance);
     generateQueueOfClients(gameData.clients, rng, patience, Constants::NumOfClients, gameData.orders, gameData.cache);
     for(int i=0; i < Constants::ClientsBeingServed; i++){
-        moveNextClientToCurrent(gameData.clients, gameData.currentClients);
+        moveNextClientToCurrent(gameData.clients, gameData.currentClients, i);
         std::cout<<"Client "<<i<<": "<<"\n";
         std::cout<<"\tPatience: "<<gameData.currentClients.get(i)->patience<<'\n';
         std::cout<<"\tValid: "<<gameData.currentClients.get(i)->valid<<'\n';

@@ -6,6 +6,17 @@ void CurrentClients::init(int cap){
     size = 0;
 }
 
+void CurrentClients::overwrite(const Client& entry, int index){
+    if(index>=capacity || index<0 || index>size){
+        return;
+    }
+    if(index==size){
+        ++size;
+    }
+
+    data[index]=entry;
+}
+
 void CurrentClients::insertEnd(const Client& entry){
     if (capacity == size){
         return;

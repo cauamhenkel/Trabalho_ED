@@ -35,7 +35,7 @@ namespace Constants{
     inline constexpr int ValMinOrders {20};
     inline constexpr int ValMaxOrders {30};
 
-    inline constexpr double A {0.6180339887498949};
+    inline constexpr double Knuth {0.6180339887498949};
 }
 
 namespace Ingredients{

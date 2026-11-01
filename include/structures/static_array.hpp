@@ -11,6 +11,7 @@ struct CurrentClients{
     void init(int cap);
 
     void insertEnd(const Client& entry);
+    void overwrite(const Client& entry, int index);
     void remove(int index);
 
     Client* get(int index);
