@@ -296,7 +296,7 @@ bool isUnlimited(int counterTop){
         CounterTops::Lettuce,
         CounterTops::Pickles
     };
-    for (int i {0} ; i < CounterTops::Count ; ++i){
+    for (int i {0} ; i < std::size(unlimiteds) ; ++i){
         if (counterTop == unlimiteds[i]){
             return true;
         }
