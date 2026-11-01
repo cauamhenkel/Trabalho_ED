@@ -48,12 +48,13 @@ struct Assets{
 
 // struct que contem todos os dados. Precisa ter todos os .hpp como include para funcionar
 struct Game{
-    GameData gameData {};    // Informações da gameplay
-    GameState gameState {};  // Parte atual do jogo sendo processada
-    GameButtons buttons {};  // Botoões do jogo
-    History history {};      // Histórico das partidas
-    Assets assets {};        // Assets do jogo
-    bool exitGame {false};   // Variável para sair do jogo
+    GameData gameData {};     // Informações da gameplay
+    GameState gameState {};   // Parte atual do jogo sendo processada
+    GameButtons buttons {};   // Botoões do jogo
+    History history {};       // Histórico das partidas
+    History sortedHistory {}; // Vetor temporário para dar sort e mostrar na tela
+    Assets assets {};         // Assets do jogo
+    bool exitGame {false};    // Variável para sair do jogo
 };
 
 #endif

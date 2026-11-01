@@ -118,6 +118,10 @@ void History::increaseSize(){
 }
 
 void History::resize(int newSize){
+    if (newSize == size){
+        return;
+    }
+    
     if (newSize <= 0){
         delete[] data;
         data = nullptr;
