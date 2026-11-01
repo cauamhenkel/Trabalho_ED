@@ -2,19 +2,20 @@
 
 /* Funções lógicas */
 void initializeGameplayButtons(GameplayButtons& buttons, GameplayAssets& assets){
-    initializePlates(buttons.plates, assets);
+    initializeBottles(buttons.bottles, assets);
     initializeCounterTops(buttons.counterTops, assets);
+    initializePlates(buttons.plates, assets); 
 }
 
 void initializeGameplayStructs(GameData& gameData){
-    gameData.currentClients.init(3);
+    gameData.currentClients.init(Constants::numOfClients);
     gameData.cache.init(23, hash);
 
     std::random_device rd;
     std::mt19937 rng=seedAvlGenerator(rd());
     std::uniform_int_distribution<int> patience(6,16);
     generateQueueOfClients(gameData.clients, rng, patience, 20, gameData.orders, gameData.cache);
-    for(int i=0; i<3; i++){
+    for(int i=0; i < Constants::numOfClients; i++){
         moveNextClientToCurrent(gameData.clients, gameData.currentClients);
         std::cout<<"Client "<<i<<": "<<"\n";
         std::cout<<"\tPatience: "<<gameData.currentClients.get(i)->patience<<'\n';
@@ -24,6 +25,15 @@ void initializeGameplayStructs(GameData& gameData){
         std::cout<<"\t\tString: "<<gameData.currentClients.get(i)->order.order<<'\n';
     }
 
+    for (int i {0} ; i < Bottles::Count ; ++i){
+        gameData.bottleOnPlace[i] = true;
+    }
+
+    // inicializando aqui por enquanto, remover depois
+    gameData.counterTops[CounterTops::SwissCheese] = 3;
+    gameData.counterTops[CounterTops::CheddarCheese] = 5;
+    gameData.counterTops[CounterTops::Onion] = 7;
+    gameData.counterTops[CounterTops::Tomato] = 2;
 }
 
 void processGameplay(Game& game){
@@ -58,6 +68,20 @@ void initializeGameplayAssets(GameplayAssets& assets){
     assets.background = LoadTexture((path + "Background.png").c_str());
     assets.plate = LoadTexture((path + "Plate.png").c_str());
 
+    std::string cTopPath {"../assets/gameplay_assets/sprites/counter_tops/"};
+
+    assets.counterTops[CounterTopsTex::Empty] = LoadTexture((cTopPath + "empty.png").c_str());
+    assets.counterTops[CounterTopsTex::Lettuce] = LoadTexture((cTopPath + "lettuce.png").c_str());
+    assets.counterTops[CounterTopsTex::Pickles] = LoadTexture((cTopPath + "pickles.png").c_str());
+    assets.counterTops[CounterTopsTex::HalfSwissCheese] = LoadTexture((cTopPath + "half_swiss_cheese.png").c_str());
+    assets.counterTops[CounterTopsTex::FullSwissCheese] = LoadTexture((cTopPath + "full_swiss_cheese.png").c_str());
+    assets.counterTops[CounterTopsTex::HalfCheddarCheese] = LoadTexture((cTopPath + "half_cheddar_cheese.png").c_str());
+    assets.counterTops[CounterTopsTex::FullCheddarCheese] = LoadTexture((cTopPath + "full_cheddar_cheese.png").c_str());
+    assets.counterTops[CounterTopsTex::HalfOnion] = LoadTexture((cTopPath + "half_onion.png").c_str());
+    assets.counterTops[CounterTopsTex::FullOnion] = LoadTexture((cTopPath + "full_onion.png").c_str());
+    assets.counterTops[CounterTopsTex::HalfTomato] = LoadTexture((cTopPath + "half_tomato.png").c_str());
+    assets.counterTops[CounterTopsTex::FullTomato] = LoadTexture((cTopPath + "full_tomato.png").c_str());
+
     std::string ingPath {"../assets/gameplay_assets/sprites/ingredients/"};
 
     assets.ingredients[IngredientsTex::TopBread] = LoadTexture((ingPath + "Top_bread.png").c_str());
@@ -83,20 +107,6 @@ void initializeGameplayAssets(GameplayAssets& assets){
     assets.ingredients[IngredientsTex::Egg] = LoadTexture((ingPath + "Egg.png").c_str());
     assets.ingredients[IngredientsTex::RawEgg] = LoadTexture((ingPath + "Raw_egg.png").c_str());
     assets.ingredients[IngredientsTex::FriedEgg] = LoadTexture((ingPath + "Fried_egg.png").c_str());
-
-    std::string cTopPath {"../assets/gameplay_assets/sprites/counter_tops/"};
-
-    assets.counterTops[CounterTopsTex::Empty] = LoadTexture((cTopPath + "empty.png").c_str());
-    assets.counterTops[CounterTopsTex::Lettuce] = LoadTexture((cTopPath + "lettuce.png").c_str());
-    assets.counterTops[CounterTopsTex::Pickles] = LoadTexture((cTopPath + "pickles.png").c_str());
-    assets.counterTops[CounterTopsTex::HalfSwissCheese] = LoadTexture((cTopPath + "half_swiss_cheese.png").c_str());
-    assets.counterTops[CounterTopsTex::FullSwissCheese] = LoadTexture((cTopPath + "full_swiss_cheese.png").c_str());
-    assets.counterTops[CounterTopsTex::HalfCheddarCheese] = LoadTexture((cTopPath + "half_cheddar_cheese.png").c_str());
-    assets.counterTops[CounterTopsTex::FullCheddarCheese] = LoadTexture((cTopPath + "full_cheddar_cheese.png").c_str());
-    assets.counterTops[CounterTopsTex::HalfOnion] = LoadTexture((cTopPath + "half_onion.png").c_str());
-    assets.counterTops[CounterTopsTex::FullOnion] = LoadTexture((cTopPath + "full_onion.png").c_str());
-    assets.counterTops[CounterTopsTex::HalfTomato] = LoadTexture((cTopPath + "half_tomato.png").c_str());
-    assets.counterTops[CounterTopsTex::FullTomato] = LoadTexture((cTopPath + "full_tomato.png").c_str());
 }
 
 void drawGameplay(const Game& game){

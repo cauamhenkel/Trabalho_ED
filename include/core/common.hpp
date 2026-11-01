@@ -21,9 +21,13 @@ namespace Constants{
     inline constexpr int ScreenHeight {675};
     inline constexpr float xUnit {ScreenWidth / 100.0f};
     inline constexpr float yUnit {ScreenHeight / 100.0f};
-    inline constexpr int burgerMaxSize {8};
-    inline constexpr int valMin {20};
-    inline constexpr int valMax {30};
+
+    inline constexpr int burgerMaxSize {8}; // numero de elementos no hamburger
+    
+    inline constexpr int numOfClients {8};
+    inline constexpr int valMinOrders {20};
+    inline constexpr int valMaxOrders {30};
+
     inline constexpr double A {0.6180339887498949};
 }
 

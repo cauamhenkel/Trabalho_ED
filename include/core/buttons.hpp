@@ -21,10 +21,13 @@ namespace Plates{
     };
 }
 
-struct GameplayButtons{
-    Button plates[Plates::Count] {};
-    Button counterTops[CounterTops::Count] {};
-};
+namespace Bottles{
+    enum Id{
+        Ketchup,
+        Mustard,
+        Count
+    };
+}
 
 namespace MMButtons{
     enum Id{
@@ -61,6 +64,12 @@ namespace PMButtons{
         CountTex
     };
 }
+
+struct GameplayButtons{
+    Button bottles[Bottles::Count] {};
+    Button counterTops[CounterTops::Count] {};
+    Button plates[Plates::Count] {};
+};
 
 /* Funções auxiliares */
 void updateButtons(Button* buttons, int count);

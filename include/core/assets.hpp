@@ -58,7 +58,7 @@ struct ButtonTextures{
 };
 
 struct IngResize{
-    float widthScale {1.0f};   // fração da largura do prato (picles, por exemplo, < 1)
+    float widthScale {0.8f};   // fração da largura do prato (picles, por exemplo, < 1)
     float step {0.2f};         // fração da altura desenhada que a próxima camada sobe
 };
 
@@ -91,6 +91,7 @@ struct PausedMenuAssets{
 float widthFromHeight(Texture2D tex, float height);
 float heightFromWidth(Texture2D tex, float width);
 
+IngredientsTex::Tex getIngredientTexId(Ingredient ing);
 Texture2D getIngredientTex(const Texture2D textures[], Ingredient ing);
 Texture2D getCounterTopTex(const Texture2D textures[], int numElements, int id);
 

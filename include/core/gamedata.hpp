@@ -22,8 +22,9 @@ struct GameData{
     HashMap cache {};
 
     // inventarios
+    bool bottleOnPlace[Bottles::Count] {};
     Hamburger burgers[Plates::Count] {};
-    int counterTops[CounterTops::Count] {0, 0, 3, 4, 6, 6};
+    int counterTops[CounterTops::Count] {};
     Ingredient ingredientOnHand {};
 
     bool passTurn {false};

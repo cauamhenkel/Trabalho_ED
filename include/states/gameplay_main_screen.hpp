@@ -4,17 +4,21 @@
 #include "gamedata.hpp"
 
 /* Funções lógicas */
+void initializeBottles(Button buttons[], GameplayAssets& assets);
+void initializeCounterTops(Button buttons[], GameplayAssets& assets);
+void initializePlates(Button buttons[], GameplayAssets& assets);
+
 void processMainScreen(Game& game);
 void updateMainScreenButtons(GameplayButtons& buttons);
+
+void processBottles(Game& game);
 void processCounterTops(Game& game);
 void processPlates(Game& game);
 
 /* Funções gráficas */
-void initializePlates(Button buttons[], GameplayAssets& assets);
-void initializeCounterTops(Button buttons[], GameplayAssets& assets);
-
 void drawMainScreen(const Game& game);
 void drawBackground(const Game& game);
+void drawBottles(const Game& game);
 void drawBurgers(const Game& game);
 void drawCounterTops(const Game& game);
 

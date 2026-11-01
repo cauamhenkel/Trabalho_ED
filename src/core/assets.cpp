@@ -9,90 +9,102 @@ float heightFromWidth(Texture2D tex, float width){
     return width * (float)tex.height / (float)tex.width;
 }
 
-Texture2D getIngredientTex(const Texture2D textures[], Ingredient ing){
+IngredientsTex::Tex getIngredientTexId(Ingredient ing){
     switch (ing.ingredient){
     case Ingredients::TopBread:
-        return textures[IngredientsTex::TopBread];
+        return IngredientsTex::TopBread;
     
     case Ingredients::BottomBread:
-        return textures[IngredientsTex::BottomBread];
+        return IngredientsTex::BottomBread;
 
     case Ingredients::Ketchup:
         switch (ing.state){
         case IngredientState::Bottle:
-            return textures[IngredientsTex::KetchupBottle];
+            return IngredientsTex::KetchupBottle;
         case IngredientState::Prepared:
-            return textures[IngredientsTex::Ketchup];
+            return IngredientsTex::Ketchup;
         }
+        break;
 
     case Ingredients::Mustard:
         switch (ing.state){
         case IngredientState::Bottle:
-            return textures[IngredientsTex::MustardBottle];
+            return IngredientsTex::MustardBottle;
         case IngredientState::Prepared:
-            return textures[IngredientsTex::Mustard];
+            return IngredientsTex::Mustard;
         }
+        break;
 
     case Ingredients::Lettuce:
-        return textures[IngredientsTex::Lettuce];
+        return IngredientsTex::Lettuce;
 
     case Ingredients::Pickles:
-        return textures[IngredientsTex::Pickles];
+        return IngredientsTex::Pickles;
     
 
     case Ingredients::SwissCheese:
         switch(ing.state){
         case IngredientState::NeedPreparation:
-            return textures[IngredientsTex::SwissBlock];
+            return IngredientsTex::SwissBlock;
         case IngredientState::Prepared:
-            return textures[IngredientsTex::SwissCheese];
+            return IngredientsTex::SwissCheese;
         }
+        break;
     
     case Ingredients::CheddarCheese:
         switch(ing.state){
         case IngredientState::NeedPreparation:
-            return textures[IngredientsTex::CheddarBlock];
+            return IngredientsTex::CheddarBlock;
         case IngredientState::Prepared:
-            return textures[IngredientsTex::CheddarCheese];
+            return IngredientsTex::CheddarCheese;
         }
+        break;
     
     case Ingredients::Onion:
-        return textures[IngredientsTex::OnionSlice];
+        return IngredientsTex::OnionSlice;
 
     case Ingredients::Tomato:
         switch (ing.state){
         case IngredientState::NeedPreparation:
-            return textures[IngredientsTex::Tomato];
+            return IngredientsTex::Tomato;
         case IngredientState::Prepared:
-            return textures[IngredientsTex::TomatoSlice];
+            return IngredientsTex::TomatoSlice;
         }
+        break;
 
     case Ingredients::BurgerMeat:
         switch (ing.state){
         case IngredientState::NeedPreparation:
-            return textures[IngredientsTex::RawMeat];
+            return IngredientsTex::RawMeat;
         case IngredientState::HalfPrepared:
-            return textures[IngredientsTex::HalfCookedMeat];
+            return IngredientsTex::HalfCookedMeat;
         case IngredientState::HalfPreparedFlipped:
-            return textures[IngredientsTex::HalfCookedFlippedMeat];
+            return IngredientsTex::HalfCookedFlippedMeat;
         case IngredientState::Prepared:
-            return textures[IngredientsTex::CookedMeat]; 
+            return IngredientsTex::CookedMeat; 
         }
+        break;
 
     case Ingredients::FriedEgg:
         switch (ing.state){
         case IngredientState::NeedPreparation:
-            return textures[IngredientsTex::Egg];
+            return IngredientsTex::Egg;
         case IngredientState::HalfPrepared:
-            return textures[IngredientsTex::RawEgg];
+            return IngredientsTex::RawEgg;
         case IngredientState::Prepared:
-            return textures[IngredientsTex::FriedEgg];
+            return IngredientsTex::FriedEgg;
         }
+        break;
 
     default:
         // Caso de merda por enquanto devolve um pão
-        return textures[IngredientsTex::TopBread];
+        return IngredientsTex::TopBread;
     }
+    return IngredientsTex::TopBread;
+}
+
+Texture2D getIngredientTex(const Texture2D textures[], Ingredient ing){
+    return textures[getIngredientTexId(ing)];
 }
 
 Texture2D getCounterTopTex(const Texture2D textures[], int numElements, int id){
