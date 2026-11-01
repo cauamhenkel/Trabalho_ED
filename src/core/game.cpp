@@ -49,6 +49,11 @@ void initializeButtons(GameButtons& buttons, Assets& assets){
 
 void readOrders(Orders& orders, char* filename){
     std::ifstream ordersFile(filename);
+    if (!ordersFile.is_open()){
+        std::cerr << "Erro: nao foi possivel abrir " << filename << '\n';
+        return;
+    }
+
     Order data {};
     std::string ord;
     int cod;
@@ -62,6 +67,11 @@ void readOrders(Orders& orders, char* filename){
 
 void readHistory(History& history, char* filename){
     std::ifstream historyFile(filename);
+    if (!historyFile.is_open()){
+        std::cerr << "Erro: nao foi possivel abrir " << filename << '\n';
+        return;
+    }
+
     HistoryEntry data {};
     std::string name;
     int points;

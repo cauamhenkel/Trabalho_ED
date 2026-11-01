@@ -123,7 +123,7 @@ void drawMainScreen(const Game& game){
     if (mousePos.x < Constants::xUnit * 5 && mousePos.y < Constants::ScreenHeight /2.0f){
         drawArrow(game.assets.gameplayAssets.arrow, false);
     }
-    if (mousePos.x > Constants::xUnit * 95 & mousePos.y < Constants::ScreenHeight /2.0f){
+    if (mousePos.x > Constants::xUnit * 95 && mousePos.y < Constants::ScreenHeight /2.0f){
         drawArrow(game.assets.gameplayAssets.arrow, true);
     }
 }
@@ -139,8 +139,6 @@ void drawBurgers(const Game& game){
     const Texture2D plateTex {game.assets.gameplayAssets.plate};
     const Texture2D* ingTexs {game.assets.gameplayAssets.ingredients};
     const Hamburger* burgers {game.gameData.burgers};
-
-    float plateHeight {};
     
     for (int i {0} ; i < Plates::Count ; ++i){
         Rectangle bounds {game.buttons.gameplayButtons.plates[i].bounds};
@@ -154,7 +152,7 @@ void drawBurgers(const Game& game){
         drawTexture(plateTex, plateDest, false);
 
         // desenha o hamburger
-        drawBurger(burgers[i], ingTexs, width, initPosY, center);
+        drawBurger(burgers[i], ingTexs, game.assets.gameplayAssets.ingResizes, width, initPosY, center);
     }
 }
 
@@ -173,17 +171,21 @@ bool isUnlimited(int counterTop){
     return counterTop == CounterTops::Lettuce || counterTop == CounterTops::Pickles;
 }
 
-void drawBurger(const Hamburger& burger, const Texture2D textures[], float width, float initPosY, float center){
+void drawBurger(const Hamburger& burger, const Texture2D textures[], const IngResize resizes[], float width, float initPosY, float center){
     const NodeDList* curIng {burger.bottom};
     float accHeight {0};
     for (int i {0} ; i < burger.size ; ++i){
         const Ingredient& ing {curIng->data};
         Texture2D tex {getIngredientTex(textures, ing)};
-        float texHeight {heightFromWidth(tex, width)};
-        // pega a altura acumulada, 0 é o prato
-        accHeight += Constants::yUnit;
+        /////////////////////////////////////////////////////////////////////////// arrumar esse bagulho
+        IngResize resize {resizes[i]};
 
-        Rectangle dest {center, (initPosY - texHeight / 2.0f) - accHeight, width, texHeight};
+        float newWidth {width * resize.widthScale};
+        float texHeight {heightFromWidth(tex, newWidth)};
+        // pega a altura acumulada, 0 é o prato
+        accHeight += texHeight * resize.step;
+
+        Rectangle dest {center, (initPosY - texHeight / 2.0f) - accHeight, newWidth, texHeight};
         drawTexture(tex, dest, true);
 
         // vai de tras pra frente

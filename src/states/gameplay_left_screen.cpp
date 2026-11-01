@@ -13,7 +13,7 @@ void processLeftScreen(Game& game){
 void drawLeftScreen(const Game& game){
     // desenha a seta para mudar de tela
     Vector2 mousePos {GetMousePosition()};
-    if (mousePos.x > Constants::xUnit * 95 & mousePos.y < Constants::ScreenHeight /2.0f){
+    if (mousePos.x > Constants::xUnit * 95 && mousePos.y < Constants::ScreenHeight /2.0f){
         drawArrow(game.assets.gameplayAssets.arrow, true);
     }
 }

@@ -22,6 +22,6 @@ void drawCounterTops(const Game& game);
 bool isUnlimited(int counterTop);
 
 /* Funções auxiliares gráficas */
-void drawBurger(const Hamburger& burger, const Texture2D textures[], float width, float initPosY, float center);
+void drawBurger(const Hamburger& burger, const Texture2D textures[], const IngResize resizes[], float width, float initPosY, float center);
 
 #endif

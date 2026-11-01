@@ -57,6 +57,11 @@ struct ButtonTextures{
     Texture2D hovered {};
 };
 
+struct IngResize{
+    float widthScale {1.0f};   // fração da largura do prato (picles, por exemplo, < 1)
+    float step {0.2f};         // fração da altura desenhada que a próxima camada sobe
+};
+
 struct GeneralAssets{
     Texture2D cursor {};
 };
@@ -66,8 +71,9 @@ struct GameplayAssets{
     Texture2D background {};
     Texture2D plate {};
 
-    Texture2D ingredients [IngredientsTex::Count] {};
-    Texture2D counterTops [CounterTopsTex::Count] {};
+    Texture2D ingredients[IngredientsTex::Count] {};
+    IngResize ingResizes[IngredientsTex::Count] {};
+    Texture2D counterTops[CounterTopsTex::Count] {};
 };
 
 struct MainMenuAssets{
