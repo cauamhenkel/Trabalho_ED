@@ -25,7 +25,10 @@ namespace Constants{
     inline constexpr int BurgerMaxSize {8}; // numero de elementos no hamburger
     
     inline constexpr int ClientsBeingServed {3};
-    inline constexpr int NumOfClients {8};
+    inline constexpr int NumOfClients {20};
+
+    inline constexpr int ValMinPatiance {6};
+    inline constexpr int ValMaxPatiance {16};
     inline constexpr int ValMinOrders {20};
     inline constexpr int ValMaxOrders {30};
 
