@@ -26,15 +26,20 @@ void addRandomClientToQueue(Queue& q, std::mt19937& rng, std::uniform_int_distri
     c.valid=true;
     c.patience=patienceRange(rng);
     c.order.code=-1;
+    int random=treeRange(rng);
+    bool hit {};
     while(c.order.code==-1){
-        int random=treeRange(rng);
-        if(map.get(random, c.order.order)){
+        hit=map.get(random, c.order.order);
+        if(hit){
             c.order.code=random;
         }else{
-            generateClientOrder(c, avl, treeRange(rng));
+            generateClientOrder(c, avl, random);
         }
+        random=treeRange(rng);
     }
-    map.insert(c.order.code, c.order.order);
+    if(!hit){
+        map.insert(c.order.code, c.order.order);
+    }
     q.enqueue(c);
 }
 
