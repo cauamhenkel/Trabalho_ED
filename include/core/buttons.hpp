@@ -12,23 +12,6 @@ struct Button{
 };
 
 /* Structs para botões */
-namespace Plates{
-    enum Id{
-        Center,
-        Left,
-        Right,
-        Count
-    };
-}
-
-namespace Bottles{
-    enum Id{
-        Ketchup,
-        Mustard,
-        Count
-    };
-}
-
 namespace MMButtons{
     enum Id{
         NewGame,

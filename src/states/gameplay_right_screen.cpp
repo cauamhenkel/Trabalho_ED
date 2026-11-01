@@ -4,7 +4,7 @@
 void processRightScreen(Game& game){
     // testa para mudar de tela
     Vector2 mousePos {GetMousePosition()};
-    if (mousePos.x < Constants::xUnit * 5 && mousePos.y < Constants::ScreenHeight /2.0f && IsMouseButtonPressed(MOUSE_BUTTON_LEFT)){
+    if (mousePos.x < Constants::XUnit * 5 && mousePos.y < Constants::ScreenHeight /2.0f && IsMouseButtonPressed(MOUSE_BUTTON_LEFT)){
         game.gameData.currentScreen = GameplayState::MainScreen;
     }
 }
@@ -13,7 +13,7 @@ void processRightScreen(Game& game){
 void drawRightScreen(const Game& game){
     // desenha a seta para mudar de tela
     Vector2 mousePos {GetMousePosition()};
-    if (mousePos.x < Constants::xUnit * 5 && mousePos.y < Constants::ScreenHeight /2.0f){
+    if (mousePos.x < Constants::XUnit * 5 && mousePos.y < Constants::ScreenHeight /2.0f){
         drawArrow(game.assets.gameplayAssets.arrow, false);
     }
 }

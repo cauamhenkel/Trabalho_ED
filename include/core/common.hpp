@@ -19,14 +19,15 @@ namespace Constants{
     inline constexpr int Fps {60};
     inline constexpr int ScreenWidth {1200};
     inline constexpr int ScreenHeight {675};
-    inline constexpr float xUnit {ScreenWidth / 100.0f};
-    inline constexpr float yUnit {ScreenHeight / 100.0f};
+    inline constexpr float XUnit {ScreenWidth / 100.0f};
+    inline constexpr float YUnit {ScreenHeight / 100.0f};
 
-    inline constexpr int burgerMaxSize {8}; // numero de elementos no hamburger
+    inline constexpr int BurgerMaxSize {8}; // numero de elementos no hamburger
     
-    inline constexpr int numOfClients {8};
-    inline constexpr int valMinOrders {20};
-    inline constexpr int valMaxOrders {30};
+    inline constexpr int ClientsBeingServed {3};
+    inline constexpr int NumOfClients {8};
+    inline constexpr int ValMinOrders {20};
+    inline constexpr int ValMaxOrders {30};
 
     inline constexpr double A {0.6180339887498949};
 }
@@ -73,6 +74,14 @@ enum class IngredientState{
     Rotten     // pra quando o perecivel estraga 
 };
 
+namespace Bottles{
+    enum Id{
+        Ketchup,
+        Mustard,
+        Count
+    };
+}
+
 namespace CounterTops{
     enum Id{
         Lettuce,
@@ -81,6 +90,24 @@ namespace CounterTops{
         CheddarCheese,
         Onion,
         Tomato,
+        Count
+    };
+}
+
+namespace Perishables{
+    enum Id{
+        Meat,
+        FriedEgg,
+        Bacon,
+        Count
+    };
+}
+
+namespace Plates{
+    enum Id{
+        Center,
+        Left,
+        Right,
         Count
     };
 }

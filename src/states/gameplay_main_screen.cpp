@@ -7,9 +7,9 @@ void initializeBottles(Button buttons[], GameplayAssets& assets){
         assets.ingredients[IngredientsTex::MustardBottle]
     };
 
-    float initPosY {Constants::yUnit * 52};
-    float posX {Constants::xUnit * 2};
-    float width {Constants::xUnit * 3};
+    float initPosY {Constants::YUnit * 52};
+    float posX {Constants::XUnit * 2};
+    float width {Constants::XUnit * 3};
     float height {heightFromWidth(bottles[0], width)};
     float accHeight {0};
 
@@ -17,18 +17,18 @@ void initializeBottles(Button buttons[], GameplayAssets& assets){
         Rectangle bounds {posX, initPosY + accHeight, width, height};
         buttons[i].bounds = bounds;
 
-        accHeight += height + Constants::yUnit;
+        accHeight += height + Constants::YUnit;
     }
 }
 
 void initializeCounterTops(Button buttons[], GameplayAssets& assets){
-    float width {Constants::xUnit * 8};
+    float width {Constants::XUnit * 8};
     // a altura é reduzida por causa da parte de baixo que tem perspectiva
     float height {heightFromWidth(assets.counterTops[0], width) * 0.75f};
 
-    float firstCTopPosX {Constants::xUnit * 6};
+    float firstCTopPosX {Constants::XUnit * 6};
     float secondCTopPosX {firstCTopPosX + width};
-    float posY {Constants::yUnit * 55};
+    float posY {Constants::YUnit * 55};
     float layer {0};
 
     for (int i {0} ; i < CounterTops::Count ; ++i){
@@ -40,10 +40,10 @@ void initializeCounterTops(Button buttons[], GameplayAssets& assets){
 
 void initializePlates(Button buttons[], GameplayAssets& assets){
     // hitbox em que da pra clicar para botar o ingrediente no hamburguer
-    float platesWidth {Constants::xUnit * 8};
-    float platesHeight {Constants::yUnit * 25};
-    float platesPosY {Constants::yUnit * 50};
-    float platesDist {Constants::xUnit * 12};
+    float platesWidth {Constants::XUnit * 8};
+    float platesHeight {Constants::YUnit * 25};
+    float platesPosY {Constants::YUnit * 50};
+    float platesDist {Constants::XUnit * 12};
 
     float centerPosX {Constants::ScreenWidth / 2.0f - platesWidth / 2.0f};
     buttons[Plates::Center].bounds = {centerPosX, platesPosY, platesWidth, platesHeight};
@@ -60,10 +60,10 @@ void processMainScreen(Game& game){
     updateMainScreenButtons(game.buttons.gameplayButtons);
     // testa para mudar de tela
     Vector2 mousePos {GetMousePosition()};
-    if (mousePos.x < Constants::xUnit * 5 && mousePos.y < Constants::ScreenHeight /2.0f && IsMouseButtonPressed(MOUSE_BUTTON_LEFT)){
+    if (mousePos.x < Constants::XUnit * 5 && mousePos.y < Constants::ScreenHeight /2.0f && IsMouseButtonPressed(MOUSE_BUTTON_LEFT)){
         game.gameData.currentScreen = GameplayState::LeftScreen;
     }
-    if (mousePos.x > Constants::xUnit * 95 && mousePos.y < Constants::ScreenHeight /2.0f && IsMouseButtonPressed(MOUSE_BUTTON_LEFT)){
+    if (mousePos.x > Constants::XUnit * 95 && mousePos.y < Constants::ScreenHeight /2.0f && IsMouseButtonPressed(MOUSE_BUTTON_LEFT)){
         game.gameData.currentScreen = GameplayState::RightScreen;
     }
     
@@ -160,7 +160,7 @@ void processPlates(Game& game){
                     }
                 }
             }
-            else if (burgers[i].size < Constants::burgerMaxSize){
+            else if (burgers[i].size < Constants::BurgerMaxSize){
                 if (hand.state != IngredientState::Bottle){
                     burgers[i].addIngredient(hand);
                     hand.ingredient = Ingredients::None;
@@ -183,10 +183,10 @@ void drawMainScreen(const Game& game){
 
     // desenha as setas para mudar de tela
     Vector2 mousePos {GetMousePosition()};
-    if (mousePos.x < Constants::xUnit * 5 && mousePos.y < Constants::ScreenHeight /2.0f){
+    if (mousePos.x < Constants::XUnit * 5 && mousePos.y < Constants::ScreenHeight /2.0f){
         drawArrow(game.assets.gameplayAssets.arrow, false);
     }
-    if (mousePos.x > Constants::xUnit * 95 && mousePos.y < Constants::ScreenHeight /2.0f){
+    if (mousePos.x > Constants::XUnit * 95 && mousePos.y < Constants::ScreenHeight /2.0f){
         drawArrow(game.assets.gameplayAssets.arrow, true);
     }
 }
@@ -245,9 +245,19 @@ void drawCounterTops(const Game& game){
 
 /* Funções auxiliares lógicas */
 bool isUnlimited(int counterTop){
-    return counterTop == CounterTops::Lettuce || counterTop == CounterTops::Pickles;
+    CounterTops::Id unlimiteds [] {
+        CounterTops::Lettuce,
+        CounterTops::Pickles
+    };
+    for (int i {0} ; i < CounterTops::Count ; ++i){
+        if (counterTop == unlimiteds[i]){
+            return true;
+        }
+    }
+    return false;
 }
 
+/* Funções auxiliares gráficas */
 void drawBurger(const Hamburger& burger, const Texture2D textures[], const IngResize resizes[], float width, float initPosY, float center){
     const NodeDList* curIng {burger.bottom};
     float accHeight {0};

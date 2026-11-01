@@ -176,16 +176,16 @@ void drawIngredient(const Texture2D textures[], Ingredient ing, Vector2 pos, flo
 }
 
 void drawArrow(const Texture2D tex, bool reverse){
-    float arrowHeight {heightFromWidth(tex, (float)Constants::xUnit * 5)};
+    float arrowHeight {heightFromWidth(tex, (float)Constants::XUnit * 5)};
     float posY {Constants::ScreenHeight / 2.0f - arrowHeight / 2.0f};
-    float xMargin {(float)Constants::xUnit};
+    float xMargin {(float)Constants::XUnit};
 
     if (reverse){
-        Rectangle dest {(float)Constants::ScreenWidth - (float)Constants::xUnit * 5 - xMargin, posY, (float)Constants::xUnit * 5, arrowHeight};
+        Rectangle dest {(float)Constants::ScreenWidth - (float)Constants::XUnit * 5 - xMargin, posY, (float)Constants::XUnit * 5, arrowHeight};
         DrawTexturePro(tex, {0.0f, 0.0f, -(float)tex.width, (float)tex.height}, dest, {0.0f, 0.0f}, 0.0f, WHITE);
     }
     else{
-        Rectangle dest {xMargin, posY, (float)Constants::xUnit * 5, arrowHeight};
+        Rectangle dest {xMargin, posY, (float)Constants::XUnit * 5, arrowHeight};
         DrawTexturePro(tex, {0.0f, 0.0f, (float)tex.width, (float)tex.height}, dest, {0.0f, 0.0f}, 0.0f, WHITE);
     }
 }

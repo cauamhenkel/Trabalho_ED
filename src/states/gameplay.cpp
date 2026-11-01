@@ -8,14 +8,14 @@ void initializeGameplayButtons(GameplayButtons& buttons, GameplayAssets& assets)
 }
 
 void initializeGameplayStructs(GameData& gameData){
-    gameData.currentClients.init(Constants::numOfClients);
+    gameData.currentClients.init(Constants::NumOfClients);
     gameData.cache.init(23, hash);
 
     std::random_device rd;
     std::mt19937 rng=seedAvlGenerator(rd());
     std::uniform_int_distribution<int> patience(6,16);
     generateQueueOfClients(gameData.clients, rng, patience, 20, gameData.orders, gameData.cache);
-    for(int i=0; i < Constants::numOfClients; i++){
+    for(int i=0; i < Constants::NumOfClients; i++){
         moveNextClientToCurrent(gameData.clients, gameData.currentClients);
         std::cout<<"Client "<<i<<": "<<"\n";
         std::cout<<"\tPatience: "<<gameData.currentClients.get(i)->patience<<'\n';
@@ -34,6 +34,8 @@ void initializeGameplayStructs(GameData& gameData){
     gameData.counterTops[CounterTops::CheddarCheese] = 5;
     gameData.counterTops[CounterTops::Onion] = 7;
     gameData.counterTops[CounterTops::Tomato] = 2;
+
+    gameData.ingredientOnHand.ingredient = Ingredients::None;
 }
 
 void processGameplay(Game& game){
@@ -124,7 +126,7 @@ void drawGameplay(const Game& game){
     }
     // desenha o ingrediente na tela por ultimo
     if (game.gameData.ingredientOnHand.ingredient != Ingredients::None){
-        drawIngredient(game.assets.gameplayAssets.ingredients, game.gameData.ingredientOnHand, GetMousePosition(), (float)Constants::yUnit * 8);
+        drawIngredient(game.assets.gameplayAssets.ingredients, game.gameData.ingredientOnHand, GetMousePosition(), (float)Constants::YUnit * 8);
     }
 }
 

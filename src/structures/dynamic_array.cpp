@@ -2,7 +2,7 @@
 
 void History::insertEnd(const HistoryEntry& entry){
     if (capacity == size){
-        resize();
+        increaseSize();
     }
     // size aponta pro primeiro indice vazio
     data[size] = entry;
@@ -24,6 +24,7 @@ HistoryEntry* History::get(int index){
 
 void History::clear(){
     size = 0;
+    resize(0);
 }
 
 void merge(bool alphabetic, int start, int mid, int end, HistoryEntry* aux, HistoryEntry* arr){
@@ -95,16 +96,16 @@ void History::destroy(){
     capacity = 0;
 }
 
-void History::resize(){
+void History::increaseSize(){
     HistoryEntry* temp {};
     // arbitrário, só pra n dar merda no inicio
     if (capacity < 5){
-        temp = new HistoryEntry[static_cast<int>(capacity + 2)];
+        temp = new HistoryEntry[capacity + 2];
         capacity += 2;
     }
     else{
-        temp = new HistoryEntry[static_cast<int>(capacity*1.5)];
-        capacity = static_cast<int>(capacity*1.5);
+        temp = new HistoryEntry[(int)(capacity*1.5)];
+        capacity = (int)(capacity*1.5);
     }
 
     // copia os valores
@@ -114,4 +115,26 @@ void History::resize(){
 
     delete[] data;
     data = temp;
+}
+
+void History::resize(int newSize){
+    if (newSize <= 0){
+        delete[] data;
+        data = nullptr;
+        size = 0;
+        capacity = 0;
+        return;
+    }
+
+    HistoryEntry* temp {new HistoryEntry[newSize]};
+    int min {std::min(size, newSize)};
+    
+    for (int i {0} ; i < min ; ++i){
+        temp[i] = data[i];
+    }
+    delete[] data;
+    
+    data = temp;
+    size = newSize;
+    capacity = newSize;
 }

@@ -13,7 +13,7 @@ std::mt19937 seedAvlGenerator(unsigned int seed){
 }
 
 void generateQueueOfClients(Queue& q, std::mt19937& rng, std::uniform_int_distribution<int> patienceRange, int quantity, Orders& avl, HashMap& map){
-    std::uniform_int_distribution<int> treeRange(std::max(avl.minValue, Constants::valMinOrders), std::min(avl.maxValue, Constants::valMaxOrders));
+    std::uniform_int_distribution<int> treeRange(std::max(avl.minValue, Constants::ValMinOrders), std::min(avl.maxValue, Constants::ValMaxOrders));
     q.init();
 
     for(int i=0; i<quantity; i++){

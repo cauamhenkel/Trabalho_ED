@@ -18,7 +18,9 @@ struct GameData{
     GameplayState currentScreen {};
     Orders orders {};
     Queue clients {};
-    CurrentClients currentClients {};
+    //Client currentClients[Constants::ClientsBeingServed] {}; // oq eu pensei
+    
+    CurrentClients currentClients {}; // oq tu fez
     HashMap cache {};
 
     // inventarios
@@ -26,6 +28,7 @@ struct GameData{
     Hamburger burgers[Plates::Count] {};
     int counterTops[CounterTops::Count] {};
     Ingredient ingredientOnHand {};
+    MinHeap perishablePiles[Perishables::Count] {};
 
     bool passTurn {false};
 };

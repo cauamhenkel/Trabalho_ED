@@ -18,8 +18,8 @@ struct History{
     void destroy();
 
     // Aumenta a capacidade do vetor, função auxiliar
-    void resize();
-
+    void increaseSize();
+    void resize(int newSize);
 };
 
 #endif

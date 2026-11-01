@@ -37,7 +37,7 @@ void drawGame(const Game& game){
 void drawCursor(const GeneralAssets& assets){
     Vector2 pos {GetMousePosition()};
     const Texture2D& tex = assets.cursor;
-    const float height = (float)Constants::yUnit * 4;
+    const float height = (float)Constants::YUnit * 4;
     const float width = widthFromHeight(tex, height);
 
     Rectangle dest {pos.x, pos.y, width, height};
