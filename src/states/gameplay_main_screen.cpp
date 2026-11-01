@@ -38,6 +38,18 @@ void initializeCounterTops(Button buttons[], GameplayAssets& assets){
     }
 }
 
+void initializePerishablePiles(Button buttons[], GameplayAssets& assets){
+    float width {Constants::XUnit * 7};
+    float height {Constants::YUnit * 25};
+    float initPosX {Constants::XUnit * 70};
+    float posY {Constants::YUnit * 40};
+    float pilesDist {Constants::XUnit * 10};
+
+    for (int i {0} ; i < Perishables::Count ; ++i){
+        buttons[i].bounds = {initPosX + i * (width + pilesDist), posY, width, height};
+    }
+}
+
 void initializePlates(Button buttons[], GameplayAssets& assets){
     // hitbox em que da pra clicar para botar o ingrediente no hamburguer
     float platesWidth {Constants::XUnit * 8};
@@ -69,12 +81,14 @@ void processMainScreen(Game& game){
     
     processBottles(game);
     processCounterTops(game);
+    processPerishables(game);
     processPlates(game);
 }
 
 void updateMainScreenButtons(GameplayButtons& buttons){
     updateButtons(buttons.bottles, Bottles::Count);
     updateButtons(buttons.counterTops, CounterTops::Count);
+    updateButtons(buttons.perishables, Perishables::Count);
     updateButtons(buttons.plates, Plates::Count);
 }
 
@@ -134,6 +148,10 @@ void processCounterTops(Game& game){
     }
 }
 
+void processPerishables(Game& game){
+
+}
+
 void processPlates(Game& game){
     Button* buttons {game.buttons.gameplayButtons.plates};
     Ingredient& hand {game.gameData.ingredientOnHand};
@@ -180,6 +198,7 @@ void drawMainScreen(const Game& game){
     drawBottles(game);
     drawBurgers(game);
     drawCounterTops(game);
+    drawPerishables(game);
 
     // desenha as setas para mudar de tela
     Vector2 mousePos {GetMousePosition()};
@@ -240,6 +259,34 @@ void drawCounterTops(const Game& game){
         Rectangle bounds {game.buttons.gameplayButtons.counterTops[i].bounds};
         Rectangle dest {bounds.x, bounds.y, bounds.width, heightFromWidth(tex, bounds.width)};
         drawTexture(tex, dest, false);
+    }
+}
+
+void drawPerishables(const Game& game){
+    const MinHeap* piles {game.gameData.perishablePiles};
+
+    for (int i {0} ; i < Perishables::Count ; ++i){
+        Rectangle bounds {game.buttons.gameplayButtons.perishables[i].bounds};
+        float posX {bounds.x};
+        float initPosY {bounds.y + bounds.height};
+        float accHeight {0};
+        
+        for (int j {piles[i].size - 1} ; j >= 0 ; --j){
+            Ingredient ing {piles[i].arr[j]};
+            IngredientsTex::Tex id {getIngredientTexId(ing)};
+
+            Texture2D tex {getIngredientTex(game.assets.gameplayAssets.ingredients, ing)};
+            IngResize resize {game.assets.gameplayAssets.ingResizes[id]};
+
+            float width {bounds.width * resize.widthScale};
+            float height {heightFromWidth(tex, width)};
+            float center {bounds.x + width / 2.0f};
+
+            Rectangle dest {center, (initPosY - accHeight - height / 2.0f), width, height};
+            drawTexture(tex, dest, true);
+            
+            accHeight += height * resize.step;
+        }
     }
 }
 

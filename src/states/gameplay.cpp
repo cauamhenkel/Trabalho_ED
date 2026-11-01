@@ -4,6 +4,7 @@
 void initializeGameplayButtons(GameplayButtons& buttons, GameplayAssets& assets){
     initializeBottles(buttons.bottles, assets);
     initializeCounterTops(buttons.counterTops, assets);
+    initializePerishablePiles(buttons.perishables, assets);
     initializePlates(buttons.plates, assets); 
 }
 
@@ -29,13 +30,25 @@ void initializeGameplayStructs(GameData& gameData){
         gameData.bottleOnPlace[i] = true;
     }
 
+    for (int i {0} ; i < Perishables::Count ; ++i){
+        gameData.perishablePiles[i].initialize(Constants::HeapMaxSize);
+    }
+
+    gameData.ingredientOnHand.ingredient = Ingredients::None;
+    gameData.stamina = Constants::MaxStamina;
+    gameData.points = 0;
+
     // inicializando aqui por enquanto, remover depois
     gameData.counterTops[CounterTops::SwissCheese] = 3;
     gameData.counterTops[CounterTops::CheddarCheese] = 5;
     gameData.counterTops[CounterTops::Onion] = 7;
     gameData.counterTops[CounterTops::Tomato] = 2;
 
-    gameData.ingredientOnHand.ingredient = Ingredients::None;
+    gameData.perishablePiles[Perishables::Meat].insert({Ingredients::BurgerMeat, IngredientState::Prepared, 5});
+    gameData.perishablePiles[Perishables::Meat].insert({Ingredients::BurgerMeat, IngredientState::Prepared, 3});
+    gameData.perishablePiles[Perishables::Meat].insert({Ingredients::BurgerMeat, IngredientState::NeedPreparation, 6});
+    gameData.perishablePiles[Perishables::Meat].insert({Ingredients::BurgerMeat, IngredientState::HalfPreparedFlipped, 2});
+    gameData.perishablePiles[Perishables::Meat].insert({Ingredients::BurgerMeat, IngredientState::Prepared, 4});
 }
 
 void processGameplay(Game& game){
@@ -100,6 +113,7 @@ void initializeGameplayAssets(GameplayAssets& assets){
     assets.ingredients[IngredientsTex::CheddarBlock] = LoadTexture((ingPath + "Cheddar_block.png").c_str());
     assets.ingredients[IngredientsTex::CheddarCheese] = LoadTexture((ingPath + "Cheddar_cheese.png").c_str());
     assets.ingredients[IngredientsTex::OnionSlice] = LoadTexture((ingPath + "Onion_slice.png").c_str());
+    assets.ingResizes[IngredientsTex::OnionSlice] = {0.8f, 0.3f};
     assets.ingredients[IngredientsTex::Tomato] = LoadTexture((ingPath + "Tomato.png").c_str());
     assets.ingredients[IngredientsTex::TomatoSlice] = LoadTexture((ingPath + "Tomato_slice.png").c_str());
     assets.ingredients[IngredientsTex::RawMeat] = LoadTexture((ingPath + "Raw_meat.png").c_str());

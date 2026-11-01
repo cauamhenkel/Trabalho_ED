@@ -14,7 +14,7 @@ int MinHeap::rightSon(int i){
 
 void MinHeap::initialize(int c){
     capacity=c;
-    arr = new Perishable[capacity];
+    arr = new Ingredient[capacity];
     size=0;
 }
 
@@ -22,9 +22,9 @@ void MinHeap::heapify(int i){
     
     int smallest=i;
 
-    if(leftSon(i)<size && arr[leftSon(i)].turnsLeft<arr[smallest].turnsLeft)
+    if(leftSon(i)<size && arr[leftSon(i)].remainingTurns<arr[smallest].remainingTurns)
         smallest=leftSon(i);
-    if(rightSon(i)<size && arr[rightSon(i)].turnsLeft<arr[smallest].turnsLeft)
+    if(rightSon(i)<size && arr[rightSon(i)].remainingTurns<arr[smallest].remainingTurns)
         smallest=rightSon(i);
 
     if(smallest!=i){
@@ -36,13 +36,13 @@ void MinHeap::heapify(int i){
 void MinHeap::bubbleUp(int i) {
     if (i == 0) return; 
 
-    if (arr[i].turnsLeft < arr[parent(i)].turnsLeft) {
+    if (arr[i].remainingTurns < arr[parent(i)].remainingTurns) {
         std::swap(arr[i], arr[parent(i)]);
         bubbleUp(parent(i));
     }
 }
 
-void MinHeap::insert(Perishable data){
+void MinHeap::insert(Ingredient data){
     if(size>=capacity){
         return;
     }
@@ -55,11 +55,11 @@ void MinHeap::insert(Perishable data){
 
 }
 
-bool MinHeap::extractMin(Perishable& dado){
+bool MinHeap::extractMin(Ingredient& dado){
     if(size<=0){
         return false;
     }
-    Perishable last=arr[size-1];
+    Ingredient last=arr[size-1];
     dado=arr[0];
     arr[0]=last;
     size--;

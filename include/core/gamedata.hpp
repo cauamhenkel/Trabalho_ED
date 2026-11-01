@@ -30,6 +30,8 @@ struct GameData{
     Ingredient ingredientOnHand {};
     MinHeap perishablePiles[Perishables::Count] {};
 
+    int stamina {};
+    int points {};
     bool passTurn {false};
 };
 

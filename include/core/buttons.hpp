@@ -51,6 +51,7 @@ namespace PMButtons{
 struct GameplayButtons{
     Button bottles[Bottles::Count] {};
     Button counterTops[CounterTops::Count] {};
+    Button perishables[Perishables::Count] {};
     Button plates[Plates::Count] {};
 };
 
