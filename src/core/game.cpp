@@ -7,8 +7,8 @@ void initializeGame(Game& game, char* filenames[]){
     initializeButtons(game.buttons, game.assets);
 
     /* Log e abertura de arquivos */
-    std::ofstream logFile("medicoes.log");
-    logFile<<"Loading Stats: \n\n";
+    game.logFile.open("medicoes.log");
+    game.logFile<<"Loading Stats: \n\n";
 
     Timer t {};
     double loadTime {};
@@ -19,7 +19,7 @@ void initializeGame(Game& game, char* filenames[]){
     loadTime = timer_parar(&t);
 
     // escrita no log
-    logFile<<"AVL:\n"<<
+    game.logFile<<"AVL:\n"<<
     "Number of inserted Nodes: "<<game.gameData.orders.numNodes<<"\n"<<
     "Height of tree: "<<avlHeight(game.gameData.orders.data)+1<<"\n"<<
     "Number of rotations: "<<game.gameData.orders.numRotations<<"\n"<<
@@ -31,9 +31,12 @@ void initializeGame(Game& game, char* filenames[]){
     loadTime = timer_parar(&t);
 
     // escrita no log
-    logFile<<"History:\n"<<
+    game.logFile<<"History:\n"<<
     "Number of loaded entries: "<<game.history.size<<"\n"<<
     "Time to Load: "<<loadTime<<"\n\n";
+
+    // abrindo o arquivo para escrever como append
+    game.historyFile.open(filenames[2], std::ios::app);
 }
 
 void initializeButtons(GameButtons& buttons, Assets& assets){

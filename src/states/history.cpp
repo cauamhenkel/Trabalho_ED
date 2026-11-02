@@ -1,7 +1,6 @@
 #include "history.hpp"
 
-void sortHistory(History& hist){
-    std::ofstream logFile("medicoes.log", std::ios::app);
+void sortHistory(History& hist, std::ofstream& logFile){
     Timer t {};
     double loadTime {};
 

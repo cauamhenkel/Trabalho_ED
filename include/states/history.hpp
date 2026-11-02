@@ -3,6 +3,6 @@
 
 #include "gamedata.hpp"
 
-void sortHistory(History& hist);
+void sortHistory(History& hist, std::ofstream& logFile)
 
 #endif

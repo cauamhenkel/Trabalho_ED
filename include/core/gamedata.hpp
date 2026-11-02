@@ -55,6 +55,9 @@ struct Game{
     History history {};       // Histórico das partidas
     Assets assets {};         // Assets do jogo
     bool exitGame {false};    // Variável para sair do jogo
+
+    std::ofstream logFile {};     // arquivo para escrever os logs
+    std::ofstream historyFile {}; // arquivo para escrever as novas pontuações
 };
 
 #endif
