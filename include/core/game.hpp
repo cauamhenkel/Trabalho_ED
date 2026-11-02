@@ -7,7 +7,7 @@
 #include "paused_menu.hpp"
 
 /* Inicialização das variáveis */
-void initializeGame(Game& game, char* filenames[], std::ofstream& logFile);
+void initializeGame(Game& game, char* filenames[]);
 void initializeButtons(GameButtons& buttons, Assets& assets);
 
 void readOrders(Orders& orders, char* filename);

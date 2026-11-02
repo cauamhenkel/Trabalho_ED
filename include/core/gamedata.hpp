@@ -53,7 +53,6 @@ struct Game{
     GameState gameState {};   // Parte atual do jogo sendo processada
     GameButtons buttons {};   // Botoões do jogo
     History history {};       // Histórico das partidas
-    History sortedHistory {}; // Vetor temporário para dar sort e mostrar na tela
     Assets assets {};         // Assets do jogo
     bool exitGame {false};    // Variável para sair do jogo
 };

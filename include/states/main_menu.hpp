@@ -3,6 +3,7 @@
 
 #include "gamedata.hpp"
 #include "gameplay.hpp"
+#include "history.hpp"
 
 /* Funções lógicas */
 void initializeMainMenuButtons(Button buttons[], MainMenuAssets& assets);

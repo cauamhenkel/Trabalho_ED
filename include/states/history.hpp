@@ -3,4 +3,6 @@
 
 #include "gamedata.hpp"
 
+void sortHistory(History& hist);
+
 #endif

@@ -12,12 +12,9 @@ int main(int argc, char* argv[]){
 
     Game game {};
 
-    std::ofstream logFile("medicoes.log");
-
-
     // É preciso inicializar os assets antes porque algumas variáveis dependem das texturas carregadas
     initializeAssets(game.assets);
-    initializeGame(game, argv, logFile);
+    initializeGame(game, argv);
 
     while (!WindowShouldClose() && (game.exitGame == false)){
         processGame(game);

@@ -57,6 +57,7 @@ void processMainMenu(Game& game){
     }
     if (buttons[MMButtons::History].isClicked()){
         game.gameState = GameState::History;
+        sortHistory(game.history);
     }
     if (buttons[MMButtons::Credits].isClicked()){
         game.gameState = GameState::Credits;
