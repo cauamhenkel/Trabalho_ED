@@ -1,5 +1,6 @@
 # Compilação e Artefatos do CMake
 /build/
+/Release/
 /.cmake/
 /CMakeUserPresets.json
 
