@@ -57,7 +57,7 @@ void initializePerishablePiles(Button buttons[], GameplayAssets& assets){
     float height {Constants::YUnit * 25};
     float initPosX {Constants::XUnit * 70};
     float posY {Constants::YUnit * 40};
-    float pilesDist {Constants::XUnit * 10};
+    float pilesDist {Constants::XUnit * 3};
 
     for (int i {0} ; i < Perishables::Count ; ++i){
         buttons[i].bounds = {initPosX + i * (width + pilesDist), posY, width, height};
@@ -331,13 +331,17 @@ void drawCounterTops(const Game& game){
 
 void drawPerishables(const Game& game){
     const MinHeap* piles {game.gameData.perishablePiles};
+    Texture2D plateTex {game.assets.gameplayAssets.plate};
 
     for (int i {0} ; i < Perishables::Count ; ++i){
         Rectangle bounds {game.buttons.gameplayButtons.perishables[i].bounds};
         float posX {bounds.x};
         float initPosY {bounds.y + bounds.height};
-        float accHeight {0};
-        
+        float accHeight {Constants::YUnit};
+
+        // desenha um prato
+        drawTexture(plateTex, {posX, initPosY - plateTex.height, bounds.width, heightFromWidth(plateTex, bounds.width)}, false);
+
         for (int j {piles[i].size - 1} ; j >= 0 ; --j){
             Ingredient ing {piles[i].arr[j]};
             IngredientsTex::Tex id {getIngredientTexId(ing)};
@@ -347,7 +351,7 @@ void drawPerishables(const Game& game){
 
             float width {bounds.width * resize.widthScale};
             float height {heightFromWidth(tex, width)};
-            float center {bounds.x + width / 2.0f};
+            float center {bounds.x + bounds.width / 2.0f};
 
             Rectangle dest {center, (initPosY - accHeight - height / 2.0f), width, height};
             drawTexture(tex, dest, true);
@@ -374,7 +378,8 @@ bool isUnlimited(int counterTop){
 /* Funções auxiliares gráficas */
 void drawBurger(const Hamburger& burger, const Texture2D textures[], const IngResize resizes[], float width, float initPosY, float center){
     const NodeDList* curIng {burger.bottom};
-    float accHeight {0};
+    // começa com um extra por conta do prato
+    float accHeight {Constants::YUnit};
     for (int i {0} ; i < burger.size ; ++i){
         const Ingredient& ing {curIng->data};
         Texture2D tex {getIngredientTex(textures, ing)};
@@ -382,12 +387,12 @@ void drawBurger(const Hamburger& burger, const Texture2D textures[], const IngRe
 
         float newWidth {width * resize.widthScale};
         float texHeight {heightFromWidth(tex, newWidth)};
-        // pega a altura acumulada, 0 é o prato
-        accHeight += texHeight * resize.step;
-
+        
         Rectangle dest {center, (initPosY - texHeight / 2.0f) - accHeight, newWidth, texHeight};
         drawTexture(tex, dest, true);
 
+        // pega a altura acumulada, 0 é o prato
+        accHeight += texHeight * resize.step;
         // vai de tras pra frente
         curIng = curIng->prev;
     }

@@ -109,14 +109,14 @@ void initializeGameplayAssets(GameplayAssets& assets){
     assets.ingredients[IngredientsTex::MustardBottle] = LoadTexture((ingPath + "Mustard_bottle.png").c_str());
     assets.ingredients[IngredientsTex::Mustard] = LoadTexture((ingPath + "Mustard.png").c_str());
     assets.ingredients[IngredientsTex::Lettuce] = LoadTexture((ingPath + "Lettuce.png").c_str());
+    assets.ingResizes[IngredientsTex::Lettuce] = {0.8f, 0.1f};
     assets.ingredients[IngredientsTex::Pickles] = LoadTexture((ingPath + "Pickles.png").c_str());
-    assets.ingResizes[IngredientsTex::Pickles] = {0.6f, 0.3f};
+    assets.ingResizes[IngredientsTex::Pickles] = {0.6f, 0.1f};
     assets.ingredients[IngredientsTex::SwissBlock] = LoadTexture((ingPath + "Swiss_block.png").c_str());
     assets.ingredients[IngredientsTex::SwissCheese] = LoadTexture((ingPath + "Swiss_cheese.png").c_str());
     assets.ingredients[IngredientsTex::CheddarBlock] = LoadTexture((ingPath + "Cheddar_block.png").c_str());
     assets.ingredients[IngredientsTex::CheddarCheese] = LoadTexture((ingPath + "Cheddar_cheese.png").c_str());
     assets.ingredients[IngredientsTex::OnionSlice] = LoadTexture((ingPath + "Onion_slice.png").c_str());
-    assets.ingResizes[IngredientsTex::OnionSlice] = {0.8f, 0.3f};
     assets.ingredients[IngredientsTex::Tomato] = LoadTexture((ingPath + "Tomato.png").c_str());
     assets.ingredients[IngredientsTex::TomatoSlice] = LoadTexture((ingPath + "Tomato_slice.png").c_str());
     assets.ingredients[IngredientsTex::RawMeat] = LoadTexture((ingPath + "Raw_meat.png").c_str());
