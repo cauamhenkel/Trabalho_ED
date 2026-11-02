@@ -10,7 +10,6 @@
 #include "hash.hpp"
 #include "heap.hpp"
 #include "queue.hpp"
-#include "static_array.hpp"
 #include "clients_and_assorted.hpp"
 
 /* Structs que compõem o jogo */
@@ -18,9 +17,7 @@ struct GameData{
     GameplayState currentScreen {};
     Orders orders {};
     Queue clients {};
-    //Client currentClients[Constants::ClientsBeingServed] {}; // oq eu pensei
-    
-    Client currentClients[Constants::ClientsBeingServed] {}; // oq tu fez
+    Client currentClients[Constants::ClientsBeingServed] {}; 
     HashMap cache {};
 
     // inventarios
@@ -39,6 +36,7 @@ struct GameButtons{
     GameplayButtons gameplayButtons {};
     Button mainMenuButtons[MMButtons::Count] {};
     Button pausedMenuButtons[PMButtons::Count] {};
+    Button historyButtons[HistoryButtons::Count] {};
 };
 
 struct Assets{
@@ -46,6 +44,7 @@ struct Assets{
     GameplayAssets gameplayAssets {};
     MainMenuAssets mainMenuAssets {};
     PausedMenuAssets pausedMenuAssets {};
+    HistoryAssets historyAssets {};
 };
 
 // struct que contem todos os dados. Precisa ter todos os .hpp como include para funcionar

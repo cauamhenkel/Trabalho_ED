@@ -1,6 +1,20 @@
 #include "gameplay_main_screen.hpp"
 
 /* Funções lógicas */
+void initializeBreads(Button buttons[], GameplayAssets& assets){
+    Texture2D* texs {assets.breads};
+    
+    float center {Constants::ScreenWidth / 2.0f};
+    float windowsDist {Constants::XUnit * 2};
+    float posY {Constants::YUnit * 85};
+    float height {Constants::YUnit * 12};
+    float width {widthFromHeight(texs[Breads::TopBread], height)};
+
+    buttons[Breads::TopBread].bounds = {center - width - windowsDist, posY, width, height};
+    buttons[Breads::BottomBread].bounds = {center + windowsDist, posY, width, height};
+
+}
+
 void initializeBottles(Button buttons[], GameplayAssets& assets){
     Texture2D bottles[] {
         assets.ingredients[IngredientsTex::KetchupBottle],
@@ -79,6 +93,7 @@ void processMainScreen(Game& game){
         game.gameData.currentScreen = GameplayState::RightScreen;
     }
     
+    processBreads(game);
     processBottles(game);
     processCounterTops(game);
     processPerishables(game);
@@ -86,10 +101,31 @@ void processMainScreen(Game& game){
 }
 
 void updateMainScreenButtons(GameplayButtons& buttons){
+    updateButtons(buttons.breads, Breads::Count);
     updateButtons(buttons.bottles, Bottles::Count);
     updateButtons(buttons.counterTops, CounterTops::Count);
     updateButtons(buttons.perishables, Perishables::Count);
     updateButtons(buttons.plates, Plates::Count);
+}
+
+void processBreads(Game& game){
+    Button* buttons {game.buttons.gameplayButtons.breads};
+    char breads[] {
+        Ingredients::TopBread,
+        Ingredients::BottomBread
+    };
+    Ingredient& hand {game.gameData.ingredientOnHand};
+
+    for (int i {0} ; i < Breads::Count ; ++i){
+        if (buttons[i].isClicked()){
+            if (hand.ingredient == Ingredients::None){
+                hand.ingredient = breads[i];
+            }
+            else if (hand.ingredient == breads[i]){
+                hand.ingredient = Ingredients::None;
+            }
+        }
+    }
 }
 
 void processBottles(Game& game){
@@ -149,7 +185,26 @@ void processCounterTops(Game& game){
 }
 
 void processPerishables(Game& game){
+    Button* buttons {game.buttons.gameplayButtons.perishables};
+    MinHeap* piles {game.gameData.perishablePiles};
+    Ingredient& hand {game.gameData.ingredientOnHand};
+    char ing[]{
+        Ingredients::BurgerMeat,
+        Ingredients::FriedEgg,
+        Ingredients::Bacon
+    };
 
+    for (int i {0} ; i < Perishables::Count ; ++i){
+        if (buttons[i].isClicked()){
+            if (piles[i].size > 0 && hand.ingredient == Ingredients::None){
+                piles[i].extractMin(hand);
+            }
+            else if (piles[i].size < piles[i].capacity && hand.ingredient == ing[i]){
+                piles[i].insert(hand);
+                hand.ingredient = Ingredients::None;
+            }
+        }
+    }
 }
 
 void processPlates(Game& game){
@@ -168,8 +223,8 @@ void processPlates(Game& game){
                         Ingredients::Mustard
                     };
                     bool isBottle {false};
-                    for (int i {0} ; i < Bottles::Count ; ++i){
-                        if (out.ingredient == bottles[i]){
+                    for (int j {0} ; j < Bottles::Count ; ++j){
+                        if (out.ingredient == bottles[j]){
                             isBottle = true;
                         }
                     }
@@ -195,6 +250,8 @@ void processPlates(Game& game){
 /* Funções gráficas */
 void drawMainScreen(const Game& game){
     drawBackground(game);
+
+    drawBreads(game);
     drawBottles(game);
     drawBurgers(game);
     drawCounterTops(game);
@@ -215,6 +272,16 @@ void drawBackground(const Game& game){
     const GameplayAssets& assets {game.assets.gameplayAssets};
     Rectangle destBackground {0.0f, 0.0f, (float)Constants::ScreenWidth, (float)Constants::ScreenHeight};
     drawTexture(assets.background, destBackground, false);
+}
+
+void drawBreads(const Game& game){
+    const Texture2D* texs {game.assets.gameplayAssets.breads};
+    const Button* buttons {game.buttons.gameplayButtons.breads};
+
+    for (int i {0} ; i < Breads::Count ; ++i){
+        Rectangle dest {buttons[i].bounds};
+        drawTexture(texs[i], dest, false);
+    }
 }
 
 void drawBottles(const Game& game){

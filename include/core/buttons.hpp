@@ -48,7 +48,23 @@ namespace PMButtons{
     };
 }
 
+namespace HistoryButtons{
+    enum Id{
+        NextPage,
+        LastPage,
+        PrevPage,
+        FirstPage,
+        Count
+    };
+    enum Tex{
+        NextPageTex,
+        LastPagetex,
+        CountTex
+    };
+}
+
 struct GameplayButtons{
+    Button breads[Breads::Count] {};
     Button bottles[Bottles::Count] {};
     Button counterTops[CounterTops::Count] {};
     Button perishables[Perishables::Count] {};

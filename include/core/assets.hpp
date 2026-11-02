@@ -71,6 +71,7 @@ struct GameplayAssets{
     Texture2D background {};
     Texture2D plate {};
 
+    Texture2D breads[Breads::Count] {};
     Texture2D ingredients[IngredientsTex::Count] {};
     IngResize ingResizes[IngredientsTex::Count] {};
     Texture2D counterTops[CounterTopsTex::Count] {};
@@ -80,11 +81,15 @@ struct MainMenuAssets{
     Texture2D background {};
     Texture2D title {};
     
-    ButtonTextures buttons [MMButtons::CountTex] {};
+    ButtonTextures buttons[MMButtons::CountTex] {};
 };
 
 struct PausedMenuAssets{
-    ButtonTextures buttons [PMButtons::CountTex] {};
+    ButtonTextures buttons[PMButtons::CountTex] {};
+};
+
+struct HistoryAssets{
+    ButtonTextures buttons[HistoryButtons::CountTex] {};
 };
 
 /* Funções auxiliares */

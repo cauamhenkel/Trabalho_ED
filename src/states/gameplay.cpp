@@ -2,6 +2,7 @@
 
 /* Funções lógicas */
 void initializeGameplayButtons(GameplayButtons& buttons, GameplayAssets& assets){
+    initializeBreads(buttons.breads, assets);
     initializeBottles(buttons.bottles, assets);
     initializeCounterTops(buttons.counterTops, assets);
     initializePerishablePiles(buttons.perishables, assets);
@@ -33,7 +34,7 @@ void initializeGameplayStructs(GameData& gameData){
         gameData.perishablePiles[i].initialize(Constants::HeapMaxSize);
     }
 
-    gameData.ingredientOnHand.ingredient = Ingredients::None;
+    gameData.ingredientOnHand = {Ingredients::None, IngredientState::Prepared, 0};
     gameData.stamina = Constants::MaxStamina;
     gameData.points = 0;
 
@@ -81,6 +82,9 @@ void initializeGameplayAssets(GameplayAssets& assets){
     assets.arrow = LoadTexture((path + "Arrow.png").c_str());
     assets.background = LoadTexture((path + "Background.png").c_str());
     assets.plate = LoadTexture((path + "Plate.png").c_str());
+
+    assets.breads[Breads::TopBread] = LoadTexture((path + "Top_bread_window.png").c_str());
+    assets.breads[Breads::BottomBread] = LoadTexture((path + "Bottom_bread_window.png").c_str());
 
     std::string cTopPath {"../assets/gameplay_assets/sprites/counter_tops/"};
 
@@ -147,6 +151,10 @@ void unloadGameplayAssets(GameplayAssets& assets){
     UnloadTexture(assets.arrow);
     UnloadTexture(assets.background);
     UnloadTexture(assets.plate);
+
+    for (int i {0} ; i < Breads::Count ; ++i){
+        UnloadTexture(assets.breads[i]);
+    }
 
     for (int i {0} ; i < IngredientsTex::Count ; ++i){
         UnloadTexture(assets.ingredients[i]);

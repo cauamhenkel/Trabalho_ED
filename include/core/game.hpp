@@ -2,6 +2,7 @@
 #define GAME_HPP
 
 #include "gameplay.hpp"
+#include "history.hpp"
 #include "main_menu.hpp"
 #include "paused_menu.hpp"
 

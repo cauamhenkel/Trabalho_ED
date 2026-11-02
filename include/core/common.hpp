@@ -79,6 +79,14 @@ enum class IngredientState{
     Rotten     // pra quando o perecivel estraga 
 };
 
+namespace Breads{
+    enum Id{
+        TopBread,
+        BottomBread,
+        Count
+    };
+}
+
 namespace Bottles{
     enum Id{
         Ketchup,

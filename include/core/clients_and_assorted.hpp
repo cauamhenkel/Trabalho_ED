@@ -3,7 +3,6 @@
 
 #include "common.hpp"
 #include "queue.hpp"
-#include "static_array.hpp"
 #include "avl.hpp"
 #include "hash.hpp"
 
