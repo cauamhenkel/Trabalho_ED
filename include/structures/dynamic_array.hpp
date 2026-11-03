@@ -7,6 +7,7 @@ struct History{
     HistoryEntry* data {nullptr};
     int size {0};
     int capacity {0};
+    int start {0}; // inicio de onde vai ser lido na tela
 
     void insertEnd(const HistoryEntry& entry);
     void removeEnd();

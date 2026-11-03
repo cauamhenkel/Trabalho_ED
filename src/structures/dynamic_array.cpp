@@ -39,7 +39,7 @@ void merge(bool alphabetic, int start, int mid, int end, HistoryEntry* aux, Hist
     k=start;
     while(i<mid && j<end){
         if(!alphabetic){
-            if(aux[i].points<=aux[j].points){
+            if(aux[i].points>=aux[j].points){
                 arr[k]=aux[i];
                 i++;
             }

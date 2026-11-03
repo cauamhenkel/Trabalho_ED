@@ -43,6 +43,7 @@ void initializeButtons(GameButtons& buttons, Assets& assets){
     initializeGameplayButtons(buttons.gameplayButtons, assets.gameplayAssets);
     initializeMainMenuButtons(buttons.mainMenuButtons, assets.mainMenuAssets);
     initializePauseMenuButtons(buttons.pausedMenuButtons, assets.pausedMenuAssets);
+    initializeHystoryButtons(buttons.historyButtons, assets.historyAssets);
 }
 
 void readOrders(Orders& orders, char* filename){
@@ -93,6 +94,9 @@ void processGame(Game& game){
     case GameState::PauseMenu:
         processPausedMenu(game);
         break;
+    case GameState::History:
+        processHistory(game);
+        break;
     // etc...
     }
 }
@@ -100,6 +104,8 @@ void processGame(Game& game){
 /* Destruição das variáveis */
 void destroyGame(Game& game){
     game.gameData.orders.destroy();
+    game.gameData.clients.destroy();
+    game.gameData.cache.destroy();
     game.history.destroy();
 }
 

@@ -5,11 +5,16 @@ void initializeAssets(Assets& assets){
     initializeMainMenuAssets(assets.mainMenuAssets);
     initializeGameplayAssets(assets.gameplayAssets);
     initializePausedMenuAssets(assets.pausedMenuAssets);
+    initializeHistoryAssets(assets.historyAssets);
 }
 
 void initializeGeneralAssets(GeneralAssets& assets){
     std::string path {"../assets/general_assets/sprites/"};
+    
     assets.cursor = LoadTexture((path + "Cursor.png").c_str());
+    assets.menuBackground = LoadTexture((path + "Menu_background.png").c_str());
+
+    assets.font = LoadFont("../assets/general_assets/Itim_Regular.ttf");
 }
 
 void drawGame(const Game& game){
@@ -27,7 +32,10 @@ void drawGame(const Game& game){
     case GameState::PauseMenu:
         drawPausedMenu(game);
         break;
-    // etc...
+    case GameState::History:
+        drawHistory(game);
+        break;
+        // fazer os outros...
     }
 
     drawCursor(game.assets.generalAssets);
@@ -50,8 +58,12 @@ void unloadAssets(Assets& assets){
     unloadMainMenuAssets(assets.mainMenuAssets);
     unloadGameplayAssets(assets.gameplayAssets);
     unloadPausedMenuAssets(assets.pausedMenuAssets);
+    unloadHistoryAssets(assets.historyAssets);
 }
 
 void unloadGeneralAssets(GeneralAssets& assets){
     UnloadTexture(assets.cursor);
+    UnloadTexture(assets.menuBackground);
+
+    UnloadFont(assets.font);
 }

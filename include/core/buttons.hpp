@@ -50,15 +50,17 @@ namespace PMButtons{
 
 namespace HistoryButtons{
     enum Id{
+        FirstPage,
+        PrevPage,
+        BackToMenu,
         NextPage,
         LastPage,
-        PrevPage,
-        FirstPage,
         Count
     };
     enum Tex{
         NextPageTex,
         LastPagetex,
+        BackToMenuTex,
         CountTex
     };
 }

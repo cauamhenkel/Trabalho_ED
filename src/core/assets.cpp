@@ -147,13 +147,18 @@ Texture2D getCounterTopTex(const Texture2D textures[], int numElements, int id){
     }
 }
 
-void drawTexture(Texture2D tex, Rectangle dest, bool centered){
+void drawTexture(Texture2D tex, Rectangle dest, bool centered, bool reverse){
+    Rectangle src = {0.0f, 0.0f, (float)tex.width, (float)tex.height};
+    if (reverse){
+        src.width *= -1;
+    }
+
+    Vector2 origin {0.0f, 0.0f};
     if (centered){
-        DrawTexturePro(tex, {0.0f, 0.0f, (float)tex.width, (float)tex.height}, dest, {dest.width / 2.0f, dest.height / 2.0f}, 0.0f, WHITE);
+        origin = {dest.width / 2.0f, dest.height / 2.0f};
     }
-    else{
-        DrawTexturePro(tex, {0.0f, 0.0f, (float)tex.width, (float)tex.height}, dest, {0.0f, 0.0f}, 0.0f, WHITE);
-    }
+
+    DrawTexturePro(tex, src, dest, origin, 0.0f, WHITE);
 }
 
 void drawButtons(const Button* buttons, const ButtonTextures* texs, const int* texOf, int count){
@@ -170,9 +175,8 @@ void drawIngredient(const Texture2D textures[], Ingredient ing, Vector2 pos, flo
     Texture2D tex {getIngredientTex(textures, ing)};
     float height {heightFromWidth(tex, width)};
     Rectangle dest {pos.x, pos.y, width, height};
-    Vector2 origin {width / 2.0f, height / 2.0f};
 
-    DrawTexturePro(tex, {0.0f, 0.0f, (float)tex.width, (float)tex.height}, dest, origin, 0.0f, WHITE);
+    drawTexture(tex, dest, true, false);
 }
 
 void drawArrow(const Texture2D tex, bool reverse){
@@ -180,12 +184,12 @@ void drawArrow(const Texture2D tex, bool reverse){
     float posY {Constants::ScreenHeight / 2.0f - arrowHeight / 2.0f};
     float xMargin {(float)Constants::XUnit};
 
+    Rectangle dest {};
     if (reverse){
-        Rectangle dest {(float)Constants::ScreenWidth - (float)Constants::XUnit * 5 - xMargin, posY, (float)Constants::XUnit * 5, arrowHeight};
-        DrawTexturePro(tex, {0.0f, 0.0f, -(float)tex.width, (float)tex.height}, dest, {0.0f, 0.0f}, 0.0f, WHITE);
+        dest = {(float)Constants::ScreenWidth - (float)Constants::XUnit * 5 - xMargin, posY, (float)Constants::XUnit * 5, arrowHeight};
     }
     else{
-        Rectangle dest {xMargin, posY, (float)Constants::XUnit * 5, arrowHeight};
-        DrawTexturePro(tex, {0.0f, 0.0f, (float)tex.width, (float)tex.height}, dest, {0.0f, 0.0f}, 0.0f, WHITE);
+        dest = {xMargin, posY, (float)Constants::XUnit * 5, arrowHeight};
     }
+    drawTexture(tex, dest, false, reverse);
 }

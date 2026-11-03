@@ -64,6 +64,9 @@ struct IngResize{
 
 struct GeneralAssets{
     Texture2D cursor {};
+    Texture2D menuBackground {};
+
+    Font font {};
 };
 
 struct GameplayAssets{
@@ -78,7 +81,6 @@ struct GameplayAssets{
 };
 
 struct MainMenuAssets{
-    Texture2D background {};
     Texture2D title {};
     
     ButtonTextures buttons[MMButtons::CountTex] {};
@@ -89,6 +91,7 @@ struct PausedMenuAssets{
 };
 
 struct HistoryAssets{
+    Texture2D namesBackground {};
     ButtonTextures buttons[HistoryButtons::CountTex] {};
 };
 
@@ -100,7 +103,7 @@ IngredientsTex::Tex getIngredientTexId(Ingredient ing);
 Texture2D getIngredientTex(const Texture2D textures[], Ingredient ing);
 Texture2D getCounterTopTex(const Texture2D textures[], int numElements, int id);
 
-void drawTexture(Texture2D tex, Rectangle dest, bool centered);
+void drawTexture(Texture2D tex, Rectangle dest, bool centered = false, bool reverse = false);
 void drawButtons(const Button* buttons, const ButtonTextures* texs, const int* texOf, int count);
 
 void drawIngredient(const Texture2D textures[], Ingredient ing, Vector2 pos, float width);

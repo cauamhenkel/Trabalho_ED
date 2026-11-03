@@ -58,6 +58,7 @@ void processMainMenu(Game& game){
     if (buttons[MMButtons::History].isClicked()){
         game.gameState = GameState::History;
         sortHistory(game.history, game.logFile);
+        game.history.start = 0; // inicia a ler os nomes do 0
     }
     if (buttons[MMButtons::Credits].isClicked()){
         game.gameState = GameState::Credits;
@@ -72,7 +73,6 @@ void initializeMainMenuAssets(MainMenuAssets& assets){
     std::string path {"../assets/main_menu_assets/sprites/"};
 
     assets.title = LoadTexture((path + "Title.png").c_str());
-    assets.background = LoadTexture((path + "Main_menu_background.png").c_str());
 
     assets.buttons[MMButtons::NewGameTex].normal = LoadTexture((path + "New_game.png").c_str());
     assets.buttons[MMButtons::NewGameTex].hovered = LoadTexture((path + "Hovered_new_game.png").c_str());
@@ -90,8 +90,9 @@ void initializeMainMenuAssets(MainMenuAssets& assets){
 
 void drawMainMenu(const Game& game){
     const MainMenuAssets& assets {game.assets.mainMenuAssets};
+    Texture2D background {game.assets.generalAssets.menuBackground};
 
-    drawTexture(assets.background, {0, 0, Constants::ScreenWidth, Constants::ScreenHeight}, false);
+    drawTexture(background, {0, 0, Constants::ScreenWidth, Constants::ScreenHeight}, false);
 
     drawTitle(assets.title);
 
@@ -111,7 +112,6 @@ void drawMainMenu(const Game& game){
 
 void unloadMainMenuAssets(MainMenuAssets& assets){
     UnloadTexture(assets.title);
-    UnloadTexture(assets.background);
 
     for (int i {0} ; i < MMButtons::CountTex ; ++i){
         UnloadTexture(assets.buttons[i].normal);
