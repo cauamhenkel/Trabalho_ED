@@ -211,6 +211,11 @@ void processPlates(Game& game){
     Button* buttons {game.buttons.gameplayButtons.plates};
     Ingredient& hand {game.gameData.ingredientOnHand};
     Hamburger* burgers {game.gameData.burgers};
+    
+    static constexpr char bottles[] {
+        Ingredients::Ketchup,
+        Ingredients::Mustard
+    };
 
     for (int i {0} ; i < Plates::Count ; ++i){
         if(buttons[i].isClicked()){
@@ -218,10 +223,6 @@ void processPlates(Game& game){
                 Ingredient out;
                 // se tiver algo devolve, a não ser que seja molho
                 if (burgers[i].removeIngredient(out)){
-                    char bottles[] {
-                        Ingredients::Ketchup,
-                        Ingredients::Mustard
-                    };
                     bool isBottle {false};
                     for (int j {0} ; j < Bottles::Count ; ++j){
                         if (out.ingredient == bottles[j]){
@@ -234,7 +235,14 @@ void processPlates(Game& game){
                 }
             }
             else if (burgers[i].size < Constants::BurgerMaxSize){
-                if (hand.state != IngredientState::Bottle){
+                bool isBottle {false};
+                for (int j {0} ; j < Bottles::Count ; ++j){
+                    if (hand.ingredient == bottles[j]){
+                        isBottle = true;
+                    }
+                }
+
+                if (!isBottle){
                     burgers[i].addIngredient(hand);
                     hand.ingredient = Ingredients::None;
                 }
