@@ -26,10 +26,17 @@ namespace IngredientsTex{
         HalfCookedMeat,
         HalfCookedFlippedMeat,
         CookedMeat,
+        BurntMeat,
+        RottenMeat,
         Egg,
         RawEgg,
         FriedEgg,
+        BurntFriedEgg,
+        RottenFriedEgg,
+        RawBacon,
         Bacon,
+        BurntBacon,
+        RottenBacon,
         Count
     };
 }

@@ -76,6 +76,7 @@ enum class IngredientState{
     HalfPrepared, // pra hamburgueres que precisam ser virados
     HalfPreparedFlipped,
     Prepared,
+    Burnt,
     Rotten     // pra quando o perecivel estraga 
 };
 

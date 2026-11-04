@@ -12,7 +12,6 @@ void initializeBreads(Button buttons[], GameplayAssets& assets){
 
     buttons[Breads::TopBread].bounds = {center - width - windowsDist, posY, width, height};
     buttons[Breads::BottomBread].bounds = {center + windowsDist, posY, width, height};
-
 }
 
 void initializeBottles(Button buttons[], GameplayAssets& assets){
@@ -347,7 +346,7 @@ void drawPerishables(const Game& game){
         Rectangle bounds {game.buttons.gameplayButtons.perishables[i].bounds};
         float posX {bounds.x};
         float initPosY {bounds.y + bounds.height};
-        float accHeight {Constants::YUnit};
+        float accHeight {Constants::YUnit * 1.5f};
 
         // desenha um prato
         drawTexture(plateTex, {posX, initPosY - plateTex.height, bounds.width, heightFromWidth(plateTex, bounds.width)}, false);

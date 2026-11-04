@@ -46,9 +46,17 @@ void initializeGameplayStructs(GameData& gameData){
 
     gameData.perishablePiles[Perishables::Meat].insert({Ingredients::BurgerMeat, IngredientState::Prepared, 5});
     gameData.perishablePiles[Perishables::Meat].insert({Ingredients::BurgerMeat, IngredientState::Prepared, 3});
-    gameData.perishablePiles[Perishables::Meat].insert({Ingredients::BurgerMeat, IngredientState::NeedPreparation, 6});
-    gameData.perishablePiles[Perishables::Meat].insert({Ingredients::BurgerMeat, IngredientState::HalfPreparedFlipped, 2});
+    gameData.perishablePiles[Perishables::Meat].insert({Ingredients::BurgerMeat, IngredientState::Prepared, 6});
+    gameData.perishablePiles[Perishables::Meat].insert({Ingredients::BurgerMeat, IngredientState::Prepared, 2});
     gameData.perishablePiles[Perishables::Meat].insert({Ingredients::BurgerMeat, IngredientState::Prepared, 4});
+
+    gameData.perishablePiles[Perishables::FriedEgg].insert({Ingredients::FriedEgg, IngredientState::Prepared, 2});
+    gameData.perishablePiles[Perishables::FriedEgg].insert({Ingredients::FriedEgg, IngredientState::Prepared, 4});
+    gameData.perishablePiles[Perishables::FriedEgg].insert({Ingredients::FriedEgg, IngredientState::Prepared, 3});
+
+    gameData.perishablePiles[Perishables::Bacon].insert({Ingredients::Bacon, IngredientState::Prepared, 5});
+    gameData.perishablePiles[Perishables::Bacon].insert({Ingredients::Bacon, IngredientState::Prepared, 3});
+    gameData.perishablePiles[Perishables::Bacon].insert({Ingredients::Bacon, IngredientState::Prepared, 4});
 }
 
 void processGameplay(Game& game){
@@ -103,30 +111,52 @@ void initializeGameplayAssets(GameplayAssets& assets){
     std::string ingPath {"../assets/gameplay_assets/sprites/ingredients/"};
 
     assets.ingredients[IngredientsTex::TopBread] = LoadTexture((ingPath + "Top_bread.png").c_str());
+    
     assets.ingredients[IngredientsTex::BottomBread] = LoadTexture((ingPath + "Bottom_bread.png").c_str());
     assets.ingResizes[IngredientsTex::BottomBread] = {0.8f, 0.3f};
+    
     assets.ingredients[IngredientsTex::KetchupBottle] = LoadTexture((ingPath + "Ketchup_bottle.png").c_str());
     assets.ingredients[IngredientsTex::Ketchup] = LoadTexture((ingPath + "Ketchup.png").c_str());
+    
     assets.ingredients[IngredientsTex::MustardBottle] = LoadTexture((ingPath + "Mustard_bottle.png").c_str());
     assets.ingredients[IngredientsTex::Mustard] = LoadTexture((ingPath + "Mustard.png").c_str());
+    
     assets.ingredients[IngredientsTex::Lettuce] = LoadTexture((ingPath + "Lettuce.png").c_str());
-    assets.ingResizes[IngredientsTex::Lettuce] = {0.8f, 0.1f};
+    assets.ingResizes[IngredientsTex::Lettuce] = {1.0f, 0.1f};
+    
     assets.ingredients[IngredientsTex::Pickles] = LoadTexture((ingPath + "Pickles.png").c_str());
     assets.ingResizes[IngredientsTex::Pickles] = {0.6f, 0.1f};
+    
     assets.ingredients[IngredientsTex::SwissBlock] = LoadTexture((ingPath + "Swiss_block.png").c_str());
     assets.ingredients[IngredientsTex::SwissCheese] = LoadTexture((ingPath + "Swiss_cheese.png").c_str());
+    assets.ingResizes[IngredientsTex::SwissCheese] = {0.9f, 0.2f};
+
     assets.ingredients[IngredientsTex::CheddarBlock] = LoadTexture((ingPath + "Cheddar_block.png").c_str());
     assets.ingredients[IngredientsTex::CheddarCheese] = LoadTexture((ingPath + "Cheddar_cheese.png").c_str());
+    assets.ingResizes[IngredientsTex::CheddarCheese] = {0.9f, 0.2f};
+
     assets.ingredients[IngredientsTex::OnionSlice] = LoadTexture((ingPath + "Onion_slice.png").c_str());
+    
     assets.ingredients[IngredientsTex::Tomato] = LoadTexture((ingPath + "Tomato.png").c_str());
     assets.ingredients[IngredientsTex::TomatoSlice] = LoadTexture((ingPath + "Tomato_slice.png").c_str());
+    
     assets.ingredients[IngredientsTex::RawMeat] = LoadTexture((ingPath + "Raw_meat.png").c_str());
     assets.ingredients[IngredientsTex::HalfCookedMeat] = LoadTexture((ingPath + "Half_cooked_meat.png").c_str());
     assets.ingredients[IngredientsTex::HalfCookedFlippedMeat] = LoadTexture((ingPath + "Half_cooked_flipped_meat.png").c_str());
     assets.ingredients[IngredientsTex::CookedMeat] = LoadTexture((ingPath + "Cooked_meat.png").c_str());
+    assets.ingredients[IngredientsTex::BurntMeat] = LoadTexture((ingPath + "Burnt_meat.png").c_str());
+    assets.ingredients[IngredientsTex::RottenMeat] = LoadTexture((ingPath + "Rotten_meat.png").c_str());
+
     assets.ingredients[IngredientsTex::Egg] = LoadTexture((ingPath + "Egg.png").c_str());
     assets.ingredients[IngredientsTex::RawEgg] = LoadTexture((ingPath + "Raw_egg.png").c_str());
     assets.ingredients[IngredientsTex::FriedEgg] = LoadTexture((ingPath + "Fried_egg.png").c_str());
+    assets.ingredients[IngredientsTex::BurntFriedEgg] = LoadTexture((ingPath + "Burnt_fried_egg.png").c_str());
+    assets.ingredients[IngredientsTex::RottenFriedEgg] = LoadTexture((ingPath + "Rotten_fried_egg.png").c_str());
+
+    assets.ingredients[IngredientsTex::RawBacon] = LoadTexture((ingPath + "Raw_bacon.png").c_str());
+    assets.ingredients[IngredientsTex::Bacon] = LoadTexture((ingPath + "Bacon.png").c_str());
+    assets.ingredients[IngredientsTex::BurntBacon] = LoadTexture((ingPath + "Burnt_bacon.png").c_str());
+    assets.ingredients[IngredientsTex::RottenBacon] = LoadTexture((ingPath + "Rotten_bacon.png").c_str());
 }
 
 void drawGameplay(const Game& game){

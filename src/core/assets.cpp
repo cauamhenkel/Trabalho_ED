@@ -93,7 +93,11 @@ IngredientsTex::Tex getIngredientTexId(Ingredient ing){
         case IngredientState::HalfPreparedFlipped:
             return IngredientsTex::HalfCookedFlippedMeat;
         case IngredientState::Prepared:
-            return IngredientsTex::CookedMeat; 
+            return IngredientsTex::CookedMeat;
+        case IngredientState::Burnt:
+            return IngredientsTex::BurntMeat;
+        case IngredientState::Rotten:
+            return IngredientsTex::RottenMeat;
         }
         break;
 
@@ -105,6 +109,23 @@ IngredientsTex::Tex getIngredientTexId(Ingredient ing){
             return IngredientsTex::RawEgg;
         case IngredientState::Prepared:
             return IngredientsTex::FriedEgg;
+        case IngredientState::Burnt:
+            return IngredientsTex::BurntFriedEgg;
+        case IngredientState::Rotten:
+            return IngredientsTex::RottenFriedEgg;
+        }
+        break;
+    
+    case Ingredients::Bacon:
+        switch (ing.state){
+        case IngredientState::NeedPreparation:
+            return IngredientsTex::RawBacon;
+        case IngredientState::Prepared:
+            return IngredientsTex::Bacon;
+        case IngredientState::Burnt:
+            return IngredientsTex::BurntBacon;
+        case IngredientState::Rotten:
+            return IngredientsTex::RottenBacon;
         }
         break;
 
