@@ -14,7 +14,4 @@ void initializeMainMenuAssets(MainMenuAssets& assets);
 void drawMainMenu(const Game& game);
 void unloadMainMenuAssets(MainMenuAssets& assets);
 
-/* Funções gráficas auxiliares */
-void drawTitle(Texture2D titleTex);
-
 #endif

@@ -65,6 +65,7 @@ struct IngResize{
 struct GeneralAssets{
     Texture2D cursor {};
     Texture2D menuBackground {};
+    Texture2D title {};
 
     Font font {};
 };
@@ -81,8 +82,6 @@ struct GameplayAssets{
 };
 
 struct MainMenuAssets{
-    Texture2D title {};
-    
     ButtonTextures buttons[MMButtons::CountTex] {};
 };
 
@@ -108,5 +107,7 @@ void drawButtons(const Button* buttons, const ButtonTextures* texs, const int* t
 
 void drawIngredient(const Texture2D textures[], Ingredient ing, Vector2 pos, float width);
 void drawArrow(const Texture2D tex, bool reverse);
+
+void drawTitle(Texture2D titleTex, bool centerOfScreen = false);
 
 #endif

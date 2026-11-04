@@ -13,6 +13,7 @@ void initializeGeneralAssets(GeneralAssets& assets){
     
     assets.cursor = LoadTexture((path + "Cursor.png").c_str());
     assets.menuBackground = LoadTexture((path + "Menu_background.png").c_str());
+    assets.title = LoadTexture((path + "Title.png").c_str());
 
     assets.font = LoadFont("../assets/general_assets/Itim_Regular.ttf");
 }
@@ -64,6 +65,7 @@ void unloadAssets(Assets& assets){
 void unloadGeneralAssets(GeneralAssets& assets){
     UnloadTexture(assets.cursor);
     UnloadTexture(assets.menuBackground);
+    UnloadTexture(assets.title);
 
     UnloadFont(assets.font);
 }

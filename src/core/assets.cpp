@@ -193,3 +193,25 @@ void drawArrow(const Texture2D tex, bool reverse){
     }
     drawTexture(tex, dest, false, reverse);
 }
+
+void drawTitle(Texture2D titleTex, bool centerOfScreen){
+    constexpr float period {5.3f};                  // segundos por ciclo (o seu atual dura ~5,3 s a 60 FPS)
+    constexpr float maxAngle {4.0f};                // graus
+    const float maxGrow {Constants::YUnit * 2.4f};  // equivale aos ±16 px, mas escala com a tela
+
+    const float s {std::sin(2.0f * PI * (float)GetTime() / period)};   // varia de -1 a 1
+
+    const float height {Constants::YUnit * 30 + maxGrow * s};
+    const float width {widthFromHeight(titleTex, height)};
+
+    Rectangle dest {};
+    if (centerOfScreen){
+        dest = {Constants::ScreenWidth / 2.0f, Constants::YUnit * 20, width, height};
+    }
+    else{
+        dest = {Constants::XUnit * 25, Constants::YUnit * 20, width, height};
+    }
+
+    Vector2 origin {width / 2.0f, height / 2.0f};
+    DrawTexturePro(titleTex, {0.0f, 0.0f, (float)titleTex.width, (float)titleTex.height}, dest, origin, (-maxAngle * s), WHITE);
+}

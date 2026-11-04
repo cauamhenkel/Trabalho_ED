@@ -72,8 +72,6 @@ void processMainMenu(Game& game){
 void initializeMainMenuAssets(MainMenuAssets& assets){
     std::string path {"../assets/main_menu_assets/sprites/"};
 
-    assets.title = LoadTexture((path + "Title.png").c_str());
-
     assets.buttons[MMButtons::NewGameTex].normal = LoadTexture((path + "New_game.png").c_str());
     assets.buttons[MMButtons::NewGameTex].hovered = LoadTexture((path + "Hovered_new_game.png").c_str());
     assets.buttons[MMButtons::OptionsTex].normal = LoadTexture((path + "Options.png").c_str());
@@ -89,12 +87,13 @@ void initializeMainMenuAssets(MainMenuAssets& assets){
 }
 
 void drawMainMenu(const Game& game){
+    const GeneralAssets& gAssets {game.assets.generalAssets};
     const MainMenuAssets& assets {game.assets.mainMenuAssets};
-    Texture2D background {game.assets.generalAssets.menuBackground};
 
-    drawTexture(background, {0, 0, Constants::ScreenWidth, Constants::ScreenHeight}, false);
-
-    drawTitle(assets.title);
+    // desenha o fundo
+    drawTexture(gAssets.menuBackground, {0, 0, Constants::ScreenWidth, Constants::ScreenHeight}, false);
+    // desenha o titulo
+    drawTitle(gAssets.title);
 
     // basicamente eu transformo os indices Id (nome) em indices de textura, então ids diferentes podem ter mesma textura
     // tem que ficar na mesma ordem que o enum Id
@@ -111,8 +110,6 @@ void drawMainMenu(const Game& game){
 }
 
 void unloadMainMenuAssets(MainMenuAssets& assets){
-    UnloadTexture(assets.title);
-
     for (int i {0} ; i < MMButtons::CountTex ; ++i){
         UnloadTexture(assets.buttons[i].normal);
         UnloadTexture(assets.buttons[i].hovered);
@@ -120,17 +117,3 @@ void unloadMainMenuAssets(MainMenuAssets& assets){
 }
 
 /* Funções gráficas auxiliares */
-void drawTitle(Texture2D titleTex){
-    constexpr float period {5.3f};                  // segundos por ciclo (o seu atual dura ~5,3 s a 60 FPS)
-    constexpr float maxAngle {4.0f};                // graus
-    const float maxGrow {Constants::YUnit * 2.4f};  // equivale aos ±16 px, mas escala com a tela
-
-    const float s = std::sin(2.0f * PI * (float)GetTime() / period);   // varia de -1 a 1
-
-    const float height = Constants::YUnit * 30 + maxGrow * s;
-    const float width  = widthFromHeight(titleTex, height);
-
-    Rectangle dest {Constants::XUnit * 25, Constants::YUnit * 20, width, height};
-    Vector2 origin {width / 2.0f, height / 2.0f};
-    DrawTexturePro(titleTex, {0.0f, 0.0f, (float)titleTex.width, (float)titleTex.height}, dest, origin, (-maxAngle * s), WHITE);
-}
