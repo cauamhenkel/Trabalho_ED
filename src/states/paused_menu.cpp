@@ -23,10 +23,10 @@ void processPausedMenu(Game& game){
     updateButtons(buttons, PMButtons::Count);
 
     if (buttons[PMButtons::ReturnToGame].isClicked()){
-        game.gameState = GameState::InGame;
+        changeGameState(game, GameState::InGame);
     }
     if (buttons[PMButtons::ReturnToMenu].isClicked()){
-        game.gameState = GameState::MainMenu;
+        changeGameState(game, GameState::MainMenu);
     }
     if (buttons[PMButtons::Exit].isClicked()){
         game.exitGame = true;
@@ -39,10 +39,13 @@ void initializePausedMenuAssets(PausedMenuAssets& assets){
 
     assets.buttons[PMButtons::ReturnToGameTex].normal = LoadTexture((path + "Return_to_game.png").c_str());
     assets.buttons[PMButtons::ReturnToGameTex].hovered = LoadTexture((path + "Hovered_return_to_game.png").c_str());
+    assets.buttons[PMButtons::ReturnToGameTex].pressed = LoadTexture((path + "Pressed_return_to_game.png").c_str());
     assets.buttons[PMButtons::ReturnToMenuTex].normal = LoadTexture((path + "Return_to_menu.png").c_str());
     assets.buttons[PMButtons::ReturnToMenuTex].hovered = LoadTexture((path + "Hovered_return_to_menu.png").c_str());
+    assets.buttons[PMButtons::ReturnToMenuTex].pressed = LoadTexture((path + "Pressed_return_to_menu.png").c_str());
     assets.buttons[PMButtons::ExitTex].normal = LoadTexture((path + "Exit.png").c_str());
     assets.buttons[PMButtons::ExitTex].hovered = LoadTexture((path + "Hovered_exit.png").c_str());
+    assets.buttons[PMButtons::ExitTex].pressed = LoadTexture((path + "Pressed_exit.png").c_str());
 }
 
 void drawPausedMenu(const Game& game){
@@ -66,5 +69,6 @@ void unloadPausedMenuAssets(PausedMenuAssets& assets){
     for (int i {0} ; i < PMButtons::CountTex ; ++i){
         UnloadTexture(assets.buttons[i].normal);
         UnloadTexture(assets.buttons[i].hovered);
+        UnloadTexture(assets.buttons[i].pressed);
     }
 }

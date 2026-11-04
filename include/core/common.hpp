@@ -21,7 +21,7 @@ namespace Constants{
     inline constexpr float XUnit {ScreenWidth / 100.0f};
     inline constexpr float YUnit {ScreenHeight / 100.0f};
 
-    inline constexpr int BurgerMaxSize {8}; // numero de elementos no hamburger
+    inline constexpr int BurgerMaxSize {50}; // numero de elementos no hamburger, por enquanto ta podendo meio que ilimitado
     inline constexpr int HeapMaxSize {8};
 
     inline constexpr int MaxStamina {10};

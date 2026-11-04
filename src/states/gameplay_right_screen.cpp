@@ -6,6 +6,7 @@ void processRightScreen(Game& game){
     Vector2 mousePos {GetMousePosition()};
     if (mousePos.x < Constants::XUnit * 5 && mousePos.y < Constants::ScreenHeight /2.0f && IsMouseButtonPressed(MOUSE_BUTTON_LEFT)){
         game.gameData.currentScreen = GameplayState::MainScreen;
+        return; // o clique já foi usado para trocar de tela, não pode também clicar em um botão
     }
 }
 

@@ -55,6 +55,7 @@ namespace CounterTopsTex{
 struct ButtonTextures{
     Texture2D normal {};
     Texture2D hovered {};
+    Texture2D pressed {};
 };
 
 struct IngResize{
@@ -99,6 +100,7 @@ float widthFromHeight(Texture2D tex, float height);
 float heightFromWidth(Texture2D tex, float width);
 
 IngredientsTex::Tex getIngredientTexId(Ingredient ing);
+Texture2D getButtonTex(const Button& button, const ButtonTextures& tex);
 Texture2D getIngredientTex(const Texture2D textures[], Ingredient ing);
 Texture2D getCounterTopTex(const Texture2D textures[], int numElements, int id);
 

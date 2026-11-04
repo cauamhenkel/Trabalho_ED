@@ -109,4 +109,11 @@ void destroyGame(Game& game){
     game.history.destroy();
 }
 
+/* Função auxiliar do gameData.hpp */
+void changeGameState(Game& game, GameState newState){
+    resetButtons(game.buttons.mainMenuButtons, MMButtons::Count);
+    resetButtons(game.buttons.pausedMenuButtons, PMButtons::Count);
+    resetButtons(game.buttons.historyButtons, HistoryButtons::Count);
 
+    game.gameState = newState;
+}

@@ -60,4 +60,8 @@ struct Game{
     std::ofstream historyFile {}; // arquivo para escrever as novas pontuações
 };
 
+// Ponto único para trocar de gameState (definida em game.cpp).
+// Limpa hovered/pressed dos botões dos menus para que a tela que entra não apareça com o visual da última vez que foi aberta.
+void changeGameState(Game& game, GameState newState);
+
 #endif

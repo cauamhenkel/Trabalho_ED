@@ -52,9 +52,9 @@ void initializeGameplayStructs(GameData& gameData){
 }
 
 void processGameplay(Game& game){
-
     if (IsKeyPressed(KEY_TAB)){
-        game.gameState = GameState::PauseMenu;
+        changeGameState(game, GameState::PauseMenu);
+        return; // pausou: o resto do quadro (cliques, etc.) não deve ser processado
     }
     // processa só as coisas dessa tela
     switch (game.gameData.currentScreen){
@@ -104,6 +104,7 @@ void initializeGameplayAssets(GameplayAssets& assets){
 
     assets.ingredients[IngredientsTex::TopBread] = LoadTexture((ingPath + "Top_bread.png").c_str());
     assets.ingredients[IngredientsTex::BottomBread] = LoadTexture((ingPath + "Bottom_bread.png").c_str());
+    assets.ingResizes[IngredientsTex::BottomBread] = {0.8f, 0.3f};
     assets.ingredients[IngredientsTex::KetchupBottle] = LoadTexture((ingPath + "Ketchup_bottle.png").c_str());
     assets.ingredients[IngredientsTex::Ketchup] = LoadTexture((ingPath + "Ketchup.png").c_str());
     assets.ingredients[IngredientsTex::MustardBottle] = LoadTexture((ingPath + "Mustard_bottle.png").c_str());

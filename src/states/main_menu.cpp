@@ -45,23 +45,23 @@ void processMainMenu(Game& game){
     updateButtons(buttons, MMButtons::Count);
 
     if (buttons[MMButtons::NewGame].isClicked()){
-        game.gameState = GameState::InGame;
+        changeGameState(game, GameState::InGame);
         game.gameData.currentScreen = GameplayState::MainScreen;
         initializeGameplayStructs(game.gameData);
     }
     if (buttons[MMButtons::Options].isClicked()){
-        game.gameState = GameState::Options;
+        changeGameState(game, GameState::Options);
     }
     if (buttons[MMButtons::HowToPlay].isClicked()){
-        game.gameState = GameState::HowToPlay;
+        changeGameState(game, GameState::HowToPlay);
     }
     if (buttons[MMButtons::History].isClicked()){
-        game.gameState = GameState::History;
+        changeGameState(game, GameState::History);
         sortHistory(game.history, game.logFile);
         game.history.start = 0; // inicia a ler os nomes do 0
     }
     if (buttons[MMButtons::Credits].isClicked()){
-        game.gameState = GameState::Credits;
+        changeGameState(game, GameState::Credits);
     }
     if (buttons[MMButtons::Exit].isClicked()){
         game.exitGame = true;
@@ -74,16 +74,22 @@ void initializeMainMenuAssets(MainMenuAssets& assets){
 
     assets.buttons[MMButtons::NewGameTex].normal = LoadTexture((path + "New_game.png").c_str());
     assets.buttons[MMButtons::NewGameTex].hovered = LoadTexture((path + "Hovered_new_game.png").c_str());
+    assets.buttons[MMButtons::NewGameTex].pressed = LoadTexture((path + "Pressed_new_game.png").c_str());
     assets.buttons[MMButtons::OptionsTex].normal = LoadTexture((path + "Options.png").c_str());
     assets.buttons[MMButtons::OptionsTex].hovered = LoadTexture((path + "Hovered_options.png").c_str());
+    assets.buttons[MMButtons::OptionsTex].pressed = LoadTexture((path + "Pressed_options.png").c_str());
     assets.buttons[MMButtons::HowToPlayTex].normal = LoadTexture((path + "How_to_play.png").c_str());
     assets.buttons[MMButtons::HowToPlayTex].hovered = LoadTexture((path + "Hovered_how_to_play.png").c_str());
+    assets.buttons[MMButtons::HowToPlayTex].pressed = LoadTexture((path + "Pressed_how_to_play.png").c_str());
     assets.buttons[MMButtons::HistoryTex].normal = LoadTexture((path + "History.png").c_str());
     assets.buttons[MMButtons::HistoryTex].hovered = LoadTexture((path + "Hovered_history.png").c_str());
+    assets.buttons[MMButtons::HistoryTex].pressed = LoadTexture((path + "Pressed_history.png").c_str());
     assets.buttons[MMButtons::CreditsTex].normal = LoadTexture((path + "Credits.png").c_str());
     assets.buttons[MMButtons::CreditsTex].hovered = LoadTexture((path + "Hovered_credits.png").c_str());
+    assets.buttons[MMButtons::CreditsTex].pressed = LoadTexture((path + "Pressed_credits.png").c_str());
     assets.buttons[MMButtons::ExitTex].normal = LoadTexture((path + "Exit.png").c_str());
     assets.buttons[MMButtons::ExitTex].hovered = LoadTexture((path + "Hovered_exit.png").c_str());
+    assets.buttons[MMButtons::ExitTex].pressed = LoadTexture((path + "Pressed_exit.png").c_str());
 }
 
 void drawMainMenu(const Game& game){
@@ -113,6 +119,7 @@ void unloadMainMenuAssets(MainMenuAssets& assets){
     for (int i {0} ; i < MMButtons::CountTex ; ++i){
         UnloadTexture(assets.buttons[i].normal);
         UnloadTexture(assets.buttons[i].hovered);
+        UnloadTexture(assets.buttons[i].pressed);
     }
 }
 

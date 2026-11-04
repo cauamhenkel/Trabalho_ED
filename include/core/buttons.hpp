@@ -6,9 +6,14 @@
 struct Button{
     Rectangle bounds {};
     bool hovered {false};
+    bool pressed {false};
+    double lastTimeClicked {};
 
-    void update();
-    bool isClicked() const;
+    void update(bool interactive = true);
+    bool isClicked();
+
+    // Limpa hovered/pressed sem mexer nos bounds
+    void reset();
 };
 
 /* Structs para botões */
@@ -74,6 +79,7 @@ struct GameplayButtons{
 };
 
 /* Funções auxiliares */
-void updateButtons(Button* buttons, int count);
+void updateButtons(Button* buttons, int count, bool interactive = true);
+void resetButtons(Button* buttons, int count);
 
 #endif

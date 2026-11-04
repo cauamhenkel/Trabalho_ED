@@ -88,9 +88,11 @@ void processMainScreen(Game& game){
     Vector2 mousePos {GetMousePosition()};
     if (mousePos.x < Constants::XUnit * 5 && mousePos.y < Constants::ScreenHeight /2.0f && IsMouseButtonPressed(MOUSE_BUTTON_LEFT)){
         game.gameData.currentScreen = GameplayState::LeftScreen;
+        return; // o clique já foi usado para trocar de tela, não pode também clicar em um botão
     }
     if (mousePos.x > Constants::XUnit * 95 && mousePos.y < Constants::ScreenHeight /2.0f && IsMouseButtonPressed(MOUSE_BUTTON_LEFT)){
         game.gameData.currentScreen = GameplayState::RightScreen;
+        return; // o clique já foi usado para trocar de tela, não pode também clicar em um botão
     }
     
     processBreads(game);
@@ -119,7 +121,7 @@ void processBreads(Game& game){
     for (int i {0} ; i < Breads::Count ; ++i){
         if (buttons[i].isClicked()){
             if (hand.ingredient == Ingredients::None){
-                hand.ingredient = breads[i];
+                hand = {breads[i], IngredientState::Prepared, 0};
             }
             else if (hand.ingredient == breads[i]){
                 hand.ingredient = Ingredients::None;

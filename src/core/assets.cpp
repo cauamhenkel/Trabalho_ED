@@ -9,6 +9,18 @@ float heightFromWidth(Texture2D tex, float width){
     return width * (float)tex.height / (float)tex.width;
 }
 
+Texture2D getButtonTex(const Button& button, const ButtonTextures& tex){
+    if (button.pressed){
+        return tex.pressed;
+    }
+    else if (button.hovered){
+        return tex.hovered;
+    }
+    else{
+        return tex.normal;
+    }
+}
+
 IngredientsTex::Tex getIngredientTexId(Ingredient ing){
     switch (ing.ingredient){
     case Ingredients::TopBread:
@@ -166,8 +178,7 @@ void drawButtons(const Button* buttons, const ButtonTextures* texs, const int* t
     // Isso é feito para que Ids diferentes possam ter a mesma textura e ambos os vetores possam ter tamanhos diferentes 
     // Tambem é feito para poder dar nomes diferentes para cada botao/textura
     for (int i {0} ; i < count ; ++i){
-        const ButtonTextures& t = texs[texOf[i]];
-        drawTexture(buttons[i].hovered ? t.hovered : t.normal, buttons[i].bounds, false);
+        drawTexture(getButtonTex(buttons[i], texs[texOf[i]]), buttons[i].bounds);
     }
 }
 

@@ -34,7 +34,7 @@ void processHistory(Game& game){
     History& hist {game.history};
     
     if (buttons[HistoryButtons::BackToMenu].isClicked()){
-        game.gameState = GameState::MainMenu;
+        changeGameState(game, GameState::MainMenu);
     }
     if (buttons[HistoryButtons::FirstPage].isClicked()){
         hist.start = 0;
@@ -62,12 +62,15 @@ void initializeHistoryAssets(HistoryAssets& assets){
 
     assets.namesBackground = LoadTexture((path + "Names_background.png").c_str());
 
-    assets.buttons[HistoryButtons::NextPageTex].normal = LoadTexture((path + "Next_page_button.png").c_str());
-    assets.buttons[HistoryButtons::NextPageTex].hovered = LoadTexture((path + "Next_page_hovered_button.png").c_str());
-    assets.buttons[HistoryButtons::LastPagetex].normal = LoadTexture((path + "Last_page_button.png").c_str());
-    assets.buttons[HistoryButtons::LastPagetex].hovered = LoadTexture((path + "Last_page_hovered_button.png").c_str());
+    assets.buttons[HistoryButtons::NextPageTex].normal = LoadTexture((path + "Next_page.png").c_str());
+    assets.buttons[HistoryButtons::NextPageTex].hovered = LoadTexture((path + "Hovered_next_page.png").c_str());
+    assets.buttons[HistoryButtons::NextPageTex].pressed = LoadTexture((path + "Pressed_next_page.png").c_str());
+    assets.buttons[HistoryButtons::LastPagetex].normal = LoadTexture((path + "Last_page.png").c_str());
+    assets.buttons[HistoryButtons::LastPagetex].hovered = LoadTexture((path + "Hovered_last_page.png").c_str());
+    assets.buttons[HistoryButtons::LastPagetex].pressed = LoadTexture((path + "Pressed_last_page.png").c_str());
     assets.buttons[HistoryButtons::BackToMenuTex].normal = LoadTexture((path + "Back_to_menu.png").c_str());
     assets.buttons[HistoryButtons::BackToMenuTex].hovered = LoadTexture((path + "Hovered_back_to_menu.png").c_str());
+    assets.buttons[HistoryButtons::BackToMenuTex].pressed = LoadTexture((path + "Pressed_return_to_menu.png").c_str());
 }
 
 void drawHistory(const Game& game){
@@ -136,7 +139,7 @@ void drawHistory(const Game& game){
     bool reverses[] {true, true, false, false, false};
     
     for (int i {0} ; i < HistoryButtons::Count ; ++i){
-        Texture2D tex {buttons[i].hovered ? buttonTexs[texOf[i]].hovered : buttonTexs[texOf[i]].normal};
+        Texture2D tex {getButtonTex(buttons[i], buttonTexs[texOf[i]])};
         drawTexture(tex, buttons[i].bounds, false, reverses[i]);
     }
 }
@@ -144,9 +147,10 @@ void drawHistory(const Game& game){
 void unloadHistoryAssets(HistoryAssets& assets){
     UnloadTexture(assets.namesBackground);
 
-    for (int i {0} ; i < HistoryButtons::Count ; ++i){
+    for (int i {0} ; i < HistoryButtons::CountTex ; ++i){
         UnloadTexture(assets.buttons[i].normal);
         UnloadTexture(assets.buttons[i].hovered);
+        UnloadTexture(assets.buttons[i].pressed);
     }
 }
 
