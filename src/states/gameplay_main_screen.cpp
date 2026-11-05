@@ -345,7 +345,7 @@ void drawPerishables(const Game& game){
         Rectangle bounds {game.buttons.gameplayButtons.perishables[i].bounds};
         float posX {bounds.x};
         float initPosY {bounds.y + bounds.height};
-        float accHeight {Constants::YUnit * 1.5f};
+        float accHeight {Constants::YUnit};
 
         // desenha um prato
         float plateHeight {heightFromWidth(plateTex, bounds.width)};
