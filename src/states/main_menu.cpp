@@ -18,25 +18,25 @@ void initializeMainMenuButtons(Button buttons[], MainMenuAssets& assets){
     // primeira linha de botoes
     float firstRowHeight {heightFromWidth(assets.buttons[MMButtons::NewGameTex].normal, bigButtonWidth)};
     float initYPos {Constants::YUnit * 40};
-    buttons[MMButtons::NewGame] = {bigButtonLeftMargin, initYPos, bigButtonWidth, firstRowHeight};
+    buttons[MMButtons::NewGame].bounds = {bigButtonLeftMargin, initYPos, bigButtonWidth, firstRowHeight};
     
     // botoes da segunda e terceira linha tem a mesma altura
     float secondAndThirdRowHeight {heightFromWidth(assets.buttons[MMButtons::OptionsTex].normal, smallButtonWidth)};
     
     // segunda linha de botoes
     float secondRowPosY {(initYPos + firstRowHeight + yMargin)};
-    buttons[MMButtons::Options] = {smallButtonLeftMargin, secondRowPosY, smallButtonWidth, secondAndThirdRowHeight};
-    buttons[MMButtons::HowToPlay] = {rightSmallButtonsXPos, secondRowPosY, smallButtonWidth, secondAndThirdRowHeight};
+    buttons[MMButtons::Options].bounds = {smallButtonLeftMargin, secondRowPosY, smallButtonWidth, secondAndThirdRowHeight};
+    buttons[MMButtons::HowToPlay].bounds = {rightSmallButtonsXPos, secondRowPosY, smallButtonWidth, secondAndThirdRowHeight};
 
     // terceira linha de botoes
     float thirdRowPosY {secondRowPosY + secondAndThirdRowHeight + yMargin};
-    buttons[MMButtons::History] = {smallButtonLeftMargin, thirdRowPosY, smallButtonWidth, secondAndThirdRowHeight};
-    buttons[MMButtons::Credits] = {rightSmallButtonsXPos, thirdRowPosY, smallButtonWidth, secondAndThirdRowHeight};
+    buttons[MMButtons::History].bounds = {smallButtonLeftMargin, thirdRowPosY, smallButtonWidth, secondAndThirdRowHeight};
+    buttons[MMButtons::Credits].bounds = {rightSmallButtonsXPos, thirdRowPosY, smallButtonWidth, secondAndThirdRowHeight};
 
     // quarta linha de botoes
     float forthRowHeight {heightFromWidth(assets.buttons[MMButtons::ExitTex].normal, bigButtonWidth)};
     float forthRowPosY {thirdRowPosY + secondAndThirdRowHeight + yMargin};
-    buttons[MMButtons::Exit] = {bigButtonLeftMargin, forthRowPosY, bigButtonWidth, forthRowHeight};
+    buttons[MMButtons::Exit].bounds = {bigButtonLeftMargin, forthRowPosY, bigButtonWidth, forthRowHeight};
 }
 
 void processMainMenu(Game& game){

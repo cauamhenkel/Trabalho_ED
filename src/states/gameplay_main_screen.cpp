@@ -27,8 +27,7 @@ void initializeBottles(Button buttons[], GameplayAssets& assets){
     float accHeight {0};
 
     for (int i {0} ; i < Bottles::Count ; ++i){
-        Rectangle bounds {posX, initPosY + accHeight, width, height};
-        buttons[i].bounds = bounds;
+        buttons[i].bounds = {posX, initPosY + accHeight, width, height};
 
         accHeight += height + Constants::YUnit;
     }
@@ -349,7 +348,8 @@ void drawPerishables(const Game& game){
         float accHeight {Constants::YUnit * 1.5f};
 
         // desenha um prato
-        drawTexture(plateTex, {posX, initPosY - plateTex.height, bounds.width, heightFromWidth(plateTex, bounds.width)}, false);
+        float plateHeight {heightFromWidth(plateTex, bounds.width)};
+        drawTexture(plateTex, {posX, initPosY - plateHeight, bounds.width, heightFromWidth(plateTex, bounds.width)}, false);
 
         for (int j {piles[i].size - 1} ; j >= 0 ; --j){
             Ingredient ing {piles[i].arr[j]};

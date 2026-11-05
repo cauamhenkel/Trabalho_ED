@@ -96,6 +96,14 @@ namespace Bottles{
     };
 }
 
+namespace Clients{
+    enum Id{
+        Client1,
+        Client2,
+        Count
+    };
+}
+
 namespace CounterTops{
     enum Id{
         Lettuce,
@@ -139,8 +147,10 @@ struct Ingredient{
 };
 
 struct Client{
-    int patience {};
     Order order {};
+    int patience {};
+    int id {};
+    double timeOfDeliver {}; // basicamente um tempo que ele ainda fica depois de receber a entrega e fica felizinho
     bool valid {true};
 };
 

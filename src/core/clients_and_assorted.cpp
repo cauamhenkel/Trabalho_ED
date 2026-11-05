@@ -25,6 +25,7 @@ void addRandomClientToQueue(Queue& q, std::mt19937& rng, std::uniform_int_distri
     Client c;
     c.valid=true;
     c.patience=patienceRange(rng);
+    c.id;
     c.order.code=-1;
     bool hit {};
     while(c.order.code==-1){

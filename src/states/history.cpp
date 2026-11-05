@@ -13,16 +13,16 @@ void initializeHystoryButtons(Button buttons[], HistoryAssets& assets){
     float width {widthFromHeight(assets.buttons[HistoryButtons::NextPageTex].normal, height)};
     
     float ppPosX = center - btmWidth / 2.0f - buttonDist - width;
-    buttons[HistoryButtons::PrevPage] = {ppPosX, posY, width, height};
+    buttons[HistoryButtons::PrevPage].bounds = {ppPosX, posY, width, height};
 
     float fpPosX = ppPosX - buttonDist - width;
-    buttons[HistoryButtons::FirstPage] = {fpPosX, posY, width, height};
+    buttons[HistoryButtons::FirstPage].bounds = {fpPosX, posY, width, height};
 
     float npPosX = center + btmWidth / 2.0f + buttonDist;
-    buttons[HistoryButtons::NextPage] = {npPosX, posY, width, height};
+    buttons[HistoryButtons::NextPage].bounds = {npPosX, posY, width, height};
 
     float lpPosX = npPosX + buttonDist + width;
-    buttons[HistoryButtons::LastPage] = {lpPosX, posY, width, height};
+    buttons[HistoryButtons::LastPage].bounds = {lpPosX, posY, width, height};
 }
 
 void processHistory(Game& game){
