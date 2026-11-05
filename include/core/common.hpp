@@ -98,6 +98,7 @@ namespace Bottles{
 
 namespace Clients{
     enum Id{
+        Start,
         Client1,
         Client2,
         Count
