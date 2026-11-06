@@ -7,6 +7,7 @@
 void initializeBreads(Button buttons[], GameplayAssets& assets);
 void initializeBottles(Button buttons[], GameplayAssets& assets);
 void initializeCounterTops(Button buttons[], GameplayAssets& assets);
+void initializeDeliverBells(Button buttons[], GameplayAssets& assets);
 void initializePerishablePiles(Button buttons[], GameplayAssets& assets);
 void initializePlates(Button buttons[], GameplayAssets& assets);
 
@@ -16,6 +17,7 @@ void updateMainScreenButtons(GameplayButtons& buttons);
 void processBreads(Game& game);
 void processBottles(Game& game);
 void processCounterTops(Game& game);
+void processDeliverBells(Game& game);
 void processPerishables(Game& game);
 void processPlates(Game& game);
 
@@ -25,12 +27,12 @@ void drawMainScreen(const Game& game);
 void drawBackground(const Game& game);
 void drawClients(const Game& game);
 void drawCounter(const Game& game);
-void drawDeliverBells(const Game& game);
 
 void drawBreads(const Game& game);
 void drawBottles(const Game& game);
 void drawBurgers(const Game& game);
 void drawCounterTops(const Game& game);
+void drawDeliverBells(const Game& game);
 void drawPerishables(const Game& game);
 
 /* Funções auxliares lógicas */

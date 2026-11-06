@@ -74,7 +74,7 @@ struct GameplayButtons{
     Button breads[Breads::Count] {};
     Button bottles[Bottles::Count] {};
     Button counterTops[CounterTops::Count] {};
-    Button deliverBell[Clients::Count] {};
+    Button deliverBells[Constants::ClientsBeingServed] {};
     Button perishables[Perishables::Count] {};
     Button plates[Plates::Count] {};
 };

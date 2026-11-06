@@ -5,6 +5,7 @@ void initializeGameplayButtons(GameplayButtons& buttons, GameplayAssets& assets)
     initializeBreads(buttons.breads, assets);
     initializeBottles(buttons.bottles, assets);
     initializeCounterTops(buttons.counterTops, assets);
+    initializeDeliverBells(buttons.deliverBells, assets);
     initializePerishablePiles(buttons.perishables, assets);
     initializePlates(buttons.plates, assets); 
 }

@@ -50,11 +50,25 @@ void initializeCounterTops(Button buttons[], GameplayAssets& assets){
     }
 }
 
+void initializeDeliverBells(Button buttons[], GameplayAssets& assets){
+    float posY {Constants::YUnit * 40};
+    float center {Constants::ScreenWidth / 2.0f};
+    float width {Constants::XUnit * 5};
+    float height {heightFromWidth(assets.bell, width)};
+    float bellDist {Constants::XUnit * 20};
+
+    buttons[Clients::Center].bounds = {center - width / 2.0f, posY, width, height};
+    
+    buttons[Clients::Left].bounds = {center - width / 2.0f - bellDist - width, posY, width, height};
+    
+    buttons[Clients::Right].bounds = {center + width / 2.0f + bellDist, posY, width, height};
+}
+
 void initializePerishablePiles(Button buttons[], GameplayAssets& assets){
     float width {Constants::XUnit * 7};
     float height {Constants::YUnit * 25};
     float initPosX {Constants::XUnit * 70};
-    float posY {Constants::YUnit * 40};
+    float posY {Constants::YUnit * 46};
     float pilesDist {Constants::XUnit * 3};
 
     for (int i {0} ; i < Perishables::Count ; ++i){
@@ -92,15 +106,17 @@ void processMainScreen(Game& game){
         game.gameData.currentScreen = GameplayState::RightScreen;
         return; // o clique já foi usado para trocar de tela, não pode também clicar em um botão
     }
-    
+
     processBreads(game);
     processBottles(game);
     processCounterTops(game);
+    processDeliverBells(game);
     processPerishables(game);
     processPlates(game);
 }
 
 void updateMainScreenButtons(GameplayButtons& buttons){
+    updateButtons(buttons.deliverBells, Constants::ClientsBeingServed);
     updateButtons(buttons.breads, Breads::Count);
     updateButtons(buttons.bottles, Bottles::Count);
     updateButtons(buttons.counterTops, CounterTops::Count);
@@ -184,6 +200,16 @@ void processCounterTops(Game& game){
     }
 }
 
+void processDeliverBells(Game& game){
+    Button* bells {game.buttons.gameplayButtons.deliverBells};
+    
+    for (int i {0} ; i < Constants::ClientsBeingServed ; ++i){
+        if (bells[i].isClicked()){
+            // entregar o hamburguer correto baseado em i
+        }
+    }
+}
+
 void processPerishables(Game& game){
     Button* buttons {game.buttons.gameplayButtons.perishables};
     MinHeap* piles {game.gameData.perishablePiles};
@@ -260,12 +286,12 @@ void drawMainScreen(const Game& game){
     drawBackground(game);
     drawClients(game);
     drawCounter(game);
-    drawDeliverBells(game);
 
     drawBreads(game);
     drawBottles(game);
     drawBurgers(game);
     drawCounterTops(game);
+    drawDeliverBells(game);
     drawPerishables(game);
 
     // desenha as setas para mudar de tela
@@ -340,10 +366,6 @@ void drawCounter(const Game& game){
     drawTexture(tex, dest);
 }
 
-void drawDeliverBells(const Game& game){
-
-}
-
 void drawBreads(const Game& game){
     const Texture2D* texs {game.assets.gameplayAssets.breads};
     const Button* buttons {game.buttons.gameplayButtons.breads};
@@ -396,6 +418,15 @@ void drawCounterTops(const Game& game){
         Rectangle bounds {game.buttons.gameplayButtons.counterTops[i].bounds};
         Rectangle dest {bounds.x, bounds.y, bounds.width, heightFromWidth(tex, bounds.width)};
         drawTexture(tex, dest, false);
+    }
+}
+
+void drawDeliverBells(const Game& game){
+    const Button* buttons {game.buttons.gameplayButtons.deliverBells};
+    Texture2D tex {game.assets.gameplayAssets.bell};
+    
+    for (int i {0} ; i < Constants::ClientsBeingServed ; i++){
+        drawTexture(tex, buttons[i].bounds);
     }
 }
 
