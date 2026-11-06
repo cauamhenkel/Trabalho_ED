@@ -12,20 +12,20 @@ std::mt19937 seedAvlGenerator(unsigned int seed){
     return std::mt19937(seed);
 }
 
-void generateQueueOfClients(Queue& q, std::mt19937& rng, std::uniform_int_distribution<int> patienceRange, int quantity, Orders& avl, HashMap& map){
+void generateQueueOfClients(Queue& q, std::mt19937& rng, std::uniform_int_distribution<int> patienceRange, std::uniform_int_distribution<int> clientAssetsRange, int quantity, Orders& avl, HashMap& map){
     std::uniform_int_distribution<int> treeRange(std::max(avl.minValue, Constants::ValMinOrders), std::min(avl.maxValue, Constants::ValMaxOrders));
     q.init();
 
     for(int i=0; i<quantity; i++){
-        addRandomClientToQueue(q, rng, treeRange, patienceRange, avl, map);
+        addRandomClientToQueue(q, rng, treeRange, patienceRange, clientAssetsRange, avl, map);
     }
 }
 
-void addRandomClientToQueue(Queue& q, std::mt19937& rng, std::uniform_int_distribution<int> treeRange, std::uniform_int_distribution<int> patienceRange, Orders& avl, HashMap& map){
+void addRandomClientToQueue(Queue& q, std::mt19937& rng, std::uniform_int_distribution<int> treeRange, std::uniform_int_distribution<int> patienceRange, std::uniform_int_distribution<int> clientAssetsRange, Orders& avl, HashMap& map){
     Client c;
     c.valid=true;
     c.patience=patienceRange(rng);
-    c.id;
+    c.id=clientAssetsRange(rng);
     c.order.code=-1;
     bool hit {};
     while(c.order.code==-1){

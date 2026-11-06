@@ -15,12 +15,14 @@ void initializeGameplayStructs(GameData& gameData){
     std::random_device rd;
     std::mt19937 rng=seedAvlGenerator(rd());
     std::uniform_int_distribution<int> patience(Constants::ValMinPatiance, Constants::ValMaxPatiance);
-    generateQueueOfClients(gameData.clients, rng, patience, Constants::NumOfClients, gameData.orders, gameData.cache);
+    std::uniform_int_distribution<int> clientIds(0, Clients::Id::Count - 1);
+    generateQueueOfClients(gameData.clients, rng, patience, clientIds, Constants::NumOfClients, gameData.orders, gameData.cache);
     for(int i=0; i < Constants::ClientsBeingServed; i++){
         moveNextClientToCurrent(gameData.clients, gameData.currentClients, i);
         std::cout<<"Client "<<i<<": "<<"\n";
         std::cout<<"\tPatience: "<<gameData.currentClients[i].patience<<'\n';
         std::cout<<"\tValid: "<<gameData.currentClients[i].valid<<'\n';
+        std::cout<<"\tId: "<<gameData.currentClients[i].id<<'\n';
         std::cout<<"\tOrder: "<<"\n";
         std::cout<<"\t\tCode: "<<gameData.currentClients[i].order.code<<'\n';
         std::cout<<"\t\tString: "<<gameData.currentClients[i].order.order<<'\n';
