@@ -9,6 +9,7 @@
 #include <functional>
 #include <iostream>
 #include <string>
+#include <string_view>
 #include <random>
 
 #include "raylib.h"
@@ -29,6 +30,7 @@ namespace Constants{
     inline constexpr int ClientsBeingServed {3};
     inline constexpr int NumOfClients {20};
 
+    inline constexpr int patianceForRage {3};
     inline constexpr int ValMinPatiance {6};
     inline constexpr int ValMaxPatiance {16};
     inline constexpr int ValMinOrders {20};
@@ -98,9 +100,14 @@ namespace Bottles{
 
 namespace Clients{
     enum Id{
-        Client1,
-        Client2,
+        HollowKnight,
+        //Porrento,
         Count
+    };
+    enum Pos{
+        Left,
+        Center,
+        Right
     };
 }
 

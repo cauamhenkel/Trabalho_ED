@@ -21,7 +21,11 @@ void processPlates(Game& game);
 
 /* Funções gráficas */
 void drawMainScreen(const Game& game);
+
 void drawBackground(const Game& game);
+void drawClients(const Game& game);
+void drawCounter(const Game& game);
+void drawDeliverBells(const Game& game);
 
 void drawBreads(const Game& game);
 void drawBottles(const Game& game);
@@ -34,5 +38,6 @@ bool isUnlimited(int counterTop);
 
 /* Funções auxiliares gráficas */
 void drawBurger(const Hamburger& burger, const Texture2D textures[], const IngResize resizes[], float width, float initPosY, float center);
+void drawOrder(const std::string_view order, const Texture2D textures[], const IngResize resizes[], float width, float initPosY, float center);
 
 #endif

@@ -21,6 +21,17 @@ Texture2D getButtonTex(const Button& button, const ButtonTextures& tex){
     }
 }
 
+Texture2D getClientTex(const Client& client, const ClientTextures& tex){
+    // se tem algum tempo de quando foi entregue então foi entregue
+    if (client.timeOfDeliver > 0){
+        return tex.happy;
+    }
+    else if (client.patience <= Constants::patianceForRage){
+        return tex.angry;
+    }
+    return tex.normal;
+}
+
 IngredientsTex::Tex getIngredientTexId(Ingredient ing){
     switch (ing.ingredient){
     case Ingredients::TopBread:

@@ -12,6 +12,7 @@ void processLeftScreen(Game& game){
 
 /* Funções gráficas */
 void drawLeftScreen(const Game& game){
+    drawCounter(game);
     // desenha a seta para mudar de tela
     Vector2 mousePos {GetMousePosition()};
     if (mousePos.x > Constants::XUnit * 95 && mousePos.y < Constants::ScreenHeight /2.0f){

@@ -52,4 +52,9 @@ não apenas entre caracteres, mas dando pontos diferentes para cada estado do in
 provavelmente vai ser no processMainMenu()
 - tambem tem que salvar informações toda vez que sai do jogo para o menu
 
+///////////////////////////////////////////////////////
+Basicamente no gameplay initButtons algo assim tem que iniciar o bounds do sininho 
+tem imagem de referencia para ter uma ideia
+depois é só desenhar e adicionar interação
+
 */

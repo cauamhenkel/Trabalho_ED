@@ -65,6 +65,12 @@ struct ButtonTextures{
     Texture2D pressed {};
 };
 
+struct ClientTextures{
+    Texture2D normal {};
+    Texture2D happy {};
+    Texture2D angry {};
+};
+
 struct IngResize{
     float widthScale {0.8f};   // fração da largura do prato (picles, por exemplo, < 1)
     float step {0.2f};         // fração da altura desenhada que a próxima camada sobe
@@ -81,8 +87,13 @@ struct GeneralAssets{
 struct GameplayAssets{
     Texture2D arrow {};
     Texture2D background {};
+    Texture2D counter {};
     Texture2D plate {};
-
+    
+    Texture2D bell {};
+    Texture2D speechBubble {};
+    ClientTextures clients[Clients::Count] {};
+    
     Texture2D breads[Breads::Count] {};
     Texture2D ingredients[IngredientsTex::Count] {};
     IngResize ingResizes[IngredientsTex::Count] {};
@@ -108,6 +119,7 @@ float heightFromWidth(Texture2D tex, float width);
 
 IngredientsTex::Tex getIngredientTexId(Ingredient ing);
 Texture2D getButtonTex(const Button& button, const ButtonTextures& tex);
+Texture2D getClientTex(const Client& client, const ClientTextures& tex);
 Texture2D getIngredientTex(const Texture2D textures[], Ingredient ing);
 Texture2D getCounterTopTex(const Texture2D textures[], int numElements, int id);
 

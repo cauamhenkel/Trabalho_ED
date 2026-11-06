@@ -258,6 +258,9 @@ void processPlates(Game& game){
 /* Funções gráficas */
 void drawMainScreen(const Game& game){
     drawBackground(game);
+    drawClients(game);
+    drawCounter(game);
+    drawDeliverBells(game);
 
     drawBreads(game);
     drawBottles(game);
@@ -276,10 +279,69 @@ void drawMainScreen(const Game& game){
 }
 
 void drawBackground(const Game& game){
-    // desenha o fundo
+    Texture2D tex {game.assets.gameplayAssets.background};
+    Rectangle dest {0.0f, 0.0f, (float)Constants::ScreenWidth, heightFromWidth(tex, (float)Constants::ScreenWidth)};
+    drawTexture(tex, dest);
+}
+
+void drawClients(const Game& game){
+    const Client* currClients {game.gameData.currentClients};
     const GameplayAssets& assets {game.assets.gameplayAssets};
-    Rectangle destBackground {0.0f, 0.0f, (float)Constants::ScreenWidth, (float)Constants::ScreenHeight};
-    drawTexture(assets.background, destBackground, false);
+    Texture2D speechBubbleTex {game.assets.gameplayAssets.speechBubble};
+
+    float center {Constants::ScreenWidth / 2.0f};
+    float clientPosY {Constants::YUnit * 12};
+    
+    float clientWidth {Constants::XUnit * 10};
+    float clientDist {Constants::XUnit * 25};
+
+    float sbPosY {Constants::YUnit * 10};
+    float sbWidth {Constants::XUnit * 10};
+    float sbHeight {heightFromWidth(speechBubbleTex, sbWidth)};
+    float sbDist {};
+
+    float orderWidth {Constants::XUnit * 6};
+    float orderPosY {sbPosY + sbHeight - Constants::YUnit * 2.5f};
+
+    Texture2D clientCenterTex {getClientTex(currClients[Clients::Center], assets.clients[currClients[Clients::Center].id])};
+    float clientCenterHeight {heightFromWidth(clientCenterTex, clientWidth)};
+    Rectangle centerDest {center - clientWidth / 2.0f, clientPosY, clientWidth, clientCenterHeight};
+    drawTexture(clientCenterTex, centerDest);
+
+    Rectangle sbCenterDest {centerDest.x - sbDist - sbWidth, sbPosY, sbWidth, sbHeight};
+    drawTexture(speechBubbleTex, sbCenterDest);
+
+    drawOrder(currClients[Clients::Center].order.order, assets.ingredients, assets.ingResizes, orderWidth, orderPosY , sbCenterDest.x + sbCenterDest.width / 2.5f);
+
+    Texture2D clientLeftTex {getClientTex(currClients[Clients::Left], assets.clients[currClients[Clients::Left].id])};
+    float clientLeftHeight {heightFromWidth(clientLeftTex, clientWidth)};
+    Rectangle leftDest {centerDest.x - clientDist, clientPosY, clientWidth, clientLeftHeight};
+    drawTexture(clientLeftTex, leftDest);
+
+    Rectangle sbLeftDest {leftDest.x - sbDist - sbWidth, sbPosY, sbWidth, sbHeight};
+    drawTexture(speechBubbleTex, sbLeftDest);
+
+    drawOrder(currClients[Clients::Left].order.order, assets.ingredients, assets.ingResizes, orderWidth, orderPosY , sbLeftDest.x + sbLeftDest.width / 2.5f);
+
+    Texture2D clientRightTex {getClientTex(currClients[Clients::Right], assets.clients[currClients[Clients::Right].id])};
+    float clientRightHeight {heightFromWidth(clientRightTex, clientWidth)};
+    Rectangle rightDest {centerDest.x + clientDist, clientPosY, clientWidth, clientRightHeight};
+    drawTexture(clientLeftTex, rightDest);
+
+    Rectangle sbRightDest {rightDest.x - sbDist - sbWidth, sbPosY, sbWidth, sbHeight};
+    drawTexture(speechBubbleTex, sbRightDest);
+
+    drawOrder(currClients[Clients::Right].order.order, assets.ingredients, assets.ingResizes, orderWidth, orderPosY , sbRightDest.x + sbRightDest.width / 2.5f);
+}
+
+void drawCounter(const Game& game){
+    Texture2D tex {game.assets.gameplayAssets.counter};
+    Rectangle dest {0.0f, Constants::YUnit * 40, (float)Constants::ScreenWidth, heightFromWidth(tex, (float)Constants::ScreenWidth)};
+    drawTexture(tex, dest);
+}
+
+void drawDeliverBells(const Game& game){
+
 }
 
 void drawBreads(const Game& game){
@@ -389,6 +451,13 @@ void drawBurger(const Hamburger& burger, const Texture2D textures[], const IngRe
     const NodeDList* curIng {burger.bottom};
     // começa com um extra por conta do prato
     float accHeight {Constants::YUnit};
+    
+    static constexpr char ingReduceHeight[]{
+        Ingredients::SwissCheese,
+        Ingredients::CheddarCheese
+    };
+    float reduceHeight {};
+    
     for (int i {0} ; i < burger.size ; ++i){
         const Ingredient& ing {curIng->data};
         Texture2D tex {getIngredientTex(textures, ing)};
@@ -396,13 +465,51 @@ void drawBurger(const Hamburger& burger, const Texture2D textures[], const IngRe
 
         float newWidth {width * resize.widthScale};
         float texHeight {heightFromWidth(tex, newWidth)};
+
+        for (int i {0} ; i < std::size(ingReduceHeight) ; ++i){
+            if (ing.ingredient == ingReduceHeight[i]){
+                reduceHeight = Constants::YUnit;
+            }
+        }
         
-        Rectangle dest {center, (initPosY - texHeight / 2.0f) - accHeight, newWidth, texHeight};
+        Rectangle dest {center, (initPosY - texHeight / 2.0f + reduceHeight) - accHeight, newWidth, texHeight};
         drawTexture(tex, dest, true);
 
         // pega a altura acumulada, 0 é o prato
         accHeight += texHeight * resize.step;
+        reduceHeight = 0.0f;
         // vai de tras pra frente
         curIng = curIng->prev;
+    }
+}
+
+void drawOrder(const std::string_view order, const Texture2D textures[], const IngResize resizes[], float width, float initPosY, float center){
+    // Começa com o pão de baixo que nunca tem nos pedidos
+    Ingredient ing {Ingredients::BottomBread, IngredientState::Prepared, 0};
+    Texture2D tex {getIngredientTex(textures, ing)};
+    IngResize resize {resizes[getIngredientTexId(ing)]};
+    
+    float accHeight {Constants::YUnit * 3};
+    float newWidth {width * resize.widthScale};
+    float texHeight {heightFromWidth(tex, newWidth)};
+
+    Rectangle dest {center, (initPosY - texHeight / 2.0f), newWidth, texHeight};
+    drawTexture(tex, dest, true);
+
+    // desenha ingrediente por ingrediente
+    for (char c : order){
+        // pega o ingrediente novo do pedido
+        ing.ingredient = c;
+        tex = getIngredientTex(textures, ing);
+        resize = resizes[getIngredientTexId(ing)];
+
+        newWidth = width * resize.widthScale;
+        texHeight = heightFromWidth(tex, newWidth);
+
+        dest = {center, (initPosY - texHeight / 2.0f) - accHeight, newWidth, texHeight};
+        drawTexture(tex, dest, true);
+
+        // distancia entre os ingredientes
+        accHeight += Constants::YUnit * 3;
     }
 }
