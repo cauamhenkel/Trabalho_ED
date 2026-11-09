@@ -26,7 +26,7 @@ Texture2D getClientTex(const Client& client, const ClientTextures& tex){
     if (client.timeOfDeliver > 0){
         return tex.happy;
     }
-    else if (client.patience <= Constants::patianceForRage){
+    else if (client.patience <= Constants::PatianceForRage){
         return tex.angry;
     }
     return tex.normal;

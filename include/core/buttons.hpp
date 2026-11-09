@@ -71,14 +71,17 @@ namespace HistoryButtons{
 }
 
 struct GameplayButtons{
+    // Botoes da tela principal
     Button breads[Breads::Count] {};
     Button bottles[Bottles::Count] {};
     Button counterTops[CounterTops::Count] {};
     Button deliverBells[Constants::ClientsBeingServed] {};
     Button perishables[Perishables::Count] {};
     Button plates[Plates::Count] {};
-    
     Button trash {};
+
+    // Botoes da tela da esquerda
+    Button griddle[Constants::GriddleSlots] {};
 };
 
 /* Funções auxiliares */

@@ -30,13 +30,16 @@ namespace Constants{
     inline constexpr int ClientsBeingServed {3};
     inline constexpr int NumOfClients {20};
 
-    inline constexpr int patianceForRage {3};
+    inline constexpr int PatianceForRage {3};
     inline constexpr int ValMinPatiance {6};
     inline constexpr int ValMaxPatiance {16};
     inline constexpr int ValMinOrders {20};
     inline constexpr int ValMaxOrders {30};
 
+    inline constexpr int GriddleSlots {6};
+
     inline constexpr double Knuth {0.6180339887498949};
+
     inline constexpr int PreparedIngredientPoints {0};
     inline constexpr int MajorIngredientPointLoss {0};
     inline constexpr int AverageIngredientPointLoss {0};

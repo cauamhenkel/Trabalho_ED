@@ -251,7 +251,19 @@ void drawGameplay(const Game& game){
 }
 
 void drawHud(const Game& game){
+    int points {game.gameData.points};
+    int stamina {game.gameData.stamina};
 
+    float posX {Constants::XUnit};
+    float initPosY {Constants::YUnit};
+    float texDist {Constants::XUnit / 2.0f};
+
+    Font font {game.assets.generalAssets.font};
+    float fontSize {Constants::XUnit * 2};
+    float spacing {2};
+
+    DrawTextEx(font, TextFormat("Pontos: %d", points), {posX, initPosY}, fontSize, spacing, RED);
+    DrawTextEx(font, TextFormat("Energia: %d", stamina), {posX, initPosY + fontSize + texDist}, fontSize, spacing, RED);
 }
 
 void unloadGameplayAssets(GameplayAssets& assets){

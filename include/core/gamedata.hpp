@@ -23,11 +23,17 @@ struct GameData{
     HashMap cache {};
 
     // inventarios
+    // Geral
+    Ingredient ingredientOnHand {};
+
+    // Tela principal
     bool bottleOnPlace[Bottles::Count] {};
     Hamburger burgers[Plates::Count] {};
     int counterTops[CounterTops::Count] {};
-    Ingredient ingredientOnHand {};
     MinHeap perishablePiles[Perishables::Count] {};
+
+    // Tela da esquerda
+    Ingredient griddle[Constants::GriddleSlots] {};
 
     Timer totalSecondsOfGamplay {}; // Segundos q uma sessão de Gameplay durour;
     Timer secondsInAFrame {}; // Timer para monitar o tempo q um frame do processGameplay() demorou;

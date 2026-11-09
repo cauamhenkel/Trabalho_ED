@@ -4,7 +4,7 @@
 #include "common.hpp"
 
 struct MinHeap{
-    Ingredient* arr {nullptr}; //TODO: criar struct de ingredientes perecíveis.
+    Ingredient* arr {nullptr}; 
     int capacity {0};
     int size {0};
 
