@@ -148,7 +148,7 @@ void IngredientsHashMap::destroy(){
 }
 
 int IngredientsHashMap::calcPoints(){
-    int points;
+    int points {0};
     for(int i=0; i<size; ++i){
         for(IngredientsHashNode* current = buckets[i]; current != nullptr; current = current->next){
             points+=Constants::MaxPointsIngredient; //ignora status de Apodrecido etc, isso é calculado em deliverBurger

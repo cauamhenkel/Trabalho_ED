@@ -26,7 +26,9 @@ void logFileAppendAvlStuff(std::ofstream& logFile, const Orders& orders){
 }
 
 void initializeGameplayStructs(GameData& gameData, std::ofstream& logFile){
-    gameData.orders.destroy();
+    gameData.orders.comparisons=0;
+    gameData.orders.searches=0;
+    gameData.orders.time=0;
     gameData.cache.destroy();
     gameData.clients.destroy();
     timer_iniciar(&gameData.totalSecondsOfGamplay);
@@ -113,12 +115,17 @@ void processGameplay(Game& game){
         game.gameData.passTurn=true;
     }
 
-    for(int i=0; i<Constants::ClientsBeingServed; i++){
-        if(game.gameData.currentClients[i].timeOfDeliver>0){
-            game.gameData.currentClients[i].timeOfDeliver-=time;
+    for (int i {0} ; i < Constants::ClientsBeingServed ; ++i){
+        Client& c {game.gameData.currentClients[i]};
+        if (c.timeOfDeliver > 0){
+            c.timeOfDeliver -= time;
+            if (c.timeOfDeliver <= 0){
+                moveNextClientToCurrent(game.gameData.clients, game.gameData.currentClients, i);
+                std::cout<<"[debug] cliente "<<i<<" trocado -> pedido "<<c.order.code<<" ("<<c.order.order<<") valid="<<c.valid<<'\n';
+            }
         }
     }
-    timer_parar(&game.gameData.secondsInAFrame);
+    timer_iniciar(&game.gameData.secondsInAFrame);
 
     // calcula todas as coisas de quando se passa um turno
     if (game.gameData.passTurn){
@@ -151,7 +158,8 @@ void initializeGameplayAssets(GameplayAssets& assets){
 
     assets.clients[Clients::HollowKnight].happy = LoadTexture((clientsPath + "Happy_hollow_knight.png").c_str());
     assets.clients[Clients::HollowKnight].normal = LoadTexture((clientsPath + "Hollow_knight.png").c_str());
-    assets.clients[Clients::HollowKnight].angry = LoadTexture((clientsPath + "Angry_hollow_knight.png").c_str());    
+    assets.clients[Clients::HollowKnight].angry = LoadTexture((clientsPath + "Angry_hollow_knight.png").c_str());
+
 
     std::string cTopPath {"../assets/gameplay_assets/sprites/counter_tops/"};
 

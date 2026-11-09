@@ -146,8 +146,8 @@ namespace Perishables{
 
 namespace Plates{
     enum Id{
-        Center,
         Left,
+        Center,
         Right,
         Count
     };

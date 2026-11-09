@@ -207,7 +207,13 @@ void processDeliverBells(Game& game){
     
     for (int i {0} ; i < Constants::ClientsBeingServed ; ++i){
         if (bells[i].isClicked()){
+
+            if (!clients[i].valid || clients[i].timeOfDeliver > 0){
+                continue;
+            }
+
             deliverBurger(burgers[i], clients[i], game.gameData.points, game.gameData.checkers[i]);
+            burgers[i].destroy();
         }
     }
 }
@@ -354,7 +360,7 @@ void drawClients(const Game& game){
     Texture2D clientRightTex {getClientTex(currClients[Clients::Right], assets.clients[currClients[Clients::Right].id])};
     float clientRightHeight {heightFromWidth(clientRightTex, clientWidth)};
     Rectangle rightDest {centerDest.x + clientDist, clientPosY, clientWidth, clientRightHeight};
-    drawTexture(clientLeftTex, rightDest);
+    drawTexture(clientRightTex, rightDest);
 
     Rectangle sbRightDest {rightDest.x - sbDist - sbWidth, sbPosY, sbWidth, sbHeight};
     drawTexture(speechBubbleTex, sbRightDest);
