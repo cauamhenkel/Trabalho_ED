@@ -77,6 +77,8 @@ struct GameplayButtons{
     Button deliverBells[Constants::ClientsBeingServed] {};
     Button perishables[Perishables::Count] {};
     Button plates[Plates::Count] {};
+    
+    Button trash {};
 };
 
 /* Funções auxiliares */

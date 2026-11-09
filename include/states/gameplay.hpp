@@ -16,6 +16,7 @@ void processGameplay(Game& game);
 void initializeGameplayAssets(GameplayAssets& assets);
 
 void drawGameplay(const Game& game);
+void drawHud(const Game& game);
 
 void unloadGameplayAssets(GameplayAssets& assets);
 

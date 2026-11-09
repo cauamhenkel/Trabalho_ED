@@ -72,8 +72,9 @@ struct ClientTextures{
 };
 
 struct IngResize{
-    float widthScale {0.8f};   // fração da largura do prato (picles, por exemplo, < 1)
-    float step {0.2f};         // fração da altura desenhada que a próxima camada sobe
+    float widthScale {0.8f};       // fração da largura do prato (picles, por exemplo, < 1)
+    float step {0.2f};             // fração da altura desenhada que a próxima camada sobe
+    float heightAdjustment {0.0f}; // um valor a ser somado ou subtraído da altura para corrigir algumas coisas
 };
 
 struct GeneralAssets{
@@ -89,6 +90,7 @@ struct GameplayAssets{
     Texture2D background {};
     Texture2D counter {};
     Texture2D plate {};
+    Texture2D trash {};
     
     Texture2D bell {};
     Texture2D speechBubble {};

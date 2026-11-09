@@ -7,7 +7,8 @@ void initializeGameplayButtons(GameplayButtons& buttons, GameplayAssets& assets)
     initializeCounterTops(buttons.counterTops, assets);
     initializeDeliverBells(buttons.deliverBells, assets);
     initializePerishablePiles(buttons.perishables, assets);
-    initializePlates(buttons.plates, assets); 
+    initializePlates(buttons.plates, assets);
+    initializeTrash(buttons.trash, assets);
 }
 
 void logFileAppendAvlStuff(std::ofstream& logFile, const Orders& orders){
@@ -22,7 +23,6 @@ void logFileAppendAvlStuff(std::ofstream& logFile, const Orders& orders){
         logFile<<(double)orders.comparisons/(double)orders.searches;
     }
     logFile<<"\n\tTotal time searching: "<<orders.time<<"\n\n";
-
 }
 
 void initializeGameplayStructs(GameData& gameData, std::ofstream& logFile){
@@ -147,6 +147,7 @@ void initializeGameplayAssets(GameplayAssets& assets){
     assets.background = LoadTexture((path + "Background.png").c_str());
     assets.counter = LoadTexture((path + "Counter.png").c_str());
     assets.plate = LoadTexture((path + "Plate.png").c_str());
+    assets.trash = LoadTexture((path + "Trash.png").c_str());
 
     assets.breads[Breads::TopBread] = LoadTexture((path + "Top_bread_window.png").c_str());
     assets.breads[Breads::BottomBread] = LoadTexture((path + "Bottom_bread_window.png").c_str());
@@ -159,7 +160,6 @@ void initializeGameplayAssets(GameplayAssets& assets){
     assets.clients[Clients::HollowKnight].happy = LoadTexture((clientsPath + "Happy_hollow_knight.png").c_str());
     assets.clients[Clients::HollowKnight].normal = LoadTexture((clientsPath + "Hollow_knight.png").c_str());
     assets.clients[Clients::HollowKnight].angry = LoadTexture((clientsPath + "Angry_hollow_knight.png").c_str());
-
 
     std::string cTopPath {"../assets/gameplay_assets/sprites/counter_tops/"};
 
@@ -180,32 +180,33 @@ void initializeGameplayAssets(GameplayAssets& assets){
     assets.ingredients[IngredientsTex::TopBread] = LoadTexture((ingPath + "Top_bread.png").c_str());
     
     assets.ingredients[IngredientsTex::BottomBread] = LoadTexture((ingPath + "Bottom_bread.png").c_str());
-    assets.ingResizes[IngredientsTex::BottomBread] = {0.8f, 0.3f};
+    assets.ingResizes[IngredientsTex::BottomBread] = {0.8f, 0.3f, 0.0f};
     
     assets.ingredients[IngredientsTex::KetchupBottle] = LoadTexture((ingPath + "Ketchup_bottle.png").c_str());
     assets.ingredients[IngredientsTex::Ketchup] = LoadTexture((ingPath + "Ketchup.png").c_str());
-    assets.ingResizes[IngredientsTex::Ketchup] = {0.8f, 0.1f};
+    assets.ingResizes[IngredientsTex::Ketchup] = {0.8f, 0.1f, 0.1f};
 
     assets.ingredients[IngredientsTex::MustardBottle] = LoadTexture((ingPath + "Mustard_bottle.png").c_str());
     assets.ingredients[IngredientsTex::Mustard] = LoadTexture((ingPath + "Mustard.png").c_str());
-    assets.ingResizes[IngredientsTex::Mustard] = {0.8f, 0.1f};
+    assets.ingResizes[IngredientsTex::Mustard] = {0.8f, 0.1f, 0.1f};
 
     assets.ingredients[IngredientsTex::Lettuce] = LoadTexture((ingPath + "Lettuce.png").c_str());
-    assets.ingResizes[IngredientsTex::Lettuce] = {1.0f, 0.1f};
+    assets.ingResizes[IngredientsTex::Lettuce] = {1.0f, 0.1f, 0.0f};
     
     assets.ingredients[IngredientsTex::Pickles] = LoadTexture((ingPath + "Pickles.png").c_str());
-    assets.ingResizes[IngredientsTex::Pickles] = {0.6f, 0.1f};
+    assets.ingResizes[IngredientsTex::Pickles] = {0.6f, 0.1f, 0.0f};
     
     assets.ingredients[IngredientsTex::SwissBlock] = LoadTexture((ingPath + "Swiss_block.png").c_str());
     assets.ingredients[IngredientsTex::SwissCheese] = LoadTexture((ingPath + "Swiss_cheese.png").c_str());
-    assets.ingResizes[IngredientsTex::SwissCheese] = {0.9f, 0.1f};
+    assets.ingResizes[IngredientsTex::SwissCheese] = {0.9f, 0.1f, -0.2f};
 
     assets.ingredients[IngredientsTex::CheddarBlock] = LoadTexture((ingPath + "Cheddar_block.png").c_str());
     assets.ingredients[IngredientsTex::CheddarCheese] = LoadTexture((ingPath + "Cheddar_cheese.png").c_str());
-    assets.ingResizes[IngredientsTex::CheddarCheese] = {0.9f, 0.1f};
+    assets.ingResizes[IngredientsTex::CheddarCheese] = {0.9f, 0.1f, -0.2f};
 
     assets.ingredients[IngredientsTex::OnionSlice] = LoadTexture((ingPath + "Onion_slice.png").c_str());
-    
+    assets.ingResizes[IngredientsTex::OnionSlice] = {0.7f, 0.2f, 0.0f};
+
     assets.ingredients[IngredientsTex::Tomato] = LoadTexture((ingPath + "Tomato.png").c_str());
     assets.ingredients[IngredientsTex::TomatoSlice] = LoadTexture((ingPath + "Tomato_slice.png").c_str());
     
@@ -213,7 +214,7 @@ void initializeGameplayAssets(GameplayAssets& assets){
     assets.ingredients[IngredientsTex::HalfCookedMeat] = LoadTexture((ingPath + "Half_cooked_meat.png").c_str());
     assets.ingredients[IngredientsTex::HalfCookedFlippedMeat] = LoadTexture((ingPath + "Half_cooked_flipped_meat.png").c_str());
     assets.ingredients[IngredientsTex::CookedMeat] = LoadTexture((ingPath + "Cooked_meat.png").c_str());
-    assets.ingResizes[IngredientsTex::CookedMeat] = {0.8f, 0.3f};
+    assets.ingResizes[IngredientsTex::CookedMeat] = {0.8f, 0.3f, 0.0f};
     assets.ingredients[IngredientsTex::BurntMeat] = LoadTexture((ingPath + "Burnt_meat.png").c_str());
     assets.ingredients[IngredientsTex::RottenMeat] = LoadTexture((ingPath + "Rotten_meat.png").c_str());
 
@@ -242,10 +243,15 @@ void drawGameplay(const Game& game){
         drawRightScreen(game);
         break;
     }
-    // desenha o ingrediente na tela por ultimo
+    // desenha o ingrediente na tela e o hud por ultimo
     if (game.gameData.ingredientOnHand.ingredient != Ingredients::None){
         drawIngredient(game.assets.gameplayAssets.ingredients, game.gameData.ingredientOnHand, GetMousePosition(), (float)Constants::YUnit * 8);
     }
+    drawHud(game);
+}
+
+void drawHud(const Game& game){
+
 }
 
 void unloadGameplayAssets(GameplayAssets& assets){
@@ -253,6 +259,7 @@ void unloadGameplayAssets(GameplayAssets& assets){
     UnloadTexture(assets.background);
     UnloadTexture(assets.counter);
     UnloadTexture(assets.plate);
+    UnloadTexture(assets.trash);
     
     UnloadTexture(assets.bell);
     UnloadTexture(assets.speechBubble);

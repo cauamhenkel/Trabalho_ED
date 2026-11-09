@@ -11,6 +11,7 @@ void initializeCounterTops(Button buttons[], GameplayAssets& assets);
 void initializeDeliverBells(Button buttons[], GameplayAssets& assets);
 void initializePerishablePiles(Button buttons[], GameplayAssets& assets);
 void initializePlates(Button buttons[], GameplayAssets& assets);
+void initializeTrash(Button& button, GameplayAssets& assets);
 
 void processMainScreen(Game& game);
 void updateMainScreenButtons(GameplayButtons& buttons);
@@ -21,6 +22,7 @@ void processCounterTops(Game& game);
 void processDeliverBells(Game& game);
 void processPerishables(Game& game);
 void processPlates(Game& game);
+void processTrash(Game& game);
 
 /* Funções gráficas */
 void drawMainScreen(const Game& game);
@@ -35,6 +37,7 @@ void drawBurgers(const Game& game);
 void drawCounterTops(const Game& game);
 void drawDeliverBells(const Game& game);
 void drawPerishables(const Game& game);
+void drawTrash(const Game& game);
 
 /* Funções auxliares lógicas */
 bool isUnlimited(int counterTop);
