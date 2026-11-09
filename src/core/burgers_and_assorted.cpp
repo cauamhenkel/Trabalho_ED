@@ -10,11 +10,7 @@ size_t ingredientHash(Ingredient ing, size_t size){
 Ingredient charToIngredient(char c){
     Ingredient ret;
     ret.ingredient=c;
-    switch (c){
-        case Ingredients::Ketchup:
-        case Ingredients::Mustard: ret.state=IngredientState::Bottle; break;
-        default: ret.state=IngredientState::Prepared;
-    }
+    ret.state=IngredientState::Prepared;
     ret.remainingTurns=0;
     return ret;
 }
@@ -34,6 +30,7 @@ void deliverBurger(Hamburger& burg, Client& client, int& points, IngredientsHash
 
     std::string::iterator i;
     for(NodeDList* aux=burg.bottom; aux!=nullptr; aux=aux->prev){
+        if(aux==burg.bottom && aux->data.ingredient==Ingredients::BottomBread) continue;
         points+=Constants::PreparedIngredientPoints;
         switch(aux->data.state){
             case IngredientState::Rotten: points-=Constants::MajorIngredientPointLoss; break;
@@ -110,15 +107,6 @@ bool IngredientsHashMap::insert(Ingredient key, int index){
 
 bool IngredientsHashMap::check(Ingredient key, int index){
     size_t i = ingredientHash(key, size);
-    if(buckets[i]==nullptr){
-        IngredientsHashNode* novo=new IngredientsHashNode;
-        novo->data=key;
-        novo->amount=-1;
-        novo->indices.size=-1;
-        novo->next=buckets[i];
-        buckets[i]=novo;
-        return false;
-    }
     for(IngredientsHashNode* current = buckets[i]; current != nullptr; current = current->next){
         if(current->data.ingredient==key.ingredient){
             current->amount--;
@@ -126,6 +114,12 @@ bool IngredientsHashMap::check(Ingredient key, int index){
             return true;
         }
     }
+    IngredientsHashNode* novo=new IngredientsHashNode;
+    novo->data=key;
+    novo->amount=-1;
+    novo->indices.size=-1;
+    novo->next=buckets[i];
+    buckets[i]=novo;
     return false;
 }
 
@@ -134,6 +128,7 @@ void IngredientsHashMap::clear(){
         for(IngredientsHashNode* current=buckets[i]; current!=nullptr; ){
             IngredientsHashNode* toDelete=current;
             current=current->next;
+            toDelete->indices.destroy();
             delete toDelete;
         }
         buckets[i]=nullptr;
