@@ -18,6 +18,7 @@ struct Orders{
     int numNodes {0};
     int comparisons {0};
     int searches {0};
+    double time{0};
 
     Order search(int code);
     void insert(const Order& newData);

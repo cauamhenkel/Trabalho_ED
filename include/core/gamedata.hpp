@@ -11,13 +11,15 @@
 #include "heap.hpp"
 #include "queue.hpp"
 #include "clients_and_assorted.hpp"
+#include "burgers_and_assorted.hpp"
 
 /* Structs que compõem o jogo */
 struct GameData{
     GameplayState currentScreen {};
     Orders orders {};
     Queue clients {};
-    Client currentClients[Constants::ClientsBeingServed] {}; 
+    Client currentClients[Constants::ClientsBeingServed] {};
+    IngredientsHashMap checkers[Plates::Count] {};
     HashMap cache {};
 
     // inventarios
@@ -26,6 +28,9 @@ struct GameData{
     int counterTops[CounterTops::Count] {};
     Ingredient ingredientOnHand {};
     MinHeap perishablePiles[Perishables::Count] {};
+
+    Timer totalSecondsOfGamplay {}; // Segundos q uma sessão de Gameplay durour;
+    Timer secondsInAFrame {}; // Timer para monitar o tempo q um frame do processGameplay() demorou;
 
     int stamina {};
     int points {};

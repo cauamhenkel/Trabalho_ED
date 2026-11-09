@@ -8,7 +8,7 @@
 /* Funções lógicas */
 void initializeGameplayButtons(GameplayButtons& buttons, GameplayAssets& assets);
 
-void initializeGameplayStructs(GameData& gameData);
+void initializeGameplayStructs(GameData& gameData, std::ofstream& logFile);
 
 void processGameplay(Game& game);
 

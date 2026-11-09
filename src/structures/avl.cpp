@@ -2,7 +2,10 @@
 
 Order Orders::search(int code){
     ++searches;
+    Timer t;
+    timer_iniciar(&t);
     NodeAvl* result {searchAvl(data, code, comparisons)};
+    time+=timer_parar(&t);
     if (result == nullptr){
         return Order{-1, ""};
     }
@@ -36,6 +39,7 @@ void Orders::destroy(){
     numRotations=0;
     comparisons=0;
     searches=0;
+    time=0;
     data = destroyAvl(data);
 }
 

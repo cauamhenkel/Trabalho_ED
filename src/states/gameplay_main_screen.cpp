@@ -202,10 +202,12 @@ void processCounterTops(Game& game){
 
 void processDeliverBells(Game& game){
     Button* bells {game.buttons.gameplayButtons.deliverBells};
+    Hamburger* burgers {game.gameData.burgers};
+    Client* clients {game.gameData.currentClients};
     
     for (int i {0} ; i < Constants::ClientsBeingServed ; ++i){
         if (bells[i].isClicked()){
-            // entregar o hamburguer correto baseado em i
+            deliverBurger(burgers[i], clients[i], game.gameData.points, game.gameData.checkers[i]);
         }
     }
 }

@@ -47,7 +47,7 @@ void processMainMenu(Game& game){
     if (buttons[MMButtons::NewGame].isClicked()){
         changeGameState(game, GameState::InGame);
         game.gameData.currentScreen = GameplayState::MainScreen;
-        initializeGameplayStructs(game.gameData);
+        initializeGameplayStructs(game.gameData, game.logFile);
     }
     if (buttons[MMButtons::Options].isClicked()){
         changeGameState(game, GameState::Options);

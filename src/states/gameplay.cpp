@@ -10,7 +10,28 @@ void initializeGameplayButtons(GameplayButtons& buttons, GameplayAssets& assets)
     initializePlates(buttons.plates, assets); 
 }
 
-void initializeGameplayStructs(GameData& gameData){
+void logFileAppendAvlStuff(std::ofstream& logFile, const Orders& orders){
+    logFile<<"AVL operations in game: \n"<<
+    "\tTotal comparisons: "<<orders.comparisons<<
+    "\tTotal searches: "<<orders.searches<<
+    "\tAverage comparisons per search: ";
+    if(orders.searches==0){
+        logFile<<0;
+    }
+    else{
+        logFile<<(double)orders.comparisons/(double)orders.searches;
+    }
+    logFile<<"\n\tTotal time searching: "<<orders.time<<"\n\n";
+
+}
+
+void initializeGameplayStructs(GameData& gameData, std::ofstream& logFile){
+    gameData.orders.destroy();
+    gameData.cache.destroy();
+    gameData.clients.destroy();
+    timer_iniciar(&gameData.totalSecondsOfGamplay);
+    timer_iniciar(&gameData.secondsInAFrame);
+
     gameData.cache.init(23, hash);
 
     std::random_device rd;
@@ -18,6 +39,9 @@ void initializeGameplayStructs(GameData& gameData){
     std::uniform_int_distribution<int> patience(Constants::ValMinPatiance, Constants::ValMaxPatiance);
     std::uniform_int_distribution<int> clientIds(0, Clients::Id::Count - 1);
     generateQueueOfClients(gameData.clients, rng, patience, clientIds, Constants::NumOfClients, gameData.orders, gameData.cache);
+
+    logFileAppendAvlStuff(logFile, gameData.orders);
+
     for(int i=0; i < Constants::ClientsBeingServed; i++){
         moveNextClientToCurrent(gameData.clients, gameData.currentClients, i);
         std::cout<<"Client "<<i<<": "<<"\n";
@@ -27,6 +51,10 @@ void initializeGameplayStructs(GameData& gameData){
         std::cout<<"\tOrder: "<<"\n";
         std::cout<<"\t\tCode: "<<gameData.currentClients[i].order.code<<'\n';
         std::cout<<"\t\tString: "<<gameData.currentClients[i].order.order<<'\n';
+    }
+
+    for(int i {0} ; i < Plates::Count ; ++i){
+        gameData.checkers[i].init(101);
     }
 
     for (int i {0} ; i < Bottles::Count ; ++i){
@@ -63,6 +91,7 @@ void initializeGameplayStructs(GameData& gameData){
 }
 
 void processGameplay(Game& game){
+    double time=timer_parar(&game.gameData.secondsInAFrame);
     if (IsKeyPressed(KEY_TAB)){
         changeGameState(game, GameState::PauseMenu);
         return; // pausou: o resto do quadro (cliques, etc.) não deve ser processado
@@ -79,9 +108,26 @@ void processGameplay(Game& game){
         processRightScreen(game);
         break;
     }
+
+    if(game.gameData.stamina<=0){
+        game.gameData.passTurn=true;
+    }
+
+    for(int i=0; i<Constants::ClientsBeingServed; i++){
+        if(game.gameData.currentClients[i].timeOfDeliver>0){
+            game.gameData.currentClients[i].timeOfDeliver-=time;
+        }
+    }
+    timer_parar(&game.gameData.secondsInAFrame);
+
     // calcula todas as coisas de quando se passa um turno
     if (game.gameData.passTurn){
-
+        for(int i=0; i<Constants::ClientsBeingServed; i++){
+            game.gameData.currentClients[i].patience--;
+            if(game.gameData.currentClients[i].patience<=0){
+                moveNextClientToCurrent(game.gameData.clients, game.gameData.currentClients, i);
+            }
+        }
         game.gameData.passTurn = false;
     }
 }

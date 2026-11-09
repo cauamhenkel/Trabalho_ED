@@ -33,6 +33,7 @@ add_executable(${PROJECT_NAME}
     src/structures/heap.cpp
     src/structures/queue.cpp
     src/structures/stack.cpp
+    src/core/burgers_and_assorted.cpp
 )
 
 # 4. Inclui a pasta de headers local do projeto

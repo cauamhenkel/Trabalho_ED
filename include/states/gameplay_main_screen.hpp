@@ -2,6 +2,7 @@
 #define GAMEPLAY_MAIN_SCREEN_HPP
 
 #include "gamedata.hpp"
+#include "burgers_and_assorted.hpp"
 
 /* Funções lógicas */
 void initializeBreads(Button buttons[], GameplayAssets& assets);
