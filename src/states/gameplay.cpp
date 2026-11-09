@@ -25,6 +25,33 @@ void logFileAppendAvlStuff(std::ofstream& logFile, const Orders& orders){
     logFile<<"\n\tTotal time searching: "<<orders.time<<"\n\n";
 }
 
+void logFileAppendHashStuff(std::ofstream& logFile, HashMap& map){
+    double hitRate;
+    if(map.hits+map.misses==0){
+        hitRate=0;
+    }
+    else{
+        hitRate=(double)map.hits/(double)(map.hits+map.misses);
+        hitRate*=100;
+    }
+    double lambda;
+    if(map.size==0){
+        lambda=0;
+    }
+    else{
+        lambda=(double)map.elements/(double)map.size;
+    }
+
+    logFile<<"Hash operations in game: \n"<<
+    "\tHits: "<<map.hits<<'\n'<<
+    "\tMisses: "<<map.misses<<'\n'<<
+    "\tHit Rate: "<<hitRate<<"%\n"<<
+    "\tCollision Factor (λ): "<<lambda<<'\n'<<
+    "\tCollisions: "<<map.collisions<<'\n';
+}
+
+
+
 void initializeGameplayStructs(GameData& gameData, std::ofstream& logFile){
     gameData.orders.comparisons=0;
     gameData.orders.searches=0;
@@ -43,6 +70,7 @@ void initializeGameplayStructs(GameData& gameData, std::ofstream& logFile){
     generateQueueOfClients(gameData.clients, rng, patience, clientIds, Constants::NumOfClients, gameData.orders, gameData.cache);
 
     logFileAppendAvlStuff(logFile, gameData.orders);
+    logFileAppendHashStuff(logFile, gameData.cache);
 
     for(int i=0; i < Constants::ClientsBeingServed; i++){
         moveNextClientToCurrent(gameData.clients, gameData.currentClients, i);
@@ -56,6 +84,7 @@ void initializeGameplayStructs(GameData& gameData, std::ofstream& logFile){
     }
 
     for(int i {0} ; i < Plates::Count ; ++i){
+        gameData.checkers[i].destroy();
         gameData.checkers[i].init(101);
     }
 

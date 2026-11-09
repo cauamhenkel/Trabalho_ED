@@ -41,15 +41,15 @@ namespace Constants{
     inline constexpr double Knuth {0.6180339887498949};
 
     inline constexpr int PreparedIngredientPoints {0};
-    inline constexpr int MajorIngredientPointLoss {0};
-    inline constexpr int AverageIngredientPointLoss {0};
-    inline constexpr int MinorIngredientPointLoss {0};
-    inline constexpr int PerfectBurger {0};
-    inline constexpr int MaxPointsIngredient {0};
-    inline constexpr int LossPointsPerMoreOrLessIngredients {0};
-    inline constexpr int LossPointsAdditionOfDifferentIngredient {0};
-    inline constexpr int MaxPointsPerfectPositioningIngredients {0};
-    inline constexpr int LossPointsPerIncorrectPositionOfIngredients {0};
+    inline constexpr int MajorIngredientPointLoss {7};
+    inline constexpr int AverageIngredientPointLoss {2};
+    inline constexpr int MinorIngredientPointLoss {1};
+    inline constexpr int PerfectBurger {50};
+    inline constexpr int MaxPointsIngredient {10};
+    inline constexpr int LossPointsPerMoreOrLessIngredients {6};
+    inline constexpr int LossPointsAdditionOfDifferentIngredient {10};
+    inline constexpr int MaxPointsPerfectPositioningIngredients {5};
+    inline constexpr int LossPointsPerIncorrectPositionOfIngredients {3};
     inline constexpr int PointsPerExtraPatience {0};
 }
 
