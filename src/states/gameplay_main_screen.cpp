@@ -178,7 +178,7 @@ void processBottles(Game& game){
 }
 
 void processCounterTops(Game& game){
-    static constexpr char counterTopIngredient[] {
+    static constexpr char counterTopIngredients[] {
         Ingredients::Lettuce, 
         Ingredients::Pickles, 
         Ingredients::SwissCheese, 
@@ -195,13 +195,13 @@ void processCounterTops(Game& game){
         if (buttons[i].isClicked()){
             if (hand.ingredient == Ingredients::None){                 // mão vazia: pega
                 if (isUnlimited(i) || stock[i] > 0){
-                    hand = {counterTopIngredient[i], IngredientState::Prepared, 0};
+                    hand = {counterTopIngredients[i], IngredientState::Prepared, 0};
                     if (!isUnlimited(i)){
                         --stock[i];
                     } 
                 }
             }
-            else if (hand.ingredient == counterTopIngredient[i]){      // ingrediente certo na mão: devolve
+            else if (hand.ingredient == counterTopIngredients[i]){      // ingrediente certo na mão: devolve
                 if (!isUnlimited(i)){
                     ++stock[i];
                 } 
@@ -517,6 +517,84 @@ bool isUnlimited(int counterTop){
         }
     }
     return false;
+}
+
+
+IngredientState getNewState(const Ingredient& ing){
+    // Esse é o estado retornado após passar o turno final na chapa
+    switch (ing.ingredient){
+    case Ingredients::BurgerMeat:
+        switch (ing.state){
+        case IngredientState::NeedPreparation:
+            return IngredientState::HalfPrepared;
+        case IngredientState::HalfPrepared:
+            return IngredientState::Burnt;
+        case IngredientState::HalfPreparedFlipped:
+            return IngredientState::Prepared;
+        case IngredientState::Prepared:
+            return IngredientState::Burnt;
+        }
+
+    case Ingredients::Bacon:
+        switch (ing.state){
+        case IngredientState::NeedPreparation:
+            return IngredientState::Prepared;
+        case IngredientState::Prepared:
+            return IngredientState::Burnt;
+        }
+
+    case Ingredients::FriedEgg:
+        switch (ing.state){
+        case IngredientState::HalfPrepared:
+            return IngredientState::Prepared;
+        case IngredientState::Prepared:
+            return IngredientState::Burnt;
+        }
+
+    default:
+        return ing.state;
+    }
+    return ing.state;
+}
+
+int getRemainingTurns(const Ingredient& ing){
+    // Basicamente:
+    // Need preparation é usado para pegar os turnos que vai durar ao sair do inventario padrao
+    // Todos os outros são usados na troca de turno e geração de um novo ingrediente pronto
+
+    switch (ing.ingredient){
+    case Ingredients::BurgerMeat:
+        switch (ing.state){
+        case IngredientState::NeedPreparation:
+            return 2;
+        case IngredientState::HalfPrepared:
+            return 1;
+        case IngredientState::HalfPreparedFlipped: // Nem sei se tem alguma situação que vai ser usado
+            return 1;
+        case IngredientState::Prepared:
+            return 1;
+        }
+    
+    case Ingredients::Bacon:
+        switch (ing.state){
+        case IngredientState::NeedPreparation:
+            return 2;
+        case IngredientState::Prepared:
+            return 1;
+        }
+
+    case Ingredients::FriedEgg:
+        switch (ing.state){
+        case IngredientState::NeedPreparation:
+            return 1;
+        case IngredientState::Prepared:
+            return 1;
+        }
+    
+    default:
+        return ing.remainingTurns;
+    }
+    return ing.remainingTurns;
 }
 
 /* Funções auxiliares gráficas */

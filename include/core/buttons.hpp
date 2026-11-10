@@ -82,6 +82,7 @@ struct GameplayButtons{
 
     // Botoes da tela da esquerda
     Button griddle[Constants::GriddleSlots] {};
+    Button fridge[Perishables::Count] {};
 };
 
 /* Funções auxiliares */

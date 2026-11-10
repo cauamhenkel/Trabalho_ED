@@ -86,6 +86,12 @@ enum class GameplayState{
     RightScreen
 };
 
+enum class HandTool{
+    Hand,
+    Spatula,
+    Knife
+};
+
 enum class IngredientState{
     Bottle,     // para ketchup e mostarda
     NeedPreparation,

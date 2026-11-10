@@ -5,16 +5,19 @@
 #include "gameplay_main_screen.hpp"
 
 /* Funções lógicas */
+void initializeFridge(Button buttons[], GameplayAssets& assets);
 void initializeGriddle(Button buttons[], GameplayAssets& assets);
 
 void processLeftScreen(Game& game);
 void updateLeftScreenButtons(GameplayButtons& buttons);
 
+void processFridge(Game& game);
 void processGriddle(Game& game);
 
 /* Funções gráficas */
 void drawLeftScreen(const Game& game);
 
+void drawFridge(const Game& game);
 void drawGriddle(const Game& game);
 
 #endif

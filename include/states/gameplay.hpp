@@ -11,6 +11,7 @@ void initializeGameplayButtons(GameplayButtons& buttons, GameplayAssets& assets)
 void initializeGameplayStructs(GameData& gameData, std::ofstream& logFile);
 
 void processGameplay(Game& game);
+void passTurn(Game& game);
 
 /* Funções gráficas */
 void initializeGameplayAssets(GameplayAssets& assets);

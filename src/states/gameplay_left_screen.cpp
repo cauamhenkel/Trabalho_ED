@@ -1,8 +1,32 @@
 #include "gameplay_left_screen.hpp"
 
 /* Funções lógicas */
+void initializeFridge(Button buttons[], GameplayAssets& assets){
+    float posY {Constants::YUnit * 57};
+    float initPosX {Constants::XUnit * 6};
+    float width {Constants::XUnit * 12};
+    float height {Constants::YUnit * 16};
+
+    for (int i {0} ; i < Perishables::Count ; ++i){
+        buttons[i].bounds = {initPosX + i * width, posY, width, height};
+    }
+}
+
 void initializeGriddle(Button buttons[], GameplayAssets& assets){
-    
+    float initPosX {Constants::XUnit * 55};
+    float initPosY {Constants::YUnit * 57};
+    float slotWidth {Constants::XUnit * 6};
+    float slotHeight {slotWidth};
+    float xDist {Constants::XUnit * 3};
+
+    int rows {2};
+    int collumns {3};
+
+    for (int i {0} ; i < rows ; ++i){
+        for (int j {0} ; j < collumns ; ++j){
+            buttons[i * collumns + j].bounds = {initPosX + (slotWidth + xDist) * j, initPosY + slotHeight * i, slotWidth, slotHeight};
+        }
+    }
 }
 
 void processLeftScreen(Game& game){
@@ -14,14 +38,67 @@ void processLeftScreen(Game& game){
         return; // o clique já foi usado para trocar de tela, não pode também clicar em um botão
     }
 
+    processFridge(game);
     processGriddle(game);
 }
 void updateLeftScreenButtons(GameplayButtons& buttons){
     updateButtons(buttons.griddle, Constants::GriddleSlots);
+    updateButtons(buttons.fridge, Perishables::Count);
+}
+
+void processFridge(Game& game){
+    Button* buttons {game.buttons.gameplayButtons.fridge};
+    Ingredient& hand {game.gameData.ingredientOnHand};
+
+    static constexpr char fridgeIngredients[] {
+        Ingredients::BurgerMeat,
+        Ingredients::Bacon,
+        Ingredients::FriedEgg
+    };
+
+    for (int i {0} ; i < Perishables::Count ; ++i){
+        if (buttons[i].isClicked()){
+            if (hand.ingredient == Ingredients::None){
+                int remainingTurns {getRemainingTurns({fridgeIngredients[i], IngredientState::NeedPreparation, 0})};
+                hand = {fridgeIngredients[i], IngredientState::NeedPreparation, remainingTurns};
+            }
+            else if (hand.ingredient == fridgeIngredients[i] && hand.state == IngredientState::NeedPreparation){
+                hand = {Ingredients::None, IngredientState::Prepared, 0};
+            }
+        }
+    }
 }
 
 void processGriddle(Game& game){
+    Button* buttons {game.buttons.gameplayButtons.griddle};
+    Ingredient* slots {game.gameData.griddle};
+    Ingredient& hand {game.gameData.ingredientOnHand};
+    Ingredient none {Ingredients::None, IngredientState::Prepared, 0};
 
+    static constexpr char validIngredients[]{
+        Ingredients::BurgerMeat,
+        Ingredients::Bacon,
+        Ingredients::FriedEgg
+    };
+
+    for (int i {0} ; i < Constants::GriddleSlots ; ++i){
+        if (buttons[i].isClicked() && slots[i].ingredient == Ingredients::None){
+            // muda o estado do ovo para sair da casca
+            if (hand.ingredient == Ingredients::FriedEgg && hand.state == IngredientState::NeedPreparation){
+                hand.state = IngredientState::HalfPrepared;
+            }
+            for (int j {0} ; j < std::size(validIngredients) ; ++j){
+                if (hand.ingredient == validIngredients[j]){
+                    slots[i] = hand;
+                    hand = none;
+                }
+            }
+        }
+        else if (buttons[i].isClicked() && hand.ingredient == Ingredients::None){
+            hand = slots[i];
+            slots[i] = none;
+        }
+    }
 }
 
 /* Funções gráficas */
@@ -33,9 +110,46 @@ void drawLeftScreen(const Game& game){
         drawArrow(game.assets.gameplayAssets.arrow, true);
     }
 
+    drawFridge(game);
     drawGriddle(game);
 }
 
+void drawFridge(const Game& game){
+    const Button* buttons {game.buttons.gameplayButtons.fridge};
+    Color colors[] {RED, YELLOW, RED};
+
+    for (int i {0} ; i < Perishables::Count ; ++i){
+        Rectangle bounds {buttons[i].bounds};
+        DrawRectangle(bounds.x, bounds.y, bounds.width, bounds.height, colors[i]);
+    }
+}
+
 void drawGriddle(const Game& game){
+    const Button* buttons {game.buttons.gameplayButtons.griddle};
+    const Ingredient* slots {game.gameData.griddle};
+
+    float xMargin {Constants::XUnit};
+    float yMargin {Constants::XUnit};
+
+    Rectangle boundsLeftCorner {buttons[0].bounds};
+    Rectangle boundsRightCorner {buttons[Constants::GriddleSlots - 1].bounds};
+
+    float posX {boundsLeftCorner.x - xMargin};
+    float posY {boundsLeftCorner.y - yMargin};
+    float width {(boundsRightCorner.x + boundsRightCorner.width) - boundsLeftCorner.x + 2 * xMargin};
+    float height {(boundsRightCorner.y + boundsRightCorner.height) - boundsLeftCorner.y + 2 * yMargin};
+
+    DrawRectangle(posX, posY, width, height, BLACK);
+
+    float radius {Constants::XUnit * 2};
+    for (int i {0} ; i < Constants::GriddleSlots ; ++i){
+        Rectangle bounds {buttons[i].bounds};
+        Vector2 center {bounds.x + bounds.width / 2.0f, bounds.y + bounds.height / 2.0f};
+        DrawCircle(center.x, center.y, radius, GRAY);
+        DrawCircle(center.x, center.y, radius - Constants::XUnit * 0.2f, BLACK);
     
+        if (slots[i].ingredient != Ingredients::None){
+            drawIngredient(game.assets.gameplayAssets.ingredients, slots[i], center, bounds.width * 0.75f);
+        }
+    }
 }

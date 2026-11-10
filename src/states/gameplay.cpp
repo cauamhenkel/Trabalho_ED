@@ -2,6 +2,7 @@
 
 /* Funções lógicas */
 void initializeGameplayButtons(GameplayButtons& buttons, GameplayAssets& assets){
+    // Inicializa botoes da tela principal
     initializeBreads(buttons.breads, assets);
     initializeBottles(buttons.bottles, assets);
     initializeCounterTops(buttons.counterTops, assets);
@@ -9,6 +10,10 @@ void initializeGameplayButtons(GameplayButtons& buttons, GameplayAssets& assets)
     initializePerishablePiles(buttons.perishables, assets);
     initializePlates(buttons.plates, assets);
     initializeTrash(buttons.trash, assets);
+
+    // Inicializa botões da tela da esquerda
+    initializeFridge(buttons.fridge, assets);
+    initializeGriddle(buttons.griddle, assets);
 }
 
 void logFileAppendAvlStuff(std::ofstream& logFile, const Orders& orders){
@@ -67,6 +72,11 @@ void initializeGameplayStructs(GameData& gameData, std::ofstream& logFile){
         gameData.perishablePiles[i].initialize(Constants::HeapMaxSize);
     }
 
+    // reseta a chapa
+    for (int i {0} ; i < Constants::GriddleSlots ; ++i){
+        gameData.griddle[i].ingredient = Ingredients::None;
+    }
+
     gameData.ingredientOnHand = {Ingredients::None, IngredientState::Prepared, 0};
     gameData.stamina = Constants::MaxStamina;
     gameData.points = 0;
@@ -98,6 +108,11 @@ void processGameplay(Game& game){
         changeGameState(game, GameState::PauseMenu);
         return; // pausou: o resto do quadro (cliques, etc.) não deve ser processado
     }
+    //////////////////////////////////////////////////////////////////////////
+    if (IsKeyPressed(KEY_P)){
+        game.gameData.passTurn = true;
+    }
+    /////////////////////////////////////////////////////////////////////
     // processa só as coisas dessa tela
     switch (game.gameData.currentScreen){
     case GameplayState::MainScreen:
@@ -129,13 +144,29 @@ void processGameplay(Game& game){
 
     // calcula todas as coisas de quando se passa um turno
     if (game.gameData.passTurn){
-        for(int i=0; i<Constants::ClientsBeingServed; i++){
-            game.gameData.currentClients[i].patience--;
-            if(game.gameData.currentClients[i].patience<=0){
-                moveNextClientToCurrent(game.gameData.clients, game.gameData.currentClients, i);
-            }
-        }
+        passTurn(game);
         game.gameData.passTurn = false;
+    }
+}
+
+void passTurn(Game& game){
+    // logica dos clientes
+    for(int i=0; i<Constants::ClientsBeingServed; i++){
+        game.gameData.currentClients[i].patience--;
+        
+        if(game.gameData.currentClients[i].patience<=0){
+            moveNextClientToCurrent(game.gameData.clients, game.gameData.currentClients, i);
+        }
+    }
+    Ingredient* griddleSlots {game.gameData.griddle};
+    for (int i {0} ; i < Constants::GriddleSlots ; ++i){
+        if (griddleSlots[i].remainingTurns > 0){
+            --griddleSlots[i].remainingTurns;
+        }
+        if (griddleSlots[i].remainingTurns <= 0){
+            griddleSlots[i].state = getNewState(griddleSlots[i]);
+            griddleSlots[i].remainingTurns = getRemainingTurns(griddleSlots[i]);
+        }
     }
 }
 

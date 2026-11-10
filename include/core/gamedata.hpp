@@ -25,6 +25,7 @@ struct GameData{
     // inventarios
     // Geral
     Ingredient ingredientOnHand {};
+    HandTool tool {HandTool::Hand};
 
     // Tela principal
     bool bottleOnPlace[Bottles::Count] {};
