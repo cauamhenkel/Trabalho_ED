@@ -10,11 +10,13 @@ void Button::update(bool interactive){
     }
 }
 
-bool Button::isClicked() {
-    if (hovered && IsMouseButtonPressed(MOUSE_BUTTON_LEFT)){
-        pressed = true;
-        lastTimeClicked = GetTime();
-        return true;
+bool Button::isClicked(bool testRightClick) {
+    if (hovered){
+        if (!testRightClick && IsMouseButtonPressed(MOUSE_BUTTON_LEFT) || testRightClick && IsMouseButtonPressed(MOUSE_BUTTON_RIGHT)){
+            pressed = true;
+            lastTimeClicked = GetTime();
+            return true;
+        }
     }
     return false;
 }

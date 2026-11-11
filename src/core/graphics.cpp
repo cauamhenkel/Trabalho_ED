@@ -11,9 +11,12 @@ void initializeAssets(Assets& assets){
 void initializeGeneralAssets(GeneralAssets& assets){
     std::string path {"../assets/general_assets/sprites/"};
     
-    assets.cursor = LoadTexture((path + "Cursor.png").c_str());
     assets.menuBackground = LoadTexture((path + "Menu_background.png").c_str());
     assets.title = LoadTexture((path + "Title.png").c_str());
+
+    assets.cursors[CursorsTex::Cursor] = LoadTexture((path + "Cursor.png").c_str());
+    assets.cursors[CursorsTex::Spatula] = LoadTexture((path + "Spatula.png").c_str());
+    assets.cursors[CursorsTex::Knife] = LoadTexture((path + "Knife.png").c_str());
 
     assets.font = LoadFont("../assets/general_assets/Itim_Regular.ttf");
 }
@@ -39,19 +42,37 @@ void drawGame(const Game& game){
         // fazer os outros...
     }
 
-    drawCursor(game.assets.generalAssets);
+    drawCursor(game.gameState, game.gameData.tool, game.assets.generalAssets);
     EndDrawing();
 }
 
-void drawCursor(const GeneralAssets& assets){
+void drawCursor(const GameState& state, const HandTool& tool, const GeneralAssets& assets){
     Vector2 pos {GetMousePosition()};
-    const Texture2D& tex = assets.cursor;
-    const float height = (float)Constants::YUnit * 4;
-    const float width = widthFromHeight(tex, height);
-
-    Rectangle dest {pos.x, pos.y, width, height};
-
-    drawTexture(tex, dest, false);
+    const Texture2D* texs = assets.cursors;
+    Texture2D tex {};
+    Rectangle dest {};
+    float height = (float)Constants::YUnit * 5;
+    float width {};
+    if (state != GameState::InGame){
+        tex = {texs[CursorsTex::Cursor]};
+        width = widthFromHeight(tex, height);
+    }
+    else{
+        switch (tool){
+        case HandTool::Hand:
+            tex = texs[CursorsTex::Cursor];
+            break;
+        case HandTool::Spatula:
+            tex = texs[CursorsTex::Spatula];
+            break;
+        case HandTool::Knife:
+            tex = texs[CursorsTex::Knife];
+            break;
+        }
+    }
+    width = widthFromHeight(tex, height);
+    dest = {pos.x, pos.y, width, height};
+    drawTexture(tex, dest);
 }
 
 void unloadAssets(Assets& assets){
@@ -63,9 +84,12 @@ void unloadAssets(Assets& assets){
 }
 
 void unloadGeneralAssets(GeneralAssets& assets){
-    UnloadTexture(assets.cursor);
     UnloadTexture(assets.menuBackground);
     UnloadTexture(assets.title);
+
+    for (int i {0} ; i < CursorsTex::Count ; ++i){
+        UnloadTexture(assets.cursors[i]);
+    }
 
     UnloadFont(assets.font);
 }

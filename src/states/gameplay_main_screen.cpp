@@ -142,9 +142,10 @@ void processBreads(Game& game){
         Ingredients::BottomBread
     };
     Ingredient& hand {game.gameData.ingredientOnHand};
+    HandTool tool {game.gameData.tool};
 
     for (int i {0} ; i < Breads::Count ; ++i){
-        if (buttons[i].isClicked()){
+        if (tool == HandTool::Hand && buttons[i].isClicked()){
             if (hand.ingredient == Ingredients::None){
                 hand = {breads[i], IngredientState::Prepared, 0};
             }
@@ -162,9 +163,10 @@ void processBottles(Game& game){
         {Ingredients::Mustard, IngredientState::Bottle, 0}
     };
     Ingredient& hand {game.gameData.ingredientOnHand};
+    HandTool tool {game.gameData.tool};
 
     for (int i {0} ; i < Bottles::Count ; ++i){
-        if (buttons[i].isClicked()){
+        if (tool == HandTool::Hand && buttons[i].isClicked()){
             if (hand.ingredient == Ingredients::None){
                 hand = bottles[i];
                 game.gameData.bottleOnPlace[i] = false;
@@ -188,11 +190,13 @@ void processCounterTops(Game& game){
     };  
 
     Ingredient& hand {game.gameData.ingredientOnHand};
+    HandTool tool {game.gameData.tool};
+
     int* stock {game.gameData.counterTops};
     Button* buttons {game.buttons.gameplayButtons.counterTops};
 
     for (int i {0} ; i < CounterTops::Count ; ++i){
-        if (buttons[i].isClicked()){
+        if (tool == HandTool::Hand && buttons[i].isClicked()){
             if (hand.ingredient == Ingredients::None){                 // mão vazia: pega
                 if (isUnlimited(i) || stock[i] > 0){
                     hand = {counterTopIngredients[i], IngredientState::Prepared, 0};
@@ -215,9 +219,10 @@ void processDeliverBells(Game& game){
     Button* bells {game.buttons.gameplayButtons.deliverBells};
     Hamburger* burgers {game.gameData.burgers};
     Client* clients {game.gameData.currentClients};
+    HandTool tool {game.gameData.tool};
     
     for (int i {0} ; i < Constants::ClientsBeingServed ; ++i){
-        if (bells[i].isClicked()){
+        if (tool == HandTool::Hand && bells[i].isClicked()){
 
             if (!clients[i].valid || clients[i].timeOfDeliver > 0){
                 continue;
@@ -233,6 +238,8 @@ void processPerishables(Game& game){
     Button* buttons {game.buttons.gameplayButtons.perishables};
     MinHeap* piles {game.gameData.perishablePiles};
     Ingredient& hand {game.gameData.ingredientOnHand};
+    HandTool tool {game.gameData.tool};
+    
     char ing[]{
         Ingredients::BurgerMeat,
         Ingredients::FriedEgg,
@@ -240,7 +247,7 @@ void processPerishables(Game& game){
     };
 
     for (int i {0} ; i < Perishables::Count ; ++i){
-        if (buttons[i].isClicked()){
+        if (tool == HandTool::Hand && buttons[i].isClicked()){
             if (piles[i].size > 0 && hand.ingredient == Ingredients::None){
                 piles[i].extractMin(hand);
             }
@@ -256,14 +263,15 @@ void processPlates(Game& game){
     Button* buttons {game.buttons.gameplayButtons.plates};
     Ingredient& hand {game.gameData.ingredientOnHand};
     Hamburger* burgers {game.gameData.burgers};
-    
+    HandTool tool {game.gameData.tool};
+
     static constexpr char bottles[] {
         Ingredients::Ketchup,
         Ingredients::Mustard
     };
 
     for (int i {0} ; i < Plates::Count ; ++i){
-        if(buttons[i].isClicked()){
+        if(tool == HandTool::Hand && buttons[i].isClicked()){
             if (hand.ingredient == Ingredients::None){
                 Ingredient out;
                 // se tiver algo devolve, a não ser que seja molho

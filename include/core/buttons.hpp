@@ -10,7 +10,7 @@ struct Button{
     double lastTimeClicked {};
 
     void update(bool interactive = true);
-    bool isClicked();
+    bool isClicked(bool testRightClick = false);
 
     // Limpa hovered/pressed sem mexer nos bounds
     void reset();
@@ -83,6 +83,7 @@ struct GameplayButtons{
     // Botoes da tela da esquerda
     Button griddle[Constants::GriddleSlots] {};
     Button fridge[Perishables::Count] {};
+    Button spatulaHolder {};
 };
 
 /* Funções auxiliares */

@@ -14,6 +14,7 @@ void initializeGameplayButtons(GameplayButtons& buttons, GameplayAssets& assets)
     // Inicializa botões da tela da esquerda
     initializeFridge(buttons.fridge, assets);
     initializeGriddle(buttons.griddle, assets);
+    initializeSpatulaHolder(buttons.spatulaHolder, assets);
 }
 
 void logFileAppendAvlStuff(std::ofstream& logFile, const Orders& orders){
@@ -107,6 +108,7 @@ void initializeGameplayStructs(GameData& gameData, std::ofstream& logFile){
     }
 
     gameData.ingredientOnHand = {Ingredients::None, IngredientState::Prepared, 0};
+    gameData.tool = HandTool::Hand;
     gameData.stamina = Constants::MaxStamina;
     gameData.points = 0;
 
@@ -140,6 +142,12 @@ void processGameplay(Game& game){
     //////////////////////////////////////////////////////////////////////////
     if (IsKeyPressed(KEY_P)){
         game.gameData.passTurn = true;
+    }
+    if (IsKeyPressed(KEY_H)){
+        game.gameData.tool = HandTool::Hand;
+    }
+    if (IsKeyPressed(KEY_K)){
+        game.gameData.tool = HandTool::Knife;
     }
     /////////////////////////////////////////////////////////////////////
     // processa só as coisas dessa tela
@@ -187,6 +195,7 @@ void passTurn(Game& game){
             moveNextClientToCurrent(game.gameData.clients, game.gameData.currentClients, i);
         }
     }
+    // Lógica pra passar o turno na chapa
     Ingredient* griddleSlots {game.gameData.griddle};
     for (int i {0} ; i < Constants::GriddleSlots ; ++i){
         if (griddleSlots[i].remainingTurns > 0){
@@ -196,6 +205,19 @@ void passTurn(Game& game){
             griddleSlots[i].state = getNewState(griddleSlots[i]);
             griddleSlots[i].remainingTurns = getRemainingTurns(griddleSlots[i]);
         }
+    }
+
+    // Lógica para passar o turno na heap
+    MinHeap* heaps {game.gameData.perishablePiles};
+    for (int i {0} ; i < Perishables::Count ; ++i){
+        for (int j {heaps[i].size - 1} ; j >= 0 ; --j){
+            if (heaps[i].arr[j].remainingTurns > 0){
+                --(heaps[i].arr[j].remainingTurns);
+            }
+            if (heaps[i].arr[j].remainingTurns <= 0){
+                heaps[i].arr[j].state = IngredientState::Rotten;
+            }
+        }   
     }
 }
 
@@ -243,10 +265,12 @@ void initializeGameplayAssets(GameplayAssets& assets){
     assets.ingResizes[IngredientsTex::BottomBread] = {0.8f, 0.3f, 0.0f};
     
     assets.ingredients[IngredientsTex::KetchupBottle] = LoadTexture((ingPath + "Ketchup_bottle.png").c_str());
+    assets.ingResizes[IngredientsTex::KetchupBottle] = {0.5f, 0.2f, 0.0f};
     assets.ingredients[IngredientsTex::Ketchup] = LoadTexture((ingPath + "Ketchup.png").c_str());
     assets.ingResizes[IngredientsTex::Ketchup] = {0.8f, 0.1f, 0.1f};
 
     assets.ingredients[IngredientsTex::MustardBottle] = LoadTexture((ingPath + "Mustard_bottle.png").c_str());
+    assets.ingResizes[IngredientsTex::MustardBottle] = {0.5f, 0.2f, 0.0f};
     assets.ingredients[IngredientsTex::Mustard] = LoadTexture((ingPath + "Mustard.png").c_str());
     assets.ingResizes[IngredientsTex::Mustard] = {0.8f, 0.1f, 0.1f};
 
@@ -279,6 +303,7 @@ void initializeGameplayAssets(GameplayAssets& assets){
     assets.ingredients[IngredientsTex::RottenMeat] = LoadTexture((ingPath + "Rotten_meat.png").c_str());
 
     assets.ingredients[IngredientsTex::Egg] = LoadTexture((ingPath + "Egg.png").c_str());
+    assets.ingResizes[IngredientsTex::Egg] = {0.5f, 0.2f, 0.0f};
     assets.ingredients[IngredientsTex::RawEgg] = LoadTexture((ingPath + "Raw_egg.png").c_str());
     assets.ingredients[IngredientsTex::FriedEgg] = LoadTexture((ingPath + "Fried_egg.png").c_str());
     assets.ingredients[IngredientsTex::BurntFriedEgg] = LoadTexture((ingPath + "Burnt_fried_egg.png").c_str());
@@ -304,10 +329,18 @@ void drawGameplay(const Game& game){
         break;
     }
     // desenha o ingrediente na tela e o hud por ultimo
-    if (game.gameData.ingredientOnHand.ingredient != Ingredients::None){
-        drawIngredient(game.assets.gameplayAssets.ingredients, game.gameData.ingredientOnHand, GetMousePosition(), (float)Constants::YUnit * 8);
-    }
+    drawIngredientOnHand(game);
     drawHud(game);
+}
+
+void drawIngredientOnHand(const Game& game){
+    const Ingredient& hand {game.gameData.ingredientOnHand};
+    const IngResize* resizes {game.assets.gameplayAssets.ingResizes};
+    if (hand.ingredient != Ingredients::None){
+        float widthScale {resizes[getIngredientTexId(hand)].widthScale};
+        float width {(float) Constants::XUnit * 7 * widthScale};
+        drawIngredient(game.assets.gameplayAssets.ingredients, game.gameData.ingredientOnHand, GetMousePosition(), width);
+    }
 }
 
 void drawHud(const Game& game){

@@ -43,18 +43,11 @@ tela da direita: tela onde é cortado o queijo, a cebola e o tomate
 
 - Alterar inicialização de variaveis pra usar {} pra maior consistência (alguns usam =)
 
-- Adicionar um método de verificação mais correto por parte dos hamburgueres, fazendo comparações
-não apenas entre caracteres, mas dando pontos diferentes para cada estado do ingrediente
-- Fazer os pontos (provavelmente vai ser muito diferente doq o sor colocou)
+- tambem tem que salvar informações toda vez que sai do jogo para o menu (fazer essa porcaria)
 
-- Fazer alguma função para resetar alguns dados do jogo a cada novo jogo 
-(chamada só no inicio para ter certeza que o pause funciona)
-provavelmente vai ser no processMainMenu()
-- tambem tem que salvar informações toda vez que sai do jogo para o menu
-
-///////////////////////////////////////////////////////
-Basicamente no gameplay initButtons algo assim tem que iniciar o bounds do sininho 
-tem imagem de referencia para ter uma ideia
-depois é só desenhar e adicionar interação
-
+Locais onde algumas coisas de balanceamento estão localizadas (acho que tem q trocar essa merda, tenho q dar ideia dps)
+- Remaining turns e estado pós passagem de turno estão nas funções getNewState e 
+getRemainingTurns no gameplay_main_screen
+- os turnos que o ingrediente ganha após ir pra pilha tão em processGriddle em gameplay_left_screen (tenho que mudar eu acho)
+- sei la ir acrescentando. Ver possibilidades de deixar o balanceamento do jogo mais modular e facil de modificar
 */

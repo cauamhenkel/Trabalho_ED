@@ -29,6 +29,15 @@ void initializeGriddle(Button buttons[], GameplayAssets& assets){
     }
 }
 
+void initializeSpatulaHolder(Button& button, GameplayAssets& assets){
+    float posX {Constants::XUnit * 63};
+    float posY {Constants::YUnit * 6};
+    float width {Constants::XUnit * 8};
+    float height {Constants::YUnit * 18};
+
+    button.bounds = {posX, posY, width, height};
+}
+
 void processLeftScreen(Game& game){
     updateLeftScreenButtons(game.buttons.gameplayButtons);
     // testa para mudar de tela
@@ -40,15 +49,19 @@ void processLeftScreen(Game& game){
 
     processFridge(game);
     processGriddle(game);
+    processSpatulaHolder(game);
 }
 void updateLeftScreenButtons(GameplayButtons& buttons){
     updateButtons(buttons.griddle, Constants::GriddleSlots);
     updateButtons(buttons.fridge, Perishables::Count);
+    
+    buttons.spatulaHolder.update();
 }
 
 void processFridge(Game& game){
     Button* buttons {game.buttons.gameplayButtons.fridge};
     Ingredient& hand {game.gameData.ingredientOnHand};
+    HandTool tool {game.gameData.tool};
 
     static constexpr char fridgeIngredients[] {
         Ingredients::BurgerMeat,
@@ -57,7 +70,7 @@ void processFridge(Game& game){
     };
 
     for (int i {0} ; i < Perishables::Count ; ++i){
-        if (buttons[i].isClicked()){
+        if (tool == HandTool::Hand && buttons[i].isClicked()){
             if (hand.ingredient == Ingredients::None){
                 int remainingTurns {getRemainingTurns({fridgeIngredients[i], IngredientState::NeedPreparation, 0})};
                 hand = {fridgeIngredients[i], IngredientState::NeedPreparation, remainingTurns};
@@ -73,31 +86,80 @@ void processGriddle(Game& game){
     Button* buttons {game.buttons.gameplayButtons.griddle};
     Ingredient* slots {game.gameData.griddle};
     Ingredient& hand {game.gameData.ingredientOnHand};
+    HandTool tool {game.gameData.tool};
     Ingredient none {Ingredients::None, IngredientState::Prepared, 0};
+    MinHeap* piles {game.gameData.perishablePiles};
 
     static constexpr char validIngredients[]{
         Ingredients::BurgerMeat,
         Ingredients::Bacon,
         Ingredients::FriedEgg
     };
+    // Basicamente o remaining turns que vai ter ser pra pilha (diferente de estar na chapa)
+    static constexpr int remainingTurnsOnPile[]{
+        4, // Hamburguer
+        4, // Bacon
+        3  // Ovo
+    };
 
     for (int i {0} ; i < Constants::GriddleSlots ; ++i){
-        if (buttons[i].isClicked() && slots[i].ingredient == Ingredients::None){
-            // muda o estado do ovo para sair da casca
-            if (hand.ingredient == Ingredients::FriedEgg && hand.state == IngredientState::NeedPreparation){
-                hand.state = IngredientState::HalfPrepared;
-            }
-            for (int j {0} ; j < std::size(validIngredients) ; ++j){
-                if (hand.ingredient == validIngredients[j]){
-                    slots[i] = hand;
-                    hand = none;
+        if (tool == HandTool::Hand && buttons[i].isClicked()){
+            if (slots[i].ingredient == Ingredients::None){
+                // muda o estado do ovo para sair da casca
+                if (hand.ingredient == Ingredients::FriedEgg && hand.state == IngredientState::NeedPreparation){
+                    hand.state = IngredientState::HalfPrepared;
+                }
+                for (int j {0} ; j < std::size(validIngredients) ; ++j){
+                    if (hand.ingredient == validIngredients[j]){
+                        slots[i] = hand;
+                        hand = none;
+                    }
                 }
             }
+            else if (hand.ingredient == Ingredients::None){
+                hand = slots[i];
+                slots[i] = none;
+            }
         }
-        else if (buttons[i].isClicked() && hand.ingredient == Ingredients::None){
-            hand = slots[i];
+        if (tool == HandTool::Spatula && buttons[i].isClicked()){
+            if (slots[i].ingredient == Ingredients::BurgerMeat){
+                if (slots[i].state == IngredientState::Prepared){
+                    slots[i].remainingTurns = remainingTurnsOnPile[0];
+                }
+                piles[Perishables::Meat].insert(slots[i]);
+            }
+            if (slots[i].ingredient == Ingredients::Bacon){
+                if (slots[i].state == IngredientState::Prepared){
+                    slots[i].remainingTurns = remainingTurnsOnPile[1];
+                }
+                piles[Perishables::Bacon].insert(slots[i]);
+            }
+            if (slots[i].ingredient == Ingredients::FriedEgg){
+                if (slots[i].state == IngredientState::Prepared){
+                    slots[i].remainingTurns = remainingTurnsOnPile[2];
+                }
+                piles[Perishables::FriedEgg].insert(slots[i]);
+            }
             slots[i] = none;
         }
+        // testa o botão direito (serve só pra virar o hamburguer)
+        if (tool == HandTool::Spatula && buttons[i].isClicked(true)){
+            if (slots[i].ingredient == Ingredients::BurgerMeat && slots[i].state == IngredientState::HalfPrepared){
+                slots[i].state = IngredientState::HalfPreparedFlipped;
+            }
+        }
+    }
+}
+
+void processSpatulaHolder(Game& game){
+    Button& button {game.buttons.gameplayButtons.spatulaHolder};
+    HandTool& tool {game.gameData.tool};
+
+    if (tool == HandTool::Hand && button.isClicked()){
+        tool = HandTool::Spatula;
+    }
+    else if (tool == HandTool::Spatula && button.isClicked()){
+        tool = HandTool::Hand;
     }
 }
 
@@ -112,6 +174,7 @@ void drawLeftScreen(const Game& game){
 
     drawFridge(game);
     drawGriddle(game);
+    drawSpatulaHolder(game);
 }
 
 void drawFridge(const Game& game){
@@ -152,4 +215,9 @@ void drawGriddle(const Game& game){
             drawIngredient(game.assets.gameplayAssets.ingredients, slots[i], center, bounds.width * 0.75f);
         }
     }
+}
+
+void drawSpatulaHolder(const Game& game){
+    Rectangle bounds {game.buttons.gameplayButtons.spatulaHolder.bounds};
+    DrawRectangle(bounds.x, bounds.y, bounds.width, bounds.height, BLUE);
 }

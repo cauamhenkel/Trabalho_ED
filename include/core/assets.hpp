@@ -58,6 +58,15 @@ namespace CounterTopsTex{
     };
 }
 
+namespace CursorsTex{
+    enum Tex{
+        Cursor,
+        Spatula,
+        Knife,
+        Count
+    };
+}
+
 /* Structs para assets */
 struct ButtonTextures{
     Texture2D normal {};
@@ -78,7 +87,7 @@ struct IngResize{
 };
 
 struct GeneralAssets{
-    Texture2D cursor {};
+    Texture2D cursors[CursorsTex::Count] {};
     Texture2D menuBackground {};
     Texture2D title {};
 
