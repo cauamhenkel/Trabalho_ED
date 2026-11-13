@@ -84,6 +84,10 @@ struct GameplayButtons{
     Button griddle[Constants::GriddleSlots] {};
     Button fridge[Perishables::Count] {};
     Button spatulaHolder {};
+
+    // Botoes da tela direita
+    Button cuttingBoard {};
+    Button knifeHolder {};
 };
 
 /* Funções auxiliares */

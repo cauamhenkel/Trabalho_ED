@@ -84,7 +84,12 @@ IngredientsTex::Tex getIngredientTexId(Ingredient ing){
         break;
     
     case Ingredients::Onion:
-        return IngredientsTex::OnionSlice;
+        switch (ing.state){
+        case IngredientState::NeedPreparation:
+            return IngredientsTex::Onion;
+        case IngredientState::Prepared:
+            return IngredientsTex::OnionSlice;
+        }
 
     case Ingredients::Tomato:
         switch (ing.state){

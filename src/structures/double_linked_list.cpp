@@ -55,20 +55,3 @@ void Hamburger::destroy(){
     bottom = nullptr;
     size = 0;
 }
-
-bool Hamburger::matchesOrder(const Order& order){
-    if ((std::size_t)size != order.order.size()){
-        return false;
-    }
-    NodeDList* current {bottom};
-    
-    // A string é lida de baixo pra cima, então se lê a stack de baixo pra cima também
-    for (char ing : order.order){
-        if (current->data.ingredient != ing){
-            return false;
-        }
-        // anda de trás pra frente
-        current = current->prev;
-    }
-    return true;
-}

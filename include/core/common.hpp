@@ -122,6 +122,10 @@ namespace Clients{
     enum Id{
         HollowKnight,
         //Porrento,
+        Natan,
+        Marco,
+        LonelinessAndDespair,
+        Rona,
         Count
     };
     enum Pos{
@@ -147,8 +151,8 @@ namespace CounterTops{
 namespace Perishables{
     enum Id{
         Meat,
-        FriedEgg,
         Bacon,
+        FriedEgg,
         Count
     };
 }
@@ -172,6 +176,7 @@ struct Ingredient{
     char ingredient {};       // Salva qual ingrediente é
     IngredientState state {}; // salva o estado (precisa ser preparado, parcialmente preparado, está pronto, está preparado)
     int remainingTurns {};    // Salva o tempo para estragar se o ingrediente é perecivel
+    int remainingCuts {};     // Salva o numero de vezes que ainda dá para cortar determinado ingrediente
 };
 
 struct Client{

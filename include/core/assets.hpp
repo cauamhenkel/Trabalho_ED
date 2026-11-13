@@ -109,6 +109,9 @@ struct GameplayAssets{
     Texture2D ingredients[IngredientsTex::Count] {};
     IngResize ingResizes[IngredientsTex::Count] {};
     Texture2D counterTops[CounterTopsTex::Count] {};
+
+    Texture2D griddle {};
+    Texture2D hightlight {};
 };
 
 struct MainMenuAssets{

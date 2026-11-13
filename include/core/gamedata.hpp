@@ -36,6 +36,11 @@ struct GameData{
     // Tela da esquerda
     Ingredient griddle[Constants::GriddleSlots] {};
 
+    // Tela da direita
+    Ingredient cuttingBoard {};
+    Hamburger cutPile {}; // pilha de ingredientes. Vou reutilizar tudo que uso no hamburguer porque é conveniente
+    // Sim essa decisão é questionavel mas é mais rapido assim, desculpe engenharia de software
+
     Timer totalSecondsOfGamplay {}; // Segundos q uma sessão de Gameplay durour;
     Timer secondsInAFrame {}; // Timer para monitar o tempo q um frame do processGameplay() demorou;
 

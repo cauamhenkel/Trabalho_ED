@@ -15,6 +15,10 @@ void initializeGameplayButtons(GameplayButtons& buttons, GameplayAssets& assets)
     initializeFridge(buttons.fridge, assets);
     initializeGriddle(buttons.griddle, assets);
     initializeSpatulaHolder(buttons.spatulaHolder, assets);
+
+    // Inicializa os botões da tela da direita
+    initializeCuttingBoard(buttons.cuttingBoard, assets);
+    initializeKnifeHolder(buttons.knifeHolder, assets);
 }
 
 void logFileAppendAvlStuff(std::ofstream& logFile, const Orders& orders){
@@ -78,22 +82,22 @@ void initializeGameplayStructs(GameData& gameData, std::ofstream& logFile){
     logFileAppendAvlStuff(logFile, gameData.orders);
     logFileAppendHashStuff(logFile, gameData.cache);
 
+    // Inicia os 3 primeiros clientes
     for(int i=0; i < Constants::ClientsBeingServed; i++){
         moveNextClientToCurrent(gameData.clients, gameData.currentClients, i);
-        std::cout<<"Client "<<i<<": "<<"\n";
-        std::cout<<"\tPatience: "<<gameData.currentClients[i].patience<<'\n';
-        std::cout<<"\tValid: "<<gameData.currentClients[i].valid<<'\n';
-        std::cout<<"\tId: "<<gameData.currentClients[i].id<<'\n';
-        std::cout<<"\tOrder: "<<"\n";
-        std::cout<<"\t\tCode: "<<gameData.currentClients[i].order.code<<'\n';
-        std::cout<<"\t\tString: "<<gameData.currentClients[i].order.order<<'\n';
     }
 
-    for(int i {0} ; i < Plates::Count ; ++i){
+    // sei la
+    for (int i {0} ; i < Plates::Count ; ++i){
         gameData.checkers[i].destroy();
         gameData.checkers[i].init(101);
     }
 
+    for (int i {0} ; i < Plates::Count ; ++i){
+        gameData.burgers[i].destroy();
+    }
+
+    // inicia os potes de molho
     for (int i {0} ; i < Bottles::Count ; ++i){
         gameData.bottleOnPlace[i] = true;
     }
@@ -142,12 +146,6 @@ void processGameplay(Game& game){
     //////////////////////////////////////////////////////////////////////////
     if (IsKeyPressed(KEY_P)){
         game.gameData.passTurn = true;
-    }
-    if (IsKeyPressed(KEY_H)){
-        game.gameData.tool = HandTool::Hand;
-    }
-    if (IsKeyPressed(KEY_K)){
-        game.gameData.tool = HandTool::Knife;
     }
     /////////////////////////////////////////////////////////////////////
     // processa só as coisas dessa tela
@@ -225,23 +223,47 @@ void passTurn(Game& game){
 void initializeGameplayAssets(GameplayAssets& assets){
     std::string path {"../assets/gameplay_assets/sprites/"};
 
+    // geral
     assets.arrow = LoadTexture((path + "Arrow.png").c_str());
     assets.background = LoadTexture((path + "Background.png").c_str());
     assets.counter = LoadTexture((path + "Counter.png").c_str());
-    assets.plate = LoadTexture((path + "Plate.png").c_str());
     assets.trash = LoadTexture((path + "Trash.png").c_str());
 
+    // tela principal
+    assets.plate = LoadTexture((path + "Plate.png").c_str());
     assets.breads[Breads::TopBread] = LoadTexture((path + "Top_bread_window.png").c_str());
     assets.breads[Breads::BottomBread] = LoadTexture((path + "Bottom_bread_window.png").c_str());
 
     assets.bell = LoadTexture((path + "Bell.png").c_str());
     assets.speechBubble = LoadTexture((path + "Speech_bubble.png").c_str());
 
+    // tela da esquerda
+    assets.griddle = LoadTexture((path + "Griddle.png").c_str());
+    assets.hightlight = LoadTexture((path + "Highlight.png").c_str());
+
+    // um monte de coisa de varios lugares
+
     std::string clientsPath {"../assets/gameplay_assets/sprites/clients/"};
 
     assets.clients[Clients::HollowKnight].happy = LoadTexture((clientsPath + "Happy_hollow_knight.png").c_str());
     assets.clients[Clients::HollowKnight].normal = LoadTexture((clientsPath + "Hollow_knight.png").c_str());
     assets.clients[Clients::HollowKnight].angry = LoadTexture((clientsPath + "Angry_hollow_knight.png").c_str());
+
+    assets.clients[Clients::Natan].happy = LoadTexture((clientsPath + "Happy_natan.png").c_str());
+    assets.clients[Clients::Natan].normal = LoadTexture((clientsPath + "Natan.png").c_str());
+    assets.clients[Clients::Natan].angry = LoadTexture((clientsPath + "Angry_natan.png").c_str());
+
+    assets.clients[Clients::Marco].happy = LoadTexture((clientsPath + "Happy_marco.png").c_str());
+    assets.clients[Clients::Marco].normal = LoadTexture((clientsPath + "Marco.png").c_str());
+    assets.clients[Clients::Marco].angry = LoadTexture((clientsPath + "Angry_marco.png").c_str());
+
+    assets.clients[Clients::LonelinessAndDespair].happy = LoadTexture((clientsPath + "Happy_loneliness_and_deapair.png").c_str());
+    assets.clients[Clients::LonelinessAndDespair].normal = LoadTexture((clientsPath + "Loneliness_and_deapair.png").c_str());
+    assets.clients[Clients::LonelinessAndDespair].angry = LoadTexture((clientsPath + "Angry_loneliness_and_deapair.png").c_str());
+
+    assets.clients[Clients::Rona].happy = LoadTexture((clientsPath + "Happy_rona.png").c_str());
+    assets.clients[Clients::Rona].normal = LoadTexture((clientsPath + "Rona.png").c_str());
+    assets.clients[Clients::Rona].angry = LoadTexture((clientsPath + "Angry_rona.png").c_str());
 
     std::string cTopPath {"../assets/gameplay_assets/sprites/counter_tops/"};
 
@@ -288,6 +310,7 @@ void initializeGameplayAssets(GameplayAssets& assets){
     assets.ingredients[IngredientsTex::CheddarCheese] = LoadTexture((ingPath + "Cheddar_cheese.png").c_str());
     assets.ingResizes[IngredientsTex::CheddarCheese] = {0.9f, 0.1f, -0.2f};
 
+    assets.ingredients[IngredientsTex::Onion] = LoadTexture((ingPath + "Onion.png").c_str());
     assets.ingredients[IngredientsTex::OnionSlice] = LoadTexture((ingPath + "Onion_slice.png").c_str());
     assets.ingResizes[IngredientsTex::OnionSlice] = {0.7f, 0.2f, 0.0f};
 

@@ -103,6 +103,10 @@ void processGame(Game& game){
 
 /* Destruição das variáveis */
 void destroyGame(Game& game){
+    for (int i {0} ; i < Plates::Count ; ++i){
+        game.gameData.burgers[i].destroy();
+    }
+    
     game.gameData.orders.destroy();
     game.gameData.clients.destroy();
     game.gameData.cache.destroy();
