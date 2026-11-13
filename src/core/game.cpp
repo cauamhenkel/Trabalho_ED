@@ -120,6 +120,7 @@ void destroyGame(Game& game){
     game.gameData.orders.destroy();
     game.gameData.clients.destroy();
     game.gameData.cache.destroy();
+    game.gameData.cutPile.destroy();
     game.history.destroy();
 }
 

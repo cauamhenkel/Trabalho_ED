@@ -112,6 +112,10 @@ void initializeGameplayStructs(GameData& gameData, std::ofstream& logFile){
         gameData.griddle[i].ingredient = Ingredients::None;
     }
 
+    // coisa da tela direita
+    gameData.cuttingBoard.ingredient = Ingredients::None;
+    gameData.cutPile.destroy();
+
     gameData.ingredientOnHand = {Ingredients::None, IngredientState::Prepared, 0};
     gameData.tool = HandTool::Hand;
     gameData.stamina = Constants::MaxStamina;

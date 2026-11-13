@@ -146,7 +146,6 @@ namespace Clients{
     };
 }
 
-
 namespace CounterTops{
     enum Id{
         Lettuce,
@@ -155,6 +154,14 @@ namespace CounterTops{
         CheddarCheese,
         Onion,
         Tomato,
+        Count
+    };
+}
+
+namespace CuttingBoard{
+    enum Id{
+        Board,
+        Pile,
         Count
     };
 }

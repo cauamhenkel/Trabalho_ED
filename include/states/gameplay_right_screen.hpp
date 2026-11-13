@@ -6,7 +6,7 @@
 
 /* Funções lógicas */
 void initializeBigCounterTops(Button buttons[], GameplayAssets& assets);
-void initializeCuttingBoard(Button& button, GameplayAssets& assets);
+void initializeCuttingBoard(Button button[], GameplayAssets& assets);
 void initializeKnifeHolder(Button& button, GameplayAssets& assets);
 
 void processRightScreen(Game& game);

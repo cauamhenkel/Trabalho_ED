@@ -86,7 +86,7 @@ struct GameplayButtons{
     Button spatulaHolder {};
 
     // Botoes da tela direita
-    Button cuttingBoard {};
+    Button cuttingBoard[CuttingBoard::Count] {};
     Button knifeHolder {};
     Button bigCounterTops[BigCounterTops::Count] {};
 };

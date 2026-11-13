@@ -242,8 +242,8 @@ void processPerishables(Game& game){
     
     char ing[]{
         Ingredients::BurgerMeat,
-        Ingredients::FriedEgg,
-        Ingredients::Bacon
+        Ingredients::Bacon,
+        Ingredients::FriedEgg
     };
 
     for (int i {0} ; i < Perishables::Count ; ++i){

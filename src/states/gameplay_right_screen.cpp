@@ -18,8 +18,15 @@ void initializeBigCounterTops(Button buttons[], GameplayAssets& assets){
     }
 }
 
-void initializeCuttingBoard(Button& button, GameplayAssets& assets){
+void initializeCuttingBoard(Button button[], GameplayAssets& assets){
+    float posY {Constants::YUnit * 60};
+    float initPosX {Constants::XUnit * 15};
+    float width {Constants::XUnit * 9};
+    float height {height};
+    float dist {Constants::XUnit * 4};
 
+    button[CuttingBoard::Board].bounds = {initPosX, posY, width, height};
+    button[CuttingBoard::Pile]. bounds = {initPosX + width + dist, posY, width, height};
 }
 
 void initializeKnifeHolder(Button& button, GameplayAssets& assets){
@@ -50,7 +57,10 @@ void updateRightScreenButtons(GameplayButtons& buttons){
         buttons.bigCounterTops[i].update();
     }
     
-    buttons.cuttingBoard.update();
+    for (int i {0} ; i < CuttingBoard::Count ; ++i){
+        buttons.cuttingBoard[i].update();
+    }
+
     buttons.knifeHolder.update();
 }
 
@@ -79,7 +89,71 @@ void processBigCounterTops(Game& game){
 }
 
 void processCuttingBoard(Game& game){
+    Button* buttons {game.buttons.gameplayButtons.cuttingBoard};
     
+    Ingredient& boardSlot {game.gameData.cuttingBoard};
+    Hamburger& pile {game.gameData.cutPile};
+    int* counterTops {game.gameData.counterTops};
+
+    Ingredient& hand {game.gameData.ingredientOnHand};
+    HandTool tool {game.gameData.tool};
+
+    static constexpr char validIngredients[] {
+        Ingredients::SwissCheese, 
+        Ingredients::CheddarCheese, 
+        Ingredients::Onion, 
+        Ingredients::Tomato
+    }; 
+
+    bool validIngredient {false};
+    for (int i {0} ; i < std::size(validIngredients) ; ++i){
+        if (boardSlot.ingredient == validIngredients[i]){
+            validIngredient = true;
+        }
+    }
+
+    if (buttons[CuttingBoard::Board].isClicked()){
+        if (tool == HandTool::Hand && hand.ingredient != Ingredients::None && boardSlot.ingredient == Ingredients::None){
+            boardSlot = hand;
+            hand.ingredient = Ingredients::None;
+        }
+        else if (tool == HandTool::Hand && hand.ingredient == Ingredients::None){
+            hand = boardSlot;
+            boardSlot.ingredient = Ingredients::None;
+        }
+        if (tool == HandTool::Knife && validIngredient){
+            pile.addIngredient({boardSlot.ingredient, IngredientState::Prepared});
+            --boardSlot.remainingCuts;
+            if (boardSlot.remainingCuts <= 0){
+                boardSlot.ingredient = Ingredients::None;
+            }
+        }
+    }
+    if (buttons[CuttingBoard::Pile].isClicked()){
+        if (tool == HandTool::Hand && hand.ingredient == Ingredients::None){
+            pile.removeIngredient(hand);
+        }
+        if (tool == HandTool::Knife){
+            Ingredient out {};
+            while (pile.size > 0){
+                pile.removeIngredient(out);
+                switch (out.ingredient){
+                case Ingredients::SwissCheese:
+                    ++counterTops[CounterTops::SwissCheese];
+                    break;
+                case Ingredients::CheddarCheese:
+                    ++counterTops[CounterTops::CheddarCheese];
+                    break;
+                case Ingredients::Tomato:
+                    ++counterTops[CounterTops::Tomato];
+                    break;
+                case Ingredients::Onion:
+                    ++counterTops[CounterTops::Onion];
+                    break;
+                }
+            }
+        }
+    }
 }
 
 void processKnifeHolder(Game& game){
@@ -120,7 +194,40 @@ void drawBigCounterTops(const Game& game){
 }
 
 void drawCuttingBoard(const Game& game){
+    const GameplayAssets& assets {game.assets.gameplayAssets};
+    const Button* buttons {game.buttons.gameplayButtons.cuttingBoard};
 
+    const Ingredient& boardSlot {game.gameData.cuttingBoard};
+    const Hamburger& pile {game.gameData.cutPile};
+
+    Rectangle boardBounds {buttons[CuttingBoard::Board].bounds};
+    Rectangle pileBounds {buttons[CuttingBoard::Pile].bounds};
+
+    float xMargin {Constants::XUnit * 2};
+    float yMargin {Constants::YUnit * 2};
+    float posX {boardBounds.x - xMargin};
+    float posY {boardBounds.y - yMargin};
+    float width {pileBounds.x + pileBounds.width - boardBounds.x + 2 * xMargin};
+    float height {boardBounds.height + 2 * yMargin};
+
+    // desenha a tábua em si
+    DrawRectangle(posX, posY, width, height, YELLOW);
+    DrawRectangle(boardBounds.x, boardBounds.y, boardBounds.width, boardBounds.height, GREEN);
+    DrawRectangle(pileBounds.x, pileBounds.y, pileBounds.width, pileBounds.height, GREEN);
+
+    // desenha os ingredientes sobre a tábua
+    if (boardSlot.ingredient != Ingredients::None){
+        Vector2 posIngBoard {boardBounds.x + boardBounds.width / 2.0f, boardBounds.y + boardBounds.height / 2.0f};
+        drawIngredient(assets.ingredients, boardSlot, posIngBoard, boardBounds.width * 0.6f);
+    }
+
+    // desenhando a pilha (sim é um "hamburguer")
+    if (pile.size > 0){
+        float width {pileBounds.width};
+        float initPosY {pileBounds.y + pileBounds.height * 0.8f};
+        float center {pileBounds.x + pileBounds.width / 2.0f};
+        drawBurger(pile, assets.ingredients, assets.ingResizes, width, initPosY, center);
+    }
 }
 
 void drawKnifeHolder(const Game& game){
