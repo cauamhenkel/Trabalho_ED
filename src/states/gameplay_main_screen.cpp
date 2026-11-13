@@ -460,7 +460,7 @@ void drawCounterTops(const Game& game){
         tex = getCounterTopTex(game.assets.gameplayAssets.counterTops, game.gameData.counterTops[i], i);
         Rectangle bounds {game.buttons.gameplayButtons.counterTops[i].bounds};
         Rectangle dest {bounds.x, bounds.y, bounds.width, heightFromWidth(tex, bounds.width)};
-        drawTexture(tex, dest, false);
+        drawTexture(tex, dest);
     }
 }
 
@@ -603,6 +603,20 @@ int getRemainingTurns(const Ingredient& ing){
         return ing.remainingTurns;
     }
     return ing.remainingTurns;
+}
+
+int getRemaingCuts(const Ingredient& ing){
+    switch (ing.ingredient){
+        case Ingredients::SwissCheese:
+            return 4;
+        case Ingredients::CheddarCheese:
+            return 4;
+        case Ingredients::Tomato:
+            return 2;
+        case Ingredients::Onion:
+            return 2;
+    }
+    return 2;
 }
 
 /* Funções auxiliares gráficas */

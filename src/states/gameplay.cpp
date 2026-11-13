@@ -17,6 +17,7 @@ void initializeGameplayButtons(GameplayButtons& buttons, GameplayAssets& assets)
     initializeSpatulaHolder(buttons.spatulaHolder, assets);
 
     // Inicializa os botões da tela da direita
+    initializeBigCounterTops(buttons.bigCounterTops, assets);
     initializeCuttingBoard(buttons.cuttingBoard, assets);
     initializeKnifeHolder(buttons.knifeHolder, assets);
 }
@@ -267,17 +268,22 @@ void initializeGameplayAssets(GameplayAssets& assets){
 
     std::string cTopPath {"../assets/gameplay_assets/sprites/counter_tops/"};
 
-    assets.counterTops[CounterTopsTex::Empty] = LoadTexture((cTopPath + "empty.png").c_str());
-    assets.counterTops[CounterTopsTex::Lettuce] = LoadTexture((cTopPath + "lettuce.png").c_str());
-    assets.counterTops[CounterTopsTex::Pickles] = LoadTexture((cTopPath + "pickles.png").c_str());
-    assets.counterTops[CounterTopsTex::HalfSwissCheese] = LoadTexture((cTopPath + "half_swiss_cheese.png").c_str());
-    assets.counterTops[CounterTopsTex::FullSwissCheese] = LoadTexture((cTopPath + "full_swiss_cheese.png").c_str());
-    assets.counterTops[CounterTopsTex::HalfCheddarCheese] = LoadTexture((cTopPath + "half_cheddar_cheese.png").c_str());
-    assets.counterTops[CounterTopsTex::FullCheddarCheese] = LoadTexture((cTopPath + "full_cheddar_cheese.png").c_str());
-    assets.counterTops[CounterTopsTex::HalfOnion] = LoadTexture((cTopPath + "half_onion.png").c_str());
-    assets.counterTops[CounterTopsTex::FullOnion] = LoadTexture((cTopPath + "full_onion.png").c_str());
-    assets.counterTops[CounterTopsTex::HalfTomato] = LoadTexture((cTopPath + "half_tomato.png").c_str());
-    assets.counterTops[CounterTopsTex::FullTomato] = LoadTexture((cTopPath + "full_tomato.png").c_str());
+    assets.counterTops[CounterTopsTex::Empty] = LoadTexture((cTopPath + "Empty.png").c_str());
+    assets.counterTops[CounterTopsTex::Lettuce] = LoadTexture((cTopPath + "Lettuce.png").c_str());
+    assets.counterTops[CounterTopsTex::Pickles] = LoadTexture((cTopPath + "Pickles.png").c_str());
+    assets.counterTops[CounterTopsTex::HalfSwissCheese] = LoadTexture((cTopPath + "Half_swiss_cheese.png").c_str());
+    assets.counterTops[CounterTopsTex::FullSwissCheese] = LoadTexture((cTopPath + "Full_swiss_cheese.png").c_str());
+    assets.counterTops[CounterTopsTex::HalfCheddarCheese] = LoadTexture((cTopPath + "Half_cheddar_cheese.png").c_str());
+    assets.counterTops[CounterTopsTex::FullCheddarCheese] = LoadTexture((cTopPath + "Full_cheddar_cheese.png").c_str());
+    assets.counterTops[CounterTopsTex::HalfOnion] = LoadTexture((cTopPath + "Half_onion.png").c_str());
+    assets.counterTops[CounterTopsTex::FullOnion] = LoadTexture((cTopPath + "Full_onion.png").c_str());
+    assets.counterTops[CounterTopsTex::HalfTomato] = LoadTexture((cTopPath + "Half_tomato.png").c_str());
+    assets.counterTops[CounterTopsTex::FullTomato] = LoadTexture((cTopPath + "Full_tomato.png").c_str());
+
+    assets.bigCounterTops[BigCounterTopsTex::SwissBlock] = LoadTexture((cTopPath + "Swiss_cheese_block.png").c_str());
+    assets.bigCounterTops[BigCounterTopsTex::CheddarBlock] = LoadTexture((cTopPath + "Cheddar_cheese_block.png").c_str());
+    assets.bigCounterTops[BigCounterTopsTex::Tomato] = LoadTexture((cTopPath + "Tomato.png").c_str());
+    assets.bigCounterTops[BigCounterTopsTex::Onion] = LoadTexture((cTopPath + "Onion.png").c_str());
 
     std::string ingPath {"../assets/gameplay_assets/sprites/ingredients/"};
 
@@ -391,6 +397,7 @@ void unloadGameplayAssets(GameplayAssets& assets){
     
     UnloadTexture(assets.bell);
     UnloadTexture(assets.speechBubble);
+
     
     for (int i {0} ; i < Clients::Count ; ++i){
         UnloadTexture(assets.clients[i].happy);
@@ -407,5 +414,12 @@ void unloadGameplayAssets(GameplayAssets& assets){
     }
     for (int i {0} ; i < CounterTopsTex::Count ; i++){
         UnloadTexture(assets.counterTops[i]);
+    }
+
+    UnloadTexture(assets.griddle);
+    UnloadTexture(assets.hightlight);
+
+    for (int i {0} ; i < BigCounterTopsTex::Count ; ++i){
+        UnloadTexture(assets.bigCounterTops[i]);
     }
 }

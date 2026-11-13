@@ -58,6 +58,16 @@ namespace CounterTopsTex{
     };
 }
 
+namespace BigCounterTopsTex{
+    enum Tex{
+        SwissBlock,
+        CheddarBlock,
+        Onion,
+        Tomato,
+        Count
+    };
+}
+
 namespace CursorsTex{
     enum Tex{
         Cursor,
@@ -110,8 +120,12 @@ struct GameplayAssets{
     IngResize ingResizes[IngredientsTex::Count] {};
     Texture2D counterTops[CounterTopsTex::Count] {};
 
+    // tela da esquerda
     Texture2D griddle {};
     Texture2D hightlight {};
+
+    // tela da direita
+    Texture2D bigCounterTops[BigCounterTopsTex::Count] {};
 };
 
 struct MainMenuAssets{

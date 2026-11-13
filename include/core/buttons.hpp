@@ -88,6 +88,7 @@ struct GameplayButtons{
     // Botoes da tela direita
     Button cuttingBoard {};
     Button knifeHolder {};
+    Button bigCounterTops[BigCounterTops::Count] {};
 };
 
 /* Funções auxiliares */

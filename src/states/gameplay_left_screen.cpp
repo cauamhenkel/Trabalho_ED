@@ -186,6 +186,7 @@ void drawFridge(const Game& game){
 void drawGriddle(const Game& game){
     const Button* buttons {game.buttons.gameplayButtons.griddle};
     const Ingredient* slots {game.gameData.griddle};
+    const GameplayAssets& assets {game.assets.gameplayAssets};
 
     float xMargin {Constants::XUnit};
     float yMargin {Constants::XUnit};
@@ -195,17 +196,18 @@ void drawGriddle(const Game& game){
 
     float posX {boundsLeftCorner.x - xMargin};
     float posY {boundsLeftCorner.y - yMargin};
-    float width {(boundsRightCorner.x + boundsRightCorner.width) - boundsLeftCorner.x + 2 * xMargin};
-    float height {(boundsRightCorner.y + boundsRightCorner.height) - boundsLeftCorner.y + 2 * yMargin};
+    float griddleWidth {(boundsRightCorner.x + boundsRightCorner.width) - boundsLeftCorner.x + 2 * xMargin};
+    float griddleHeight {heightFromWidth(assets.griddle, griddleWidth)};
 
-    DrawRectangle(posX, posY, width, height, BLACK);
+    drawTexture(assets.griddle, {posX, posY, griddleWidth, griddleHeight});
 
-    float radius {Constants::XUnit * 2};
     for (int i {0} ; i < Constants::GriddleSlots ; ++i){
         Rectangle bounds {buttons[i].bounds};
         Vector2 center {bounds.x + bounds.width / 2.0f, bounds.y + bounds.height / 2.0f};
-        DrawCircle(center.x, center.y, radius, GRAY);
-        DrawCircle(center.x, center.y, radius - Constants::XUnit * 0.2f, BLACK);
+        float highlightWidth {bounds.width * 0.8f};
+        float highlightHeight {heightFromWidth(assets.hightlight, highlightWidth)};
+        // pequeno fator de correção no y pra ficar um pouco mais bonito
+        drawTexture(assets.hightlight, {center.x, center.y + Constants::YUnit * 0.5f, highlightWidth, highlightHeight}, true);
     
         if (slots[i].ingredient != Ingredients::None){
             drawIngredient(game.assets.gameplayAssets.ingredients, slots[i], center, bounds.width * 0.75f);

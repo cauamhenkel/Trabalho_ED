@@ -43,6 +43,7 @@ void drawTrash(const Game& game);
 bool isUnlimited(int counterTop);
 IngredientState getNewState(const Ingredient& ing);
 int getRemainingTurns(const Ingredient& ing);
+int getRemaingCuts(const Ingredient& ing);
 
 /* Funções auxiliares gráficas */
 void drawBurger(const Hamburger& burger, const Texture2D textures[], const IngResize resizes[], float width, float initPosY, float center);
