@@ -18,12 +18,15 @@ add_executable(${PROJECT_NAME}
     src/core/timer.cpp
     src/core/clients_and_assorted.cpp
 
+    src/states/credits.cpp
     src/states/gameplay_left_screen.cpp
     src/states/gameplay_main_screen.cpp
     src/states/gameplay_right_screen.cpp
     src/states/gameplay.cpp
     src/states/history.cpp
+    src/states/how_to_play.cpp
     src/states/main_menu.cpp
+    src/states/options.cpp
     src/states/paused_menu.cpp
 
     src/structures/avl.cpp

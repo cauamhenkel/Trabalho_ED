@@ -97,7 +97,7 @@ void drawMainMenu(const Game& game){
     const MainMenuAssets& assets {game.assets.mainMenuAssets};
 
     // desenha o fundo
-    drawTexture(gAssets.menuBackground, {0, 0, Constants::ScreenWidth, Constants::ScreenHeight}, false);
+    drawTexture(gAssets.menuBackground, {0, 0, Constants::ScreenWidth, Constants::ScreenHeight});
     // desenha o titulo
     drawTitle(gAssets.title);
 

@@ -54,6 +54,11 @@ struct GameButtons{
     Button mainMenuButtons[MMButtons::Count] {};
     Button pausedMenuButtons[PMButtons::Count] {};
     Button historyButtons[HistoryButtons::Count] {};
+
+    Button creditsButton {};
+    Button howToPlayButton {};
+    Button optionsButton {};
+    Button performanceReportButton {};
 };
 
 struct Assets{
@@ -61,7 +66,11 @@ struct Assets{
     GameplayAssets gameplayAssets {};
     MainMenuAssets mainMenuAssets {};
     PausedMenuAssets pausedMenuAssets {};
+    HowToPlayAssets howToPlayAssets {};
     HistoryAssets historyAssets {};
+    OptionsAssets optionsAssets {};
+    CreditsAssets creditsAssets {};
+    PerformanceReportAssets performanceReportsAssets {};
 };
 
 // struct que contem todos os dados. Precisa ter todos os .hpp como include para funcionar

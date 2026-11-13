@@ -122,9 +122,29 @@ struct PausedMenuAssets{
     ButtonTextures buttons[PMButtons::CountTex] {};
 };
 
+struct HowToPlayAssets{
+    Texture2D backgroundText {};
+    ButtonTextures returnToMenuButton {};
+};
+
 struct HistoryAssets{
     Texture2D namesBackground {};
     ButtonTextures buttons[HistoryButtons::CountTex] {};
+};
+
+struct OptionsAssets{
+    Texture2D backgroundText {};
+    ButtonTextures returnToMenuButton {};
+};
+
+struct CreditsAssets{
+    Texture2D backgroundText {};
+    ButtonTextures returnToMenuButton {};
+};
+
+struct PerformanceReportAssets{
+    Texture2D background {};
+    Texture2D nameEntryButton {};
 };
 
 /* Funções auxiliares */

@@ -43,7 +43,10 @@ void initializeButtons(GameButtons& buttons, Assets& assets){
     initializeGameplayButtons(buttons.gameplayButtons, assets.gameplayAssets);
     initializeMainMenuButtons(buttons.mainMenuButtons, assets.mainMenuAssets);
     initializePauseMenuButtons(buttons.pausedMenuButtons, assets.pausedMenuAssets);
+    initializeHowToPlayButtons(buttons.howToPlayButton, assets.howToPlayAssets);
     initializeHystoryButtons(buttons.historyButtons, assets.historyAssets);
+    initializeOptionsButtons(buttons.optionsButton, assets.optionsAssets);
+    initializeCreditsButtons(buttons.creditsButton, assets.creditsAssets);
 }
 
 void readOrders(Orders& orders, char* filename){
@@ -94,10 +97,17 @@ void processGame(Game& game){
     case GameState::PauseMenu:
         processPausedMenu(game);
         break;
+    case GameState::HowToPlay:
+        processHowToPlay(game);
+        break;
     case GameState::History:
         processHistory(game);
         break;
-    // etc...
+    case GameState::Options:
+        processOptions(game);
+        break;
+    case GameState::Credits:
+        processCredits(game);
     }
 }
 

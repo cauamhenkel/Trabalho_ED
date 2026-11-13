@@ -5,7 +5,10 @@ void initializeAssets(Assets& assets){
     initializeMainMenuAssets(assets.mainMenuAssets);
     initializeGameplayAssets(assets.gameplayAssets);
     initializePausedMenuAssets(assets.pausedMenuAssets);
+    initializeHowToPlayAssets(assets.howToPlayAssets);
     initializeHistoryAssets(assets.historyAssets);
+    initializeOptionsAssets(assets.optionsAssets);
+    initializeCreditsAssets(assets.creditsAssets);
 }
 
 void initializeGeneralAssets(GeneralAssets& assets){
@@ -36,10 +39,18 @@ void drawGame(const Game& game){
     case GameState::PauseMenu:
         drawPausedMenu(game);
         break;
+    case GameState::HowToPlay:
+        drawHowToPlay(game);
+        break;
     case GameState::History:
         drawHistory(game);
         break;
-        // fazer os outros...
+    case GameState::Options:
+        drawOptions(game);
+        break;
+    case GameState::Credits:
+        drawCredits(game);
+        break;
     }
 
     drawCursor(game.gameState, game.gameData.tool, game.assets.generalAssets);
@@ -80,7 +91,10 @@ void unloadAssets(Assets& assets){
     unloadMainMenuAssets(assets.mainMenuAssets);
     unloadGameplayAssets(assets.gameplayAssets);
     unloadPausedMenuAssets(assets.pausedMenuAssets);
+    unloadHowToPlayAssets(assets.howToPlayAssets);
     unloadHistoryAssets(assets.historyAssets);
+    unloadOptionsAssets(assets.optionsAssets);
+    unloadCreditsAssets(assets.creditsAssets);
 }
 
 void unloadGeneralAssets(GeneralAssets& assets){

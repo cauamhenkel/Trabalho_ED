@@ -2,26 +2,27 @@
 
 /* Funções lógicas */
 void initializeHystoryButtons(Button buttons[], HistoryAssets& assets){
-    float height {Constants::YUnit * 15};
+    float height {Constants::YUnit * 12};
     float center {Constants::ScreenWidth / 2.0f};
-    float posY {Constants::YUnit * 80};
-    float buttonDist {Constants::XUnit * 5};
+    float posY {Constants::YUnit * 82};
+    float bigButtonDist {Constants::XUnit * 8};
+    float smallButtonDist {Constants::XUnit};
 
     float btmWidth {widthFromHeight(assets.buttons[HistoryButtons::BackToMenuTex].normal, height)};
-    buttons[HistoryButtons::BackToMenu] = {center - btmWidth / 2.0f, posY, btmWidth, height};
+    buttons[HistoryButtons::BackToMenu].bounds = {center - btmWidth / 2.0f, posY, btmWidth, height};
 
     float width {widthFromHeight(assets.buttons[HistoryButtons::NextPageTex].normal, height)};
     
-    float ppPosX = center - btmWidth / 2.0f - buttonDist - width;
+    float ppPosX = center - btmWidth / 2.0f - bigButtonDist - width;
     buttons[HistoryButtons::PrevPage].bounds = {ppPosX, posY, width, height};
 
-    float fpPosX = ppPosX - buttonDist - width;
+    float fpPosX = ppPosX - smallButtonDist - width;
     buttons[HistoryButtons::FirstPage].bounds = {fpPosX, posY, width, height};
 
-    float npPosX = center + btmWidth / 2.0f + buttonDist;
+    float npPosX = center + btmWidth / 2.0f + bigButtonDist;
     buttons[HistoryButtons::NextPage].bounds = {npPosX, posY, width, height};
 
-    float lpPosX = npPosX + buttonDist + width;
+    float lpPosX = npPosX + smallButtonDist + width;
     buttons[HistoryButtons::LastPage].bounds = {lpPosX, posY, width, height};
 }
 
@@ -82,9 +83,9 @@ void drawHistory(const Game& game){
     drawTexture(genAssets.menuBackground, {0, 0, Constants::ScreenWidth, Constants::ScreenHeight});
 
     // Faz o fundo para os nomes
-    float initPosX {buttons[HistoryButtons::FirstPage].bounds.x};
-    float initPosY {Constants::YUnit * 5};
-    float width {buttons[HistoryButtons::LastPage].bounds.x + buttons[HistoryButtons::LastPage].bounds.width - initPosX};
+    float width {Constants::XUnit * 92};
+    float initPosX {Constants::ScreenWidth / 2.0f - width / 2.0f};
+    float initPosY {Constants::YUnit * 6};
     float height {heightFromWidth(assets.namesBackground, width)};
 
     drawTexture(assets.namesBackground, {initPosX, initPosY, width, height});

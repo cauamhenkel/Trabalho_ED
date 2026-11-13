@@ -77,7 +77,8 @@ enum class GameState{
     HowToPlay,
     History,
     Options,
-    Credits
+    Credits,
+    PerformanceReport
 };
 
 enum class GameplayState{

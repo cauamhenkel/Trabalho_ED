@@ -116,10 +116,6 @@ void processGriddle(Game& game){
                     }
                 }
             }
-            else if (hand.ingredient == Ingredients::None){
-                hand = slots[i];
-                slots[i] = none;
-            }
         }
         if (tool == HandTool::Spatula && buttons[i].isClicked()){
             if (slots[i].ingredient == Ingredients::BurgerMeat){
