@@ -9,6 +9,7 @@ void initializeAssets(Assets& assets){
     initializeHistoryAssets(assets.historyAssets);
     initializeOptionsAssets(assets.optionsAssets);
     initializeCreditsAssets(assets.creditsAssets);
+    initializePerformanceReportAssets(assets.performanceReportsAssets);
 }
 
 void initializeGeneralAssets(GeneralAssets& assets){
@@ -50,6 +51,9 @@ void drawGame(const Game& game){
         break;
     case GameState::Credits:
         drawCredits(game);
+        break;
+    case GameState::PerformanceReport:
+        drawPerformanceReport(game);
         break;
     }
 
@@ -95,6 +99,7 @@ void unloadAssets(Assets& assets){
     unloadHistoryAssets(assets.historyAssets);
     unloadOptionsAssets(assets.optionsAssets);
     unloadCreditsAssets(assets.creditsAssets);
+    unloadPerformanceReportAssets(assets.performanceReportsAssets);
 }
 
 void unloadGeneralAssets(GeneralAssets& assets){

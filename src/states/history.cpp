@@ -91,7 +91,7 @@ void drawHistory(const Game& game){
     drawTexture(assets.namesBackground, {initPosX, initPosY, width, height});
 
     // Escreve os nomes e pontos
-    float fontSize {Constants::XUnit * 3};
+    float fontSize {Constants::XUnit * 2.5f};
     float spacing {2};
     Color color {137, 66, 9, 255};
 
@@ -174,6 +174,4 @@ void sortHistory(History& hist, std::ofstream& logFile){
     hist.sort(false);
     loadTime = timer_parar(&t);
     logFile << "Merge Sort (Por pontuacao): " << loadTime << " s\n";
-
-    
 }

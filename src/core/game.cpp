@@ -47,6 +47,7 @@ void initializeButtons(GameButtons& buttons, Assets& assets){
     initializeHystoryButtons(buttons.historyButtons, assets.historyAssets);
     initializeOptionsButtons(buttons.optionsButton, assets.optionsAssets);
     initializeCreditsButtons(buttons.creditsButton, assets.creditsAssets);
+    initializePerformanceReportButtons(buttons.performanceReportButton, assets.performanceReportsAssets);
 }
 
 void readOrders(Orders& orders, char* filename){
@@ -108,6 +109,10 @@ void processGame(Game& game){
         break;
     case GameState::Credits:
         processCredits(game);
+        break;
+    case GameState::PerformanceReport:
+        processPerformanceReport(game);
+        break;
     }
 }
 

@@ -61,6 +61,12 @@ struct GameButtons{
     Button performanceReportButton {};
 };
 
+struct PerformanceReportInfo{
+    std::string name {};
+    double timeAccumulator {0.0f};
+    bool editingName {};
+};
+
 struct Assets{
     GeneralAssets generalAssets {};
     GameplayAssets gameplayAssets {};
@@ -77,7 +83,8 @@ struct Assets{
 struct Game{
     GameData gameData {};     // Informações da gameplay
     GameState gameState {};   // Parte atual do jogo sendo processada
-    GameButtons buttons {};   // Botoões do jogo
+    GameButtons buttons {};   // Botões do jogo
+    PerformanceReportInfo performanceReportInfo {};
     History history {};       // Histórico das partidas
     Assets assets {};         // Assets do jogo
     bool exitGame {false};    // Variável para sair do jogo
@@ -88,6 +95,7 @@ struct Game{
 
 // Ponto único para trocar de gameState (definida em game.cpp).
 // Limpa hovered/pressed dos botões dos menus para que a tela que entra não apareça com o visual da última vez que foi aberta.
+// Ia ser util pra transições animadas, mas não deu pra fazer :(
 void changeGameState(Game& game, GameState newState);
 
 #endif

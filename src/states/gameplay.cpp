@@ -166,7 +166,7 @@ void processGameplay(Game& game){
         break;
     }
 
-    if(game.gameData.stamina<=0){
+    if (game.gameData.stamina<=0){
         game.gameData.passTurn=true;
     }
 
@@ -186,6 +186,20 @@ void processGameplay(Game& game){
     if (game.gameData.passTurn){
         passTurn(game);
         game.gameData.passTurn = false;
+    }
+
+    // parte para encerrar o jogo
+    bool endGame {true};
+    for (int i {0} ; i < Constants::ClientsBeingServed ; ++i){
+        if (game.gameData.currentClients[i].valid){
+            endGame = false;
+        }
+    }
+    if (endGame){
+        game.gameState = GameState::PerformanceReport;
+        game.performanceReportInfo.editingName = false;
+        game.performanceReportInfo.name.clear();
+        game.performanceReportInfo.timeAccumulator = 0.0f;
     }
 }
 

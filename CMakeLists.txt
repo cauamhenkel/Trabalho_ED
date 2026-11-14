@@ -12,6 +12,7 @@ add_executable(${PROJECT_NAME}
     src/main.cpp
 
     src/core/assets.cpp
+    src/core/burgers_and_assorted.cpp
     src/core/buttons.cpp
     src/core/game.cpp
     src/core/graphics.cpp
@@ -28,6 +29,7 @@ add_executable(${PROJECT_NAME}
     src/states/main_menu.cpp
     src/states/options.cpp
     src/states/paused_menu.cpp
+    src/states/performance_report.cpp
 
     src/structures/avl.cpp
     src/structures/double_linked_list.cpp
@@ -36,7 +38,6 @@ add_executable(${PROJECT_NAME}
     src/structures/heap.cpp
     src/structures/queue.cpp
     src/structures/stack.cpp
-    src/core/burgers_and_assorted.cpp
 )
 
 # 4. Inclui a pasta de headers local do projeto

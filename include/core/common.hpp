@@ -22,13 +22,15 @@ namespace Constants{
     inline constexpr float XUnit {ScreenWidth / 100.0f};
     inline constexpr float YUnit {ScreenHeight / 100.0f};
 
+    inline constexpr int maxNameLenght {18};
+
     inline constexpr int BurgerMaxSize {50}; // numero de elementos no hamburger, por enquanto ta podendo meio que ilimitado
     inline constexpr int HeapMaxSize {8};
 
     inline constexpr int MaxStamina {10};
     
     inline constexpr int ClientsBeingServed {3};
-    inline constexpr int NumOfClients {20};
+    inline constexpr int NumOfClients {5};
 
     inline constexpr int PatianceForRage {3};
     inline constexpr int ValMinPatiance {6};
