@@ -28,6 +28,7 @@ void processTrash(Game& game);
 void drawMainScreen(const Game& game);
 
 void drawBackground(const Game& game);
+void drawWallBackground(const Game& game);
 void drawClients(const Game& game);
 void drawCounter(const Game& game);
 

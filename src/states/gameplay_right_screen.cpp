@@ -81,7 +81,7 @@ void processBigCounterTops(Game& game){
             if (hand.ingredient == Ingredients::None){
                 hand = {bigCounterTopIngredients[i], IngredientState::NeedPreparation, 0, getRemaingCuts({bigCounterTopIngredients[i]})};
             }
-            else if (hand.ingredient == bigCounterTopIngredients[i]){
+            else if (hand.ingredient == bigCounterTopIngredients[i] && hand.state == IngredientState::NeedPreparation){
                 hand.ingredient = Ingredients::None;
             }
         }
@@ -133,6 +133,19 @@ void processCuttingBoard(Game& game){
         if (tool == HandTool::Hand && hand.ingredient == Ingredients::None){
             pile.removeIngredient(hand);
         }
+        else if (tool == HandTool::Hand && hand.ingredient !=Ingredients::None && hand.state == IngredientState::Prepared){
+            bool validIngredient {false};
+            for (int i {0} ; i < std::size(validIngredients) ; ++i){
+                if (hand.ingredient == validIngredients[i]){
+                    validIngredient = true;
+                }
+            }
+            if (validIngredient){
+                pile.addIngredient(hand);
+                hand.ingredient = Ingredients::None;
+            }
+            
+        }
         if (tool == HandTool::Knife){
             Ingredient out {};
             while (pile.size > 0){
@@ -170,6 +183,7 @@ void processKnifeHolder(Game& game){
 
 /* Funções gráficas */
 void drawRightScreen(const Game& game){
+    drawWallBackground(game);
     drawCounter(game);
     // desenha a seta para mudar de tela
     Vector2 mousePos {GetMousePosition()};
@@ -204,16 +218,13 @@ void drawCuttingBoard(const Game& game){
     Rectangle pileBounds {buttons[CuttingBoard::Pile].bounds};
 
     float xMargin {Constants::XUnit * 2};
-    float yMargin {Constants::YUnit * 2};
     float posX {boardBounds.x - xMargin};
-    float posY {boardBounds.y - yMargin};
     float width {pileBounds.x + pileBounds.width - boardBounds.x + 2 * xMargin};
-    float height {boardBounds.height + 2 * yMargin};
+    float height {heightFromWidth(assets.board, width)};
+    float posY {(boardBounds.y + boardBounds.height / 2.0f) - height / 2.0f};
 
     // desenha a tábua em si
-    DrawRectangle(posX, posY, width, height, YELLOW);
-    DrawRectangle(boardBounds.x, boardBounds.y, boardBounds.width, boardBounds.height, GREEN);
-    DrawRectangle(pileBounds.x, pileBounds.y, pileBounds.width, pileBounds.height, GREEN);
+    drawTexture(assets.board, {posX, posY, width, height});
 
     // desenha os ingredientes sobre a tábua
     if (boardSlot.ingredient != Ingredients::None){
@@ -224,7 +235,7 @@ void drawCuttingBoard(const Game& game){
     // desenhando a pilha (sim é um "hamburguer")
     if (pile.size > 0){
         float width {pileBounds.width};
-        float initPosY {pileBounds.y + pileBounds.height * 0.8f};
+        float initPosY {pileBounds.y + pileBounds.height};
         float center {pileBounds.x + pileBounds.width / 2.0f};
         drawBurger(pile, assets.ingredients, assets.ingResizes, width, initPosY, center);
     }

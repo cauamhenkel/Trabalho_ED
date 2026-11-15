@@ -35,11 +35,13 @@ struct GameData{
 
     // Tela da esquerda
     Ingredient griddle[Constants::GriddleSlots] {};
+    bool spatulaHolderOnPlace {true};
 
     // Tela da direita
+    // Sim essa decisão é questionavel (pilha) mas é mais rapido assim, desculpe engenharia de software
     Ingredient cuttingBoard {};
     Hamburger cutPile {}; // pilha de ingredientes. Vou reutilizar tudo que uso no hamburguer porque é conveniente
-    // Sim essa decisão é questionavel mas é mais rapido assim, desculpe engenharia de software
+    bool knifeHolderOnPlace {true};
 
     Timer totalSecondsOfGamplay {}; // Segundos q uma sessão de Gameplay durour;
     Timer secondsInAFrame {}; // Timer para monitar o tempo q um frame do processGameplay() demorou;

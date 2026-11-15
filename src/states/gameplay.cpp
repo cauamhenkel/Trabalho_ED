@@ -61,8 +61,6 @@ void logFileAppendHashStuff(std::ofstream& logFile, HashMap& map){
     "\tCollisions: "<<map.collisions<<'\n';
 }
 
-
-
 void initializeGameplayStructs(GameData& gameData, std::ofstream& logFile){
     gameData.orders.comparisons=0;
     gameData.orders.searches=0;
@@ -107,14 +105,17 @@ void initializeGameplayStructs(GameData& gameData, std::ofstream& logFile){
         gameData.perishablePiles[i].initialize(Constants::HeapMaxSize);
     }
 
+    // coisa da tela esquerda
     // reseta a chapa
     for (int i {0} ; i < Constants::GriddleSlots ; ++i){
         gameData.griddle[i].ingredient = Ingredients::None;
     }
+    gameData.spatulaHolderOnPlace = true;
 
     // coisa da tela direita
     gameData.cuttingBoard.ingredient = Ingredients::None;
     gameData.cutPile.destroy();
+    gameData.knifeHolderOnPlace = true;
 
     gameData.ingredientOnHand = {Ingredients::None, IngredientState::Prepared, 0};
     gameData.tool = HandTool::Hand;
@@ -247,6 +248,7 @@ void initializeGameplayAssets(GameplayAssets& assets){
     assets.background = LoadTexture((path + "Background.png").c_str());
     assets.counter = LoadTexture((path + "Counter.png").c_str());
     assets.trash = LoadTexture((path + "Trash.png").c_str());
+    assets.wallBackground = LoadTexture((path + "Wall_background.png").c_str());
 
     // tela principal
     assets.plate = LoadTexture((path + "Plate.png").c_str());
@@ -259,6 +261,11 @@ void initializeGameplayAssets(GameplayAssets& assets){
     // tela da esquerda
     assets.griddle = LoadTexture((path + "Griddle.png").c_str());
     assets.hightlight = LoadTexture((path + "Highlight.png").c_str());
+    assets.spatulaHolder = LoadTexture((path + "Spatula_holder.png").c_str());
+    
+    // tela da direita
+    assets.board = LoadTexture((path + "Board.png").c_str());
+    // assets.knifeHolder= = LoadTexture((path + "Knife_holder.png").c_str());
 
     // um monte de coisa de varios lugares
 
@@ -302,6 +309,20 @@ void initializeGameplayAssets(GameplayAssets& assets){
     assets.bigCounterTops[BigCounterTopsTex::CheddarBlock] = LoadTexture((cTopPath + "Cheddar_cheese_block.png").c_str());
     assets.bigCounterTops[BigCounterTopsTex::Tomato] = LoadTexture((cTopPath + "Tomato.png").c_str());
     assets.bigCounterTops[BigCounterTopsTex::Onion] = LoadTexture((cTopPath + "Onion.png").c_str());
+
+    std::string fridgesPath {"../assets/gameplay_assets/sprites/fridges/"};
+
+    assets.fridges[Perishables::Meat].normal = LoadTexture((fridgesPath + "Close_meat.png").c_str());
+    assets.fridges[Perishables::Meat].hovered = LoadTexture((fridgesPath + "Open_meat.png").c_str());
+    assets.fridges[Perishables::Meat].pressed = LoadTexture((fridgesPath + "Open_meat.png").c_str());
+
+    assets.fridges[Perishables::Bacon].normal = LoadTexture((fridgesPath + "Close_bacon.png").c_str());
+    assets.fridges[Perishables::Bacon].hovered = LoadTexture((fridgesPath + "Open_bacon.png").c_str());
+    assets.fridges[Perishables::Bacon].pressed = LoadTexture((fridgesPath + "Open_bacon.png").c_str());
+
+    assets.fridges[Perishables::FriedEgg].normal = LoadTexture((fridgesPath + "Close_egg.png").c_str());
+    assets.fridges[Perishables::FriedEgg].hovered = LoadTexture((fridgesPath + "Open_egg.png").c_str());
+    assets.fridges[Perishables::FriedEgg].pressed = LoadTexture((fridgesPath + "Open_egg.png").c_str());
 
     std::string ingPath {"../assets/gameplay_assets/sprites/ingredients/"};
 
@@ -412,6 +433,7 @@ void unloadGameplayAssets(GameplayAssets& assets){
     UnloadTexture(assets.counter);
     UnloadTexture(assets.plate);
     UnloadTexture(assets.trash);
+    UnloadTexture(assets.wallBackground);
     
     UnloadTexture(assets.bell);
     UnloadTexture(assets.speechBubble);
@@ -434,10 +456,21 @@ void unloadGameplayAssets(GameplayAssets& assets){
         UnloadTexture(assets.counterTops[i]);
     }
 
+    // tela da esquerda
     UnloadTexture(assets.griddle);
     UnloadTexture(assets.hightlight);
+    UnloadTexture(assets.spatulaHolder);
 
+    for (int i {0} ; i < Perishables::Count ; ++i){
+        UnloadTexture(assets.fridges[i].normal);
+        UnloadTexture(assets.fridges[i].hovered);
+        UnloadTexture(assets.fridges[i].pressed);
+    }
+
+    // tela da direita
     for (int i {0} ; i < BigCounterTopsTex::Count ; ++i){
         UnloadTexture(assets.bigCounterTops[i]);
     }
+    UnloadTexture(assets.board);
+    UnloadTexture(assets.knifeHolder);
 }

@@ -2,7 +2,7 @@
 
 /* Funções lógicas */
 void initializeFridge(Button buttons[], GameplayAssets& assets){
-    float posY {Constants::YUnit * 57};
+    float posY {Constants::YUnit * 60};
     float initPosX {Constants::XUnit * 6};
     float width {Constants::XUnit * 12};
     float height {Constants::YUnit * 16};
@@ -153,14 +153,17 @@ void processSpatulaHolder(Game& game){
 
     if (tool == HandTool::Hand && button.isClicked()){
         tool = HandTool::Spatula;
+        game.gameData.spatulaHolderOnPlace = false;
     }
     else if (tool == HandTool::Spatula && button.isClicked()){
         tool = HandTool::Hand;
+        game.gameData.spatulaHolderOnPlace = true;
     }
 }
 
 /* Funções gráficas */
 void drawLeftScreen(const Game& game){
+    drawWallBackground(game);
     drawCounter(game);
     // desenha a seta para mudar de tela
     Vector2 mousePos {GetMousePosition()};
@@ -175,11 +178,18 @@ void drawLeftScreen(const Game& game){
 
 void drawFridge(const Game& game){
     const Button* buttons {game.buttons.gameplayButtons.fridge};
-    Color colors[] {RED, YELLOW, RED};
+    const ButtonTextures* texs {game.assets.gameplayAssets.fridges};
 
-    for (int i {0} ; i < Perishables::Count ; ++i){
+    for (int i{0} ; i < Perishables::Count ; ++i){
         Rectangle bounds {buttons[i].bounds};
-        DrawRectangle(bounds.x, bounds.y, bounds.width, bounds.height, colors[i]);
+        Texture2D tex {getButtonTex(buttons[i], texs[i])};
+        float width {bounds.width};
+        float height {heightFromWidth(tex, width)};
+
+        Rectangle src {0.0f, 0.0f, (float)tex.width, (float)tex.height};
+        Rectangle dest {bounds.x, bounds.y + bounds.height, width, height};
+        Vector2 origin {0.0f, dest.height};
+        DrawTexturePro(tex, src, dest, origin, 0.0f, WHITE);
     }
 }
 
@@ -217,5 +227,17 @@ void drawGriddle(const Game& game){
 
 void drawSpatulaHolder(const Game& game){
     Rectangle bounds {game.buttons.gameplayButtons.spatulaHolder.bounds};
-    DrawRectangle(bounds.x, bounds.y, bounds.width, bounds.height, BLUE);
+    float centerX {bounds.x + bounds.width / 2.0f};
+    float centerY {bounds.y + bounds.height / 2.0f};
+    if (game.gameData.spatulaHolderOnPlace){
+        const GameplayAssets& assets {game.assets.gameplayAssets};
+        Rectangle bounds {game.buttons.gameplayButtons.spatulaHolder.bounds};
+        float height {bounds.height * 0.8f};
+        float width {widthFromHeight(assets.spatulaHolder, height)};
+        drawTexture(assets.spatulaHolder, {centerX, centerY, width, height}, true);
+    }
+    // desenha o suporte para saber onde colocar depois
+    float holderWidth {bounds.width * 0.3f};
+    float holderHeight {bounds.height * 0.05f};
+    DrawRectangle(centerX - holderWidth / 2.0f, centerY - holderHeight / 2.0f, holderWidth, holderHeight, BLACK);
 }

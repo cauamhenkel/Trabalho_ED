@@ -103,8 +103,8 @@ void drawHistory(const Game& game){
     float recWidth {(width - 2 * outMargin - (numColumns - 1) * innerMargin) / numColumns};
     float recHeight {(height - 2 * outMargin - (numRows - 1) * innerMargin) / numRows};
 
-    float xMargin {Constants::XUnit * 0.5f};
-    float yMargin {Constants::YUnit * 0.5f};
+    float xMargin {Constants::XUnit * 0.8f};
+    float yMargin {Constants::YUnit * 0.8f};
 
     const History& hist {game.history};
 

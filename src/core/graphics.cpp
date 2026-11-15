@@ -19,6 +19,7 @@ void initializeGeneralAssets(GeneralAssets& assets){
     assets.title = LoadTexture((path + "Title.png").c_str());
 
     assets.cursors[CursorsTex::Cursor] = LoadTexture((path + "Cursor.png").c_str());
+    assets.cursors[CursorsTex::Hand] = LoadTexture((path + "Hand.png").c_str());
     assets.cursors[CursorsTex::Spatula] = LoadTexture((path + "Spatula.png").c_str());
     assets.cursors[CursorsTex::Knife] = LoadTexture((path + "Knife.png").c_str());
 
@@ -75,7 +76,7 @@ void drawCursor(const GameState& state, const HandTool& tool, const GeneralAsset
     else{
         switch (tool){
         case HandTool::Hand:
-            tex = texs[CursorsTex::Cursor];
+            tex = texs[CursorsTex::Hand];
             break;
         case HandTool::Spatula:
             tex = texs[CursorsTex::Spatula];

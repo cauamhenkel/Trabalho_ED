@@ -346,6 +346,12 @@ void drawBackground(const Game& game){
     drawTexture(tex, dest);
 }
 
+void drawWallBackground(const Game& game){
+    Texture2D tex {game.assets.gameplayAssets.wallBackground};
+    Rectangle dest {0.0f, 0.0f, (float)Constants::ScreenWidth, heightFromWidth(tex, (float)Constants::ScreenWidth)};
+    drawTexture(tex, dest);
+}
+
 void drawClients(const Game& game){
     const Client* currClients {game.gameData.currentClients};
     const GameplayAssets& assets {game.assets.gameplayAssets};
@@ -612,9 +618,9 @@ int getRemaingCuts(const Ingredient& ing){
         case Ingredients::CheddarCheese:
             return 4;
         case Ingredients::Tomato:
-            return 2;
+            return 3;
         case Ingredients::Onion:
-            return 2;
+            return 3;
     }
     return 2;
 }

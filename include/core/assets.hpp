@@ -71,6 +71,7 @@ namespace BigCounterTopsTex{
 namespace CursorsTex{
     enum Tex{
         Cursor,
+        Hand,
         Spatula,
         Knife,
         Count
@@ -110,6 +111,7 @@ struct GameplayAssets{
     Texture2D counter {};
     Texture2D plate {};
     Texture2D trash {};
+    Texture2D wallBackground {};
     
     Texture2D bell {};
     Texture2D speechBubble {};
@@ -123,9 +125,13 @@ struct GameplayAssets{
     // tela da esquerda
     Texture2D griddle {};
     Texture2D hightlight {};
+    Texture2D spatulaHolder {};
+    ButtonTextures fridges[Perishables::Count] {};
 
     // tela da direita
     Texture2D bigCounterTops[BigCounterTopsTex::Count] {};
+    Texture2D board {};
+    Texture2D knifeHolder {};
 };
 
 struct MainMenuAssets{
