@@ -231,7 +231,6 @@ void drawSpatulaHolder(const Game& game){
     float centerY {bounds.y + bounds.height / 2.0f};
     if (game.gameData.spatulaHolderOnPlace){
         const GameplayAssets& assets {game.assets.gameplayAssets};
-        Rectangle bounds {game.buttons.gameplayButtons.spatulaHolder.bounds};
         float height {bounds.height * 0.8f};
         float width {widthFromHeight(assets.spatulaHolder, height)};
         drawTexture(assets.spatulaHolder, {centerX, centerY, width, height}, true);

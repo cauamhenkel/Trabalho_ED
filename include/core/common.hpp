@@ -30,7 +30,7 @@ namespace Constants{
     inline constexpr int MaxStamina {10};
     
     inline constexpr int ClientsBeingServed {3};
-    inline constexpr int NumOfClients {5};
+    inline constexpr int NumOfClients {12};
 
     inline constexpr int PatianceForRage {3};
     inline constexpr int ValMinPatiance {6};
@@ -139,6 +139,8 @@ namespace Clients{
         Marco,
         LonelinessAndDespair,
         Rona,
+        Borges,
+        Risadinhas,
         Count
     };
     enum Pos{

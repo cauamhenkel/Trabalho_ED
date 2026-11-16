@@ -175,9 +175,11 @@ void processKnifeHolder(Game& game){
 
     if (tool == HandTool::Hand && button.isClicked()){
         tool = HandTool::Knife;
+        game.gameData.knifeHolderOnPlace = false;
     }
     else if (tool == HandTool::Knife && button.isClicked()){
         tool = HandTool::Hand;
+        game.gameData.knifeHolderOnPlace = true;
     }
 }
 
@@ -243,5 +245,16 @@ void drawCuttingBoard(const Game& game){
 
 void drawKnifeHolder(const Game& game){
     Rectangle bounds {game.buttons.gameplayButtons.knifeHolder.bounds};
-    DrawRectangle(bounds.x, bounds.y, bounds.width, bounds.height, BLUE);
+    float centerX {bounds.x + bounds.width / 2.0f};
+    float centerY {bounds.y + bounds.height / 2.0f};
+    if (game.gameData.knifeHolderOnPlace){
+        const GameplayAssets& assets {game.assets.gameplayAssets};
+        float height {bounds.height * 0.8f};
+        float width {widthFromHeight(assets.knifeHolder, height)};
+        drawTexture(assets.knifeHolder, {centerX, centerY, width, height}, true);
+    }
+    // desenha o suporte para saber onde colocar depois
+    float holderWidth {bounds.width * 0.3f};
+    float holderHeight {bounds.height * 0.05f};
+    DrawRectangle(centerX - holderWidth / 2.0f, centerY - holderHeight / 2.0f - Constants::YUnit * 2.0f, holderWidth, holderHeight, BLACK);
 }

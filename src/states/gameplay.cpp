@@ -265,7 +265,7 @@ void initializeGameplayAssets(GameplayAssets& assets){
     
     // tela da direita
     assets.board = LoadTexture((path + "Board.png").c_str());
-    // assets.knifeHolder= = LoadTexture((path + "Knife_holder.png").c_str());
+    assets.knifeHolder = LoadTexture((path + "Knife_holder.png").c_str());
 
     // um monte de coisa de varios lugares
 
@@ -290,6 +290,14 @@ void initializeGameplayAssets(GameplayAssets& assets){
     assets.clients[Clients::Rona].happy = LoadTexture((clientsPath + "Happy_rona.png").c_str());
     assets.clients[Clients::Rona].normal = LoadTexture((clientsPath + "Rona.png").c_str());
     assets.clients[Clients::Rona].angry = LoadTexture((clientsPath + "Angry_rona.png").c_str());
+
+    assets.clients[Clients::Borges].normal = LoadTexture((clientsPath + "Borges.png").c_str());
+    assets.clients[Clients::Borges].happy = LoadTexture((clientsPath + "Happy_borges.png").c_str());
+    assets.clients[Clients::Borges].angry = LoadTexture((clientsPath + "Angry_borges.png").c_str());
+
+    assets.clients[Clients::Risadinhas].normal = LoadTexture((clientsPath + "Risadinhas.png").c_str());
+    assets.clients[Clients::Risadinhas].happy = LoadTexture((clientsPath + "Happy_risadinhas.png").c_str());
+    assets.clients[Clients::Risadinhas].angry = LoadTexture((clientsPath + "Angry_risadinhas.png").c_str());
 
     std::string cTopPath {"../assets/gameplay_assets/sprites/counter_tops/"};
 
