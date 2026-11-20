@@ -52,7 +52,7 @@ namespace Constants{
     inline constexpr int LossPointsAdditionOfDifferentIngredient {10};
     inline constexpr int MaxPointsPerfectPositioningIngredients {5};
     inline constexpr int LossPointsPerIncorrectPositionOfIngredients {3};
-    inline constexpr int PointsPerExtraPatience {0};
+    inline constexpr int PointsPerExtraPatience {1};
 }
 
 namespace Ingredients{

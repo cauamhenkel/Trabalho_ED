@@ -70,7 +70,7 @@ void initializeGameplayStructs(GameData& gameData, std::ofstream& logFile){
     timer_iniciar(&gameData.totalSecondsOfGamplay);
     timer_iniciar(&gameData.secondsInAFrame);
 
-    gameData.cache.init(23, hash);
+    gameData.cache.init(101, hash);
 
     std::random_device rd;
     std::mt19937 rng=seedAvlGenerator(rd());
