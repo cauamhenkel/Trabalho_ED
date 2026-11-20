@@ -34,7 +34,8 @@ size_t ingredientHash(Ingredient ing, size_t size);
 
 struct IngredientsHashNode{
     Ingredient data;
-    int amount;
+    int amount {0};
+    int targetAmount {0};
     IndicesArray indices;
     IngredientsHashNode* next;
 

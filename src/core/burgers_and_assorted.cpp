@@ -91,14 +91,14 @@ bool IngredientsHashMap::insert(Ingredient key, int index){
     size_t i = ingredientHash(key, size);
     for(IngredientsHashNode* current = buckets[i]; current != nullptr; current = current->next){
         if(current->data.ingredient==key.ingredient){
-            current->amount++;
+            current->targetAmount++;
             current->indices.insertEnd(index);
             return false;
         }
     }
     IngredientsHashNode* novo=new IngredientsHashNode;
     novo->data=key;
-    novo->amount=1;
+    novo->targetAmount=1;
     novo->indices.insertEnd(index);
     novo->next=buckets[i];
     buckets[i]=novo;
@@ -109,14 +109,14 @@ bool IngredientsHashMap::check(Ingredient key, int index){
     size_t i = ingredientHash(key, size);
     for(IngredientsHashNode* current = buckets[i]; current != nullptr; current = current->next){
         if(current->data.ingredient==key.ingredient){
-            current->amount--;
+            current->amount++;
             current->indices.remove(current->indices.search(index));
             return true;
         }
     }
     IngredientsHashNode* novo=new IngredientsHashNode;
     novo->data=key;
-    novo->amount=-1;
+    novo->amount=1;
     novo->indices.size=-1;
     novo->next=buckets[i];
     buckets[i]=novo;
@@ -146,8 +146,14 @@ int IngredientsHashMap::calcPoints(){
     int points {0};
     for(int i=0; i<size; ++i){
         for(IngredientsHashNode* current = buckets[i]; current != nullptr; current = current->next){
-            points+=Constants::MaxPointsIngredient; //ignora status de Apodrecido etc, isso é calculado em deliverBurger
-            points-=(Constants::LossPointsPerMoreOrLessIngredients) * abs(current->amount);
+            if(current->amount <= current->targetAmount)    
+                points+=(int)((double)(Constants::MaxPointsIngredient*current->amount)/(double)current->targetAmount); //ignora status de Apodrecido etc, isso é calculado em deliverBurger
+            else
+                points-=(current->amount-current->targetAmount)*Constants::LossPointsPerMoreOrLessIngredients;
+            if(current->amount==0){
+                points-=Constants::LossPointsAdditionOfDifferentIngredient;
+                continue;
+            }
             if(current->indices.size==-1){
                 points-=Constants::LossPointsAdditionOfDifferentIngredient;
             }
