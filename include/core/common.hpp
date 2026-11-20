@@ -35,8 +35,8 @@ namespace Constants{
     inline constexpr int PatianceForRage {3};
     inline constexpr int ValMinPatiance {6};
     inline constexpr int ValMaxPatiance {16};
-    inline constexpr int ValMinOrders {-999999999999999};
-    inline constexpr int ValMaxOrders {999999999999999};
+    inline constexpr int ValMinOrders {-999999999};
+    inline constexpr int ValMaxOrders {999999999};
 
     inline constexpr int GriddleSlots {6};
 
