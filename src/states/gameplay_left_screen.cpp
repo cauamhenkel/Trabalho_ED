@@ -95,12 +95,6 @@ void processGriddle(Game& game){
         Ingredients::Bacon,
         Ingredients::FriedEgg
     };
-    // Basicamente o remaining turns que vai ter ser pra pilha (diferente de estar na chapa)
-    static constexpr int remainingTurnsOnPile[]{
-        4, // Hamburguer
-        4, // Bacon
-        3  // Ovo
-    };
 
     for (int i {0} ; i < Constants::GriddleSlots ; ++i){
         if (tool == HandTool::Hand && buttons[i].isClicked()){
@@ -120,19 +114,19 @@ void processGriddle(Game& game){
         if (tool == HandTool::Spatula && buttons[i].isClicked()){
             if (slots[i].ingredient == Ingredients::BurgerMeat){
                 if (slots[i].state == IngredientState::Prepared){
-                    slots[i].remainingTurns = remainingTurnsOnPile[0];
+                    slots[i].remainingTurns = getTurnsForPerishablePiles(Ingredients::BurgerMeat);
                 }
                 piles[Perishables::Meat].insert(slots[i]);
             }
             if (slots[i].ingredient == Ingredients::Bacon){
                 if (slots[i].state == IngredientState::Prepared){
-                    slots[i].remainingTurns = remainingTurnsOnPile[1];
+                    slots[i].remainingTurns = getTurnsForPerishablePiles(Ingredients::Bacon);
                 }
                 piles[Perishables::Bacon].insert(slots[i]);
             }
             if (slots[i].ingredient == Ingredients::FriedEgg){
                 if (slots[i].state == IngredientState::Prepared){
-                    slots[i].remainingTurns = remainingTurnsOnPile[2];
+                    slots[i].remainingTurns = getTurnsForPerishablePiles(Ingredients::FriedEgg);
                 }
                 piles[Perishables::FriedEgg].insert(slots[i]);
             }
@@ -142,6 +136,8 @@ void processGriddle(Game& game){
         if (tool == HandTool::Spatula && buttons[i].isClicked(true)){
             if (slots[i].ingredient == Ingredients::BurgerMeat && slots[i].state == IngredientState::HalfPrepared){
                 slots[i].state = IngredientState::HalfPreparedFlipped;
+                slots[i].remainingTurns = getRemainingTurns(slots[i]);
+                game.gameData.stamina -= Constants::FlipBurger;
             }
         }
     }
@@ -154,6 +150,7 @@ void processSpatulaHolder(Game& game){
     if (tool == HandTool::Hand && button.isClicked()){
         tool = HandTool::Spatula;
         game.gameData.spatulaHolderOnPlace = false;
+        game.gameData.stamina -= Constants::PickTool;
     }
     else if (tool == HandTool::Spatula && button.isClicked()){
         tool = HandTool::Hand;

@@ -173,5 +173,5 @@ void sortHistory(History& hist, std::ofstream& logFile){
     timer_iniciar(&t);
     hist.sort(false);
     loadTime = timer_parar(&t);
-    logFile << "Merge Sort (Por pontuacao): " << loadTime << " s\n";
+    logFile << "Merge Sort (Por pontuacao): " << loadTime << " s\n\n";
 }

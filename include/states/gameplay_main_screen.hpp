@@ -44,6 +44,7 @@ void drawTrash(const Game& game);
 bool isUnlimited(int counterTop);
 IngredientState getNewState(const Ingredient& ing);
 int getRemainingTurns(const Ingredient& ing);
+int getTurnsForPerishablePiles(const char ing);
 int getRemaingCuts(const Ingredient& ing);
 
 /* Funções auxiliares gráficas */

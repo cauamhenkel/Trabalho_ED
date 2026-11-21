@@ -33,14 +33,21 @@ namespace Constants{
     inline constexpr int NumOfClients {12};
 
     inline constexpr int PatianceForRage {3};
-    inline constexpr int ValMinPatiance {6};
-    inline constexpr int ValMaxPatiance {16};
-    inline constexpr int ValMinOrders {-999999999};
+    inline constexpr int ValMinPatiance {8};
+    inline constexpr int ValMaxPatiance {12};
+    inline constexpr int ValMinOrders {-999999999}; // valor usado pra diminuir o range do pedido (a hash passa a servir pra alguma coisa)
     inline constexpr int ValMaxOrders {999999999};
 
     inline constexpr int GriddleSlots {6};
 
     inline constexpr double Knuth {0.6180339887498949};
+
+    // perda de stamina pra determinadas ações
+    inline constexpr int ChangedIng {1};
+    inline constexpr int PickTool {2};
+    inline constexpr int FlipBurger {1};
+    inline constexpr int CutIngredient {1};
+    inline constexpr int SendPile {3};
 
     inline constexpr int PreparedIngredientPoints {0};
     inline constexpr int MajorIngredientPointLoss {7};

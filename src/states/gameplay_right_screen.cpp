@@ -124,6 +124,7 @@ void processCuttingBoard(Game& game){
         if (tool == HandTool::Knife && validIngredient){
             pile.addIngredient({boardSlot.ingredient, IngredientState::Prepared});
             --boardSlot.remainingCuts;
+            game.gameData.stamina -= Constants::CutIngredient;
             if (boardSlot.remainingCuts <= 0){
                 boardSlot.ingredient = Ingredients::None;
             }
@@ -148,6 +149,7 @@ void processCuttingBoard(Game& game){
         }
         if (tool == HandTool::Knife){
             Ingredient out {};
+            game.gameData.stamina -= Constants::SendPile;
             while (pile.size > 0){
                 pile.removeIngredient(out);
                 switch (out.ingredient){
@@ -176,6 +178,7 @@ void processKnifeHolder(Game& game){
     if (tool == HandTool::Hand && button.isClicked()){
         tool = HandTool::Knife;
         game.gameData.knifeHolderOnPlace = false;
+        game.gameData.stamina -= Constants::PickTool;
     }
     else if (tool == HandTool::Knife && button.isClicked()){
         tool = HandTool::Hand;

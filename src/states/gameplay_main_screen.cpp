@@ -533,7 +533,6 @@ bool isUnlimited(int counterTop){
     return false;
 }
 
-
 IngredientState getNewState(const Ingredient& ing){
     // Esse é o estado retornado após passar o turno final na chapa
     switch (ing.ingredient){
@@ -568,7 +567,6 @@ IngredientState getNewState(const Ingredient& ing){
     default:
         return ing.state;
     }
-    return ing.state;
 }
 
 int getRemainingTurns(const Ingredient& ing){
@@ -582,11 +580,11 @@ int getRemainingTurns(const Ingredient& ing){
         case IngredientState::NeedPreparation:
             return 2;
         case IngredientState::HalfPrepared:
-            return 1;
+            return 2;
         case IngredientState::HalfPreparedFlipped: // Nem sei se tem alguma situação que vai ser usado
             return 1;
         case IngredientState::Prepared:
-            return 1;
+            return 2;
         }
     
     case Ingredients::Bacon:
@@ -594,7 +592,7 @@ int getRemainingTurns(const Ingredient& ing){
         case IngredientState::NeedPreparation:
             return 2;
         case IngredientState::Prepared:
-            return 1;
+            return 2;
         }
 
     case Ingredients::FriedEgg:
@@ -608,7 +606,19 @@ int getRemainingTurns(const Ingredient& ing){
     default:
         return ing.remainingTurns;
     }
-    return ing.remainingTurns;
+}
+
+int getTurnsForPerishablePiles(const char ing){
+    switch (ing){
+    case Ingredients::BurgerMeat:
+        return 4;
+    case Ingredients::Bacon:
+        return 4;
+    case Ingredients::FriedEgg:
+        return 3;
+    default:
+        return 1;
+    }
 }
 
 int getRemaingCuts(const Ingredient& ing){
@@ -621,8 +631,9 @@ int getRemaingCuts(const Ingredient& ing){
             return 3;
         case Ingredients::Onion:
             return 3;
+        default:
+            return 2;
     }
-    return 2;
 }
 
 /* Funções auxiliares gráficas */

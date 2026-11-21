@@ -58,7 +58,7 @@ void logFileAppendHashStuff(std::ofstream& logFile, HashMap& map){
     "\tMisses: "<<map.misses<<'\n'<<
     "\tHit Rate: "<<hitRate<<"%\n"<<
     "\tCollision Factor (λ): "<<lambda<<'\n'<<
-    "\tCollisions: "<<map.collisions<<'\n';
+    "\tCollisions: "<<map.collisions<<"\n\n";
 }
 
 void initializeGameplayStructs(GameData& gameData, std::ofstream& logFile){
@@ -121,26 +121,6 @@ void initializeGameplayStructs(GameData& gameData, std::ofstream& logFile){
     gameData.tool = HandTool::Hand;
     gameData.stamina = Constants::MaxStamina;
     gameData.points = 0;
-
-    // inicializando aqui por enquanto, remover depois
-    gameData.counterTops[CounterTops::SwissCheese] = 3;
-    gameData.counterTops[CounterTops::CheddarCheese] = 5;
-    gameData.counterTops[CounterTops::Onion] = 7;
-    gameData.counterTops[CounterTops::Tomato] = 2;
-
-    gameData.perishablePiles[Perishables::Meat].insert({Ingredients::BurgerMeat, IngredientState::Prepared, 5});
-    gameData.perishablePiles[Perishables::Meat].insert({Ingredients::BurgerMeat, IngredientState::Prepared, 3});
-    gameData.perishablePiles[Perishables::Meat].insert({Ingredients::BurgerMeat, IngredientState::Prepared, 6});
-    gameData.perishablePiles[Perishables::Meat].insert({Ingredients::BurgerMeat, IngredientState::Prepared, 2});
-    gameData.perishablePiles[Perishables::Meat].insert({Ingredients::BurgerMeat, IngredientState::Prepared, 4});
-
-    gameData.perishablePiles[Perishables::FriedEgg].insert({Ingredients::FriedEgg, IngredientState::Prepared, 2});
-    gameData.perishablePiles[Perishables::FriedEgg].insert({Ingredients::FriedEgg, IngredientState::Prepared, 4});
-    gameData.perishablePiles[Perishables::FriedEgg].insert({Ingredients::FriedEgg, IngredientState::Prepared, 3});
-
-    gameData.perishablePiles[Perishables::Bacon].insert({Ingredients::Bacon, IngredientState::Prepared, 5});
-    gameData.perishablePiles[Perishables::Bacon].insert({Ingredients::Bacon, IngredientState::Prepared, 3});
-    gameData.perishablePiles[Perishables::Bacon].insert({Ingredients::Bacon, IngredientState::Prepared, 4});
 }
 
 void processGameplay(Game& game){
@@ -149,11 +129,12 @@ void processGameplay(Game& game){
         changeGameState(game, GameState::PauseMenu);
         return; // pausou: o resto do quadro (cliques, etc.) não deve ser processado
     }
+    Ingredient initIng {game.gameData.ingredientOnHand};
     //////////////////////////////////////////////////////////////////////////
     if (IsKeyPressed(KEY_P)){
         game.gameData.passTurn = true;
     }
-    /////////////////////////////////////////////////////////////////////
+
     // processa só as coisas dessa tela
     switch (game.gameData.currentScreen){
     case GameplayState::MainScreen:
@@ -167,8 +148,13 @@ void processGameplay(Game& game){
         break;
     }
 
+    if (game.gameData.ingredientOnHand.ingredient != initIng.ingredient && game.gameData.ingredientOnHand.ingredient != Ingredients::None){
+        game.gameData.stamina -= Constants::ChangedIng;
+    }
+
     if (game.gameData.stamina<=0){
         game.gameData.passTurn=true;
+        game.gameData.stamina = Constants::MaxStamina;
     }
 
     for (int i {0} ; i < Constants::ClientsBeingServed ; ++i){
