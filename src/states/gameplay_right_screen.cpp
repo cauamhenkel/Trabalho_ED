@@ -22,7 +22,7 @@ void initializeCuttingBoard(Button button[], GameplayAssets& assets){
     float posY {Constants::YUnit * 60};
     float initPosX {Constants::XUnit * 15};
     float width {Constants::XUnit * 9};
-    float height {height};
+    float height {width};
     float dist {Constants::XUnit * 4};
 
     button[CuttingBoard::Board].bounds = {initPosX, posY, width, height};
@@ -223,6 +223,7 @@ void drawCuttingBoard(const Game& game){
     Rectangle pileBounds {buttons[CuttingBoard::Pile].bounds};
 
     float xMargin {Constants::XUnit * 2};
+    float yMargin {Constants::YUnit};
     float posX {boardBounds.x - xMargin};
     float width {pileBounds.x + pileBounds.width - boardBounds.x + 2 * xMargin};
     float height {heightFromWidth(assets.board, width)};
@@ -240,7 +241,7 @@ void drawCuttingBoard(const Game& game){
     // desenhando a pilha (sim é um "hamburguer")
     if (pile.size > 0){
         float width {pileBounds.width};
-        float initPosY {pileBounds.y + pileBounds.height};
+        float initPosY {pileBounds.y + pileBounds.height - yMargin};
         float center {pileBounds.x + pileBounds.width / 2.0f};
         drawBurger(pile, assets.ingredients, assets.ingResizes, width, initPosY, center);
     }
