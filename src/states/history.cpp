@@ -59,7 +59,7 @@ void processHistory(Game& game){
 
 /* Funções gráficas */
 void initializeHistoryAssets(HistoryAssets& assets){
-    std::string path {"../assets/history_assets/sprites/"};
+    std::string path {"assets/history_assets/sprites/"};
 
     assets.namesBackground = LoadTexture((path + "Names_background.png").c_str());
 

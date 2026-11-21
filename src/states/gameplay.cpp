@@ -148,22 +148,23 @@ void processGameplay(Game& game){
         break;
     }
 
+    // tira stamina quando a pessoa pega algum ingrediente de algum inventario
     if (game.gameData.ingredientOnHand.ingredient != initIng.ingredient && game.gameData.ingredientOnHand.ingredient != Ingredients::None){
         game.gameData.stamina -= Constants::ChangedIng;
     }
 
     if (game.gameData.stamina<=0){
         game.gameData.passTurn=true;
-        game.gameData.stamina = Constants::MaxStamina;
+        game.gameData.stamina += Constants::MaxStamina;
     }
 
+    // passa o cliente depois que termina a "animação" de entrega
     for (int i {0} ; i < Constants::ClientsBeingServed ; ++i){
         Client& c {game.gameData.currentClients[i]};
         if (c.timeOfDeliver > 0){
             c.timeOfDeliver -= time;
             if (c.timeOfDeliver <= 0){
                 moveNextClientToCurrent(game.gameData.clients, game.gameData.currentClients, i);
-                std::cout<<"[debug] cliente "<<i<<" trocado -> pedido "<<c.order.code<<" ("<<c.order.order<<") valid="<<c.valid<<'\n';
             }
         }
     }
@@ -196,6 +197,7 @@ void passTurn(Game& game){
         game.gameData.currentClients[i].patience--;
         
         if(game.gameData.currentClients[i].patience<=0){
+            game.gameData.points -= Constants::LossPointsPatienceOver;
             moveNextClientToCurrent(game.gameData.clients, game.gameData.currentClients, i);
         }
     }
@@ -227,7 +229,7 @@ void passTurn(Game& game){
 
 /* Funções gráficas */
 void initializeGameplayAssets(GameplayAssets& assets){
-    std::string path {"../assets/gameplay_assets/sprites/"};
+    std::string path {"assets/gameplay_assets/sprites/"};
 
     // geral
     assets.arrow = LoadTexture((path + "Arrow.png").c_str());
@@ -255,7 +257,7 @@ void initializeGameplayAssets(GameplayAssets& assets){
 
     // um monte de coisa de varios lugares
 
-    std::string clientsPath {"../assets/gameplay_assets/sprites/clients/"};
+    std::string clientsPath {path + "clients/"};
 
     assets.clients[Clients::HollowKnight].happy = LoadTexture((clientsPath + "Happy_hollow_knight.png").c_str());
     assets.clients[Clients::HollowKnight].normal = LoadTexture((clientsPath + "Hollow_knight.png").c_str());
@@ -285,7 +287,7 @@ void initializeGameplayAssets(GameplayAssets& assets){
     assets.clients[Clients::Risadinhas].happy = LoadTexture((clientsPath + "Happy_risadinhas.png").c_str());
     assets.clients[Clients::Risadinhas].angry = LoadTexture((clientsPath + "Angry_risadinhas.png").c_str());
 
-    std::string cTopPath {"../assets/gameplay_assets/sprites/counter_tops/"};
+    std::string cTopPath {path + "counter_tops/"};
 
     assets.counterTops[CounterTopsTex::Empty] = LoadTexture((cTopPath + "Empty.png").c_str());
     assets.counterTops[CounterTopsTex::Lettuce] = LoadTexture((cTopPath + "Lettuce.png").c_str());
@@ -304,7 +306,7 @@ void initializeGameplayAssets(GameplayAssets& assets){
     assets.bigCounterTops[BigCounterTopsTex::Tomato] = LoadTexture((cTopPath + "Tomato.png").c_str());
     assets.bigCounterTops[BigCounterTopsTex::Onion] = LoadTexture((cTopPath + "Onion.png").c_str());
 
-    std::string fridgesPath {"../assets/gameplay_assets/sprites/fridges/"};
+    std::string fridgesPath {path + "fridges/"};
 
     assets.fridges[Perishables::Meat].normal = LoadTexture((fridgesPath + "Close_meat.png").c_str());
     assets.fridges[Perishables::Meat].hovered = LoadTexture((fridgesPath + "Open_meat.png").c_str());
@@ -318,7 +320,7 @@ void initializeGameplayAssets(GameplayAssets& assets){
     assets.fridges[Perishables::FriedEgg].hovered = LoadTexture((fridgesPath + "Open_egg.png").c_str());
     assets.fridges[Perishables::FriedEgg].pressed = LoadTexture((fridgesPath + "Open_egg.png").c_str());
 
-    std::string ingPath {"../assets/gameplay_assets/sprites/ingredients/"};
+    std::string ingPath {path + "ingredients/"};
 
     assets.ingredients[IngredientsTex::TopBread] = LoadTexture((ingPath + "Top_bread.png").c_str());
     

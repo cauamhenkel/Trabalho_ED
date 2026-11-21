@@ -52,7 +52,7 @@ void processPerformanceReport(Game& game){
 
 /* Funções gráficas */
 void initializePerformanceReportAssets(PerformanceReportAssets& assets){
-    std::string path {"../assets/performance_report_assets/sprites/"};
+    std::string path {"assets/performance_report_assets/sprites/"};
 
     assets.nameEntryButton = LoadTexture((path + "Name_entry.png").c_str());
 }
@@ -76,6 +76,12 @@ void drawPerformanceReport(const Game& game){
     float dotsChangePeriod {0.8f};
     float verticalBarChangePeriod {0.5f};
     Color color {137, 66, 9, 255};
+
+    float center {Constants::ScreenWidth / 2.0f};
+    float posYTitle {Constants::YUnit * 20};
+    float titleFontSize {Constants::XUnit * 6};
+
+    DrawTextEx(font, "Fim de jogo", {center - MeasureTextEx(font, "Fim de jogo", titleFontSize, spacing).x / 2.0f, posYTitle}, titleFontSize, spacing, color);
 
     if (!info.editingName && info.name.length() <= 0){
         int phase {(int)(info.timeAccumulator / dotsChangePeriod) % 3};

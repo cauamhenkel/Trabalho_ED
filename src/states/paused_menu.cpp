@@ -26,7 +26,10 @@ void processPausedMenu(Game& game){
         changeGameState(game, GameState::InGame);
     }
     if (buttons[PMButtons::ReturnToMenu].isClicked()){
-        changeGameState(game, GameState::MainMenu);
+        changeGameState(game, GameState::PerformanceReport);
+        game.performanceReportInfo.editingName = false;
+        game.performanceReportInfo.name.clear();
+        game.performanceReportInfo.timeAccumulator = 0.0f;
     }
     if (buttons[PMButtons::Exit].isClicked()){
         game.exitGame = true;
@@ -35,7 +38,7 @@ void processPausedMenu(Game& game){
 
 /* Funções gráficas */
 void initializePausedMenuAssets(PausedMenuAssets& assets){
-    std::string path {"../assets/paused_menu_assets/sprites/"};
+    std::string path {"assets/paused_menu_assets/sprites/"};
 
     assets.buttons[PMButtons::ReturnToGameTex].normal = LoadTexture((path + "Return_to_game.png").c_str());
     assets.buttons[PMButtons::ReturnToGameTex].hovered = LoadTexture((path + "Hovered_return_to_game.png").c_str());

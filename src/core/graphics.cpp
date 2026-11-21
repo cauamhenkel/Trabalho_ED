@@ -13,7 +13,7 @@ void initializeAssets(Assets& assets){
 }
 
 void initializeGeneralAssets(GeneralAssets& assets){
-    std::string path {"../assets/general_assets/sprites/"};
+    std::string path {"assets/general_assets/sprites/"};
     
     assets.menuBackground = LoadTexture((path + "Menu_background.png").c_str());
     assets.title = LoadTexture((path + "Title.png").c_str());
@@ -23,7 +23,7 @@ void initializeGeneralAssets(GeneralAssets& assets){
     assets.cursors[CursorsTex::Spatula] = LoadTexture((path + "Spatula.png").c_str());
     assets.cursors[CursorsTex::Knife] = LoadTexture((path + "Knife.png").c_str());
 
-    assets.font = LoadFont("../assets/general_assets/Itim_Regular.ttf");
+    assets.font = LoadFont("assets/general_assets/Itim_Regular.ttf");
 }
 
 void drawGame(const Game& game){

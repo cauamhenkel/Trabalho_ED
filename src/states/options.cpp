@@ -21,7 +21,7 @@ void processOptions(Game& game){
 
 /* Funções gráficas */
 void initializeOptionsAssets(OptionsAssets& assets){
-    std::string path {"../assets/options_assets/sprites/"};
+    std::string path {"assets/options_assets/sprites/"};
 
     assets.backgroundText = LoadTexture((path + "Background_text.png").c_str());
     assets.returnToMenuButton.normal = LoadTexture((path + "Return_to_menu.png").c_str());

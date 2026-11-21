@@ -111,7 +111,8 @@ void processGriddle(Game& game){
                 }
             }
         }
-        if (tool == HandTool::Spatula && buttons[i].isClicked()){
+        if (tool == HandTool::Spatula && buttons[i].isClicked() && slots[i].ingredient != Ingredients::None){
+            game.gameData.stamina -= Constants::sendIngredient;
             if (slots[i].ingredient == Ingredients::BurgerMeat){
                 if (slots[i].state == IngredientState::Prepared){
                     slots[i].remainingTurns = getTurnsForPerishablePiles(Ingredients::BurgerMeat);

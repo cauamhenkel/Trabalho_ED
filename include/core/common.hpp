@@ -46,9 +46,11 @@ namespace Constants{
     inline constexpr int ChangedIng {1};
     inline constexpr int PickTool {2};
     inline constexpr int FlipBurger {1};
+    inline constexpr int sendIngredient {1};
     inline constexpr int CutIngredient {1};
     inline constexpr int SendPile {3};
 
+    inline constexpr int LossPointsPatienceOver {100};
     inline constexpr int PreparedIngredientPoints {0};
     inline constexpr int MajorIngredientPointLoss {7};
     inline constexpr int AverageIngredientPointLoss {2};

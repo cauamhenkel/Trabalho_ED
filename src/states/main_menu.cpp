@@ -71,7 +71,7 @@ void processMainMenu(Game& game){
 
 /* Funções gráficas */
 void initializeMainMenuAssets(MainMenuAssets& assets){
-    std::string path {"../assets/main_menu_assets/sprites/"};
+    std::string path {"assets/main_menu_assets/sprites/"};
 
     assets.buttons[MMButtons::NewGameTex].normal = LoadTexture((path + "New_game.png").c_str());
     assets.buttons[MMButtons::NewGameTex].hovered = LoadTexture((path + "Hovered_new_game.png").c_str());
