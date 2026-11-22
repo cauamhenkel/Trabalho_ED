@@ -196,7 +196,7 @@ void passTurn(Game& game){
     for(int i=0; i<Constants::ClientsBeingServed; i++){
         game.gameData.currentClients[i].patience--;
         
-        if(game.gameData.currentClients[i].patience<=0){
+        if(game.gameData.currentClients[i].patience<=0 && game.gameData.currentClients[i].valid && !(game.gameData.currentClients[i].timeOfDeliver>0)){
             game.gameData.points -= Constants::LossPointsPatienceOver;
             moveNextClientToCurrent(game.gameData.clients, game.gameData.currentClients, i);
         }
