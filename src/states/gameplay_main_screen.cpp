@@ -600,7 +600,7 @@ int getRemainingTurns(const Ingredient& ing){
         case IngredientState::NeedPreparation:
             return 1;
         case IngredientState::Prepared:
-            return 1;
+            return 2;
         }
     
     default:
@@ -611,13 +611,13 @@ int getRemainingTurns(const Ingredient& ing){
 int getTurnsForPerishablePiles(const char ing){
     switch (ing){
     case Ingredients::BurgerMeat:
-        return 4;
+        return 7;
     case Ingredients::Bacon:
-        return 4;
+        return 6;
     case Ingredients::FriedEgg:
-        return 3;
+        return 5;
     default:
-        return 1;
+        return 4;
     }
 }
 

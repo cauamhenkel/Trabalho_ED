@@ -200055,3 +200055,19 @@ id
 Giancarlo
 915
 >>>>>>> 77eef0d6dc906e63305cbb1597ee48758645648a
+desisti
+-100
+teste
+0
+teste2
+0
+quase
+1498
+jorge
+0
+bunda
+0
+oi
+0
+eta
+-145

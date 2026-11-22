@@ -101,6 +101,10 @@ void initializeGameplayStructs(GameData& gameData, std::ofstream& logFile){
         gameData.bottleOnPlace[i] = true;
     }
 
+    for (int i {0} ; i < CounterTops::Count ; ++i){
+        gameData.counterTops[i] = 0;
+    }
+
     for (int i {0} ; i < Perishables::Count ; ++i){
         gameData.perishablePiles[i].initialize(Constants::HeapMaxSize);
     }
@@ -193,12 +197,13 @@ void processGameplay(Game& game){
 
 void passTurn(Game& game){
     // logica dos clientes
+    Client* curClients {game.gameData.currentClients};
     for(int i=0; i<Constants::ClientsBeingServed; i++){
-        game.gameData.currentClients[i].patience--;
+        curClients[i].patience--;
         
-        if(game.gameData.currentClients[i].patience<=0 && game.gameData.currentClients[i].valid && !(game.gameData.currentClients[i].timeOfDeliver>0)){
+        if(curClients[i].patience<=0 && curClients[i].valid && !(curClients[i].timeOfDeliver>0)){
             game.gameData.points -= Constants::LossPointsPatienceOver;
-            moveNextClientToCurrent(game.gameData.clients, game.gameData.currentClients, i);
+            moveNextClientToCurrent(game.gameData.clients, curClients, i);
         }
     }
     // Lógica pra passar o turno na chapa
